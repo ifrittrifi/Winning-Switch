@@ -129,7 +129,7 @@ struct Kiriman { std::unique_ptr<GpFrame> f; int baca = -1; std::vector<uint8_t>
 static std::mutex g_kunciF; static std::condition_variable g_adaF, g_selesaiF;
 static std::deque<Kiriman> g_antreF;
 static bool g_bacaSelesai;
-extern GsRekam *g_gsRekam; extern bool g_gsKeduanya;
+extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX;
 void gsSinyal(void *, uint32_t, uint64_t);
 void kirimFrame(std::unique_ptr<GpFrame> f)
 {
@@ -338,6 +338,7 @@ static void utama()
     GpuOpsi o;
     o.skala = s.resolusi ? s.resolusi : dock ? 3 : 2;
     o.rasio169 = s.lebar;
+    g_lebarX = s.lebar ? 0.75f : 1.0f;   // dunia 3D dilebarkan, HUD dan menu tetap proporsional
     o.cache = FOLDER "/pipa.bin";
     Pembaca baca{};
     if (!gpuMulai({vk.instance, vk.physical_device, vk.device, vk.queue_family, vk.gipa, vk.gdpa}, o) || !baca.mulai(vk))

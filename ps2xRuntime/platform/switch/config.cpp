@@ -25,7 +25,7 @@ Setelan muatSetelan(const char *berkas)
     {
         std::fputs("[video]\n"
                    "# 1 = asli PS2 (512x448), 2 = 2x (bawaan), 3 = 3x, 4 = 4x, 0 = ikut layar (2 handheld, 3 dock)\nresolution = 2\n"
-                   "# false = 4:3 asli, true = gambar diregangkan ke seluruh layar\nwidescreen = false\n"
+                   "# true = 16:9 tanpa melar (lapangan terlihat lebih lebar), false = 4:3 asli\nwidescreen = true\n"
                    "# penghitung di kiri atas: 60 = kecepatan penuh\nfps_counter = true\n"
                    "\n[lain]\n# hanya untuk mencari bagian yang berat; membuat game lebih lambat\nprofil = false\n", f);
         std::fclose(f);

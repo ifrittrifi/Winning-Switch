@@ -25,6 +25,14 @@ Folder `disc/` (salinan berkas kecil), `memcard/` (simpanan), `pipa.bin` (shader
 Posisi tombol sama dengan DualShock 2: A = ○ (pilih), B = ✕ (batal), X = △, Y = □, L/R = L1/R1, ZL/ZR = L2/R2,
 \+ = START, − = SELECT. Pengendali kedua menjadi pemain 2. Keluar: tahan + dan − selama 1 detik.
 
+## Setelan (`config.ini`)
+
+- `widescreen`: `true` (bawaan) = 16:9 tanpa melar: lapangan terlihat lebih lebar, HUD dan menu tetap proporsional; menu
+  yang aslinya 4:3 tampil dengan pinggir kosong. `false` = 4:3 asli.
+- `resolution`: 1 - 4 kali resolusi PS2, 0 = ikut layar. Bawaan 2.
+- `fps_counter`: 60 = kecepatan penuh.
+- `profil`: mencatat bagian yang berat ke log; membuat game lebih lambat.
+
 ## Susunan
 
 | Berkas | Guna |

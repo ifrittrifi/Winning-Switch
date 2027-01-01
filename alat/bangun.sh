@@ -79,7 +79,7 @@ tautkan)
   find "$O" -name '*.o' | sort > "$OUT/objek.rsp"
   $GXX -specs=$DEVKITPRO/libnx/switch.specs -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -pthread -Wl,-z,notext -Wl,-u,vkGetInstanceProcAddr \
     "@$OUT/objek.rsp" $CHAIN $CHAIN -lstdc++ -lm -o "$OUT/$NAMA.elf"
-  "$DEVKITPRO/tools/bin/nacptool" --create "Winning Eleven 10" ifrittrifi 0.0.1 "$OUT/$NAMA.nacp"
+  "$DEVKITPRO/tools/bin/nacptool" --create "World Soccer Winning Eleven 10" ifrittrifi 0.0.1 "$OUT/$NAMA.nacp"
   IKON="$REPO/icon.jpg"; [ -f "$IKON" ] || IKON="$DEVKITPRO/libnx/default_icon.jpg"
   "$DEVKITPRO/tools/bin/elf2nro" "$OUT/$NAMA.elf" "$OUT/$NAMA.nro" --nacp="$OUT/$NAMA.nacp" --icon="$IKON"
   "$NM" -n -C --defined-only "$OUT/$NAMA.elf" | awk '$2 ~ /^[tTwW]$/' | gzip > "$OUT/$NAMA.map.gz"

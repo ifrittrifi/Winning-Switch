@@ -61,7 +61,7 @@ bool gpuSimMulai(int skala, bool keduanya)
     VkMemoryAllocateInfo ma{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, nullptr, r.size, 0}; VkDeviceMemory mem; vkAllocateMemory(dev, &ma, nullptr, &mem); vkBindImageMemory(dev, layar, mem, 0);
     void *p; vkMapMemory(dev, mem, 0, VK_WHOLE_SIZE, 0, &p); peta = static_cast<uint8_t *>(p);
     VkImageSubresource sr{VK_IMAGE_ASPECT_COLOR_BIT, 0, 0}; VkSubresourceLayout sl; vkGetImageSubresourceLayout(dev, layar, &sr, &sl); peta += sl.offset; pitch = sl.rowPitch;
-    GpuOpsi o; o.skala = skala; o.cache = "/tmp/pipa_sim.bin";
+    GpuOpsi o; o.skala = skala; if (std::getenv("LEBAR")) { extern float g_lebarX; g_lebarX = 0.75f; o.rasio169 = true; } o.cache = "/tmp/pipa_sim.bin";
     if (!gpuMulai({inst, fis, dev, 0, gipa, gdpa}, o)) return false;
     gpuSiapkanPipa();
     g_gsKeduanya = keduanya;

@@ -158,6 +158,7 @@ void sub_001BBBC8_0x1bbbc8(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS
 void sub_001BED48_0x1bed48(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
 void sub_001BEF00_0x1bef00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
+extern float g_lebarX;
 namespace m_main {
 void sub_00124EE0_0x124ee0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 if (__builtin_expect(ctx->pc != 0x124ee0u, 0)) switch (ctx->pc) {
@@ -1154,7 +1155,7 @@ ctx->f[16] = FPU_ADD_S(ctx->f[5], ctx->f[0]);
 { int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[18] = FPU_CVT_S_W(tmp); }
 ctx->f[12] = FPU_MOV_S(ctx->f[23]);
 ctx->f[19] = FPU_MOV_S(ctx->f[25]);
-ctx->f[13] = FPU_MOV_S(ctx->f[22]);
+ctx->f[13] = FPU_MUL_S(ctx->f[22], ::g_lebarX);
 SET_GPR_U32(ctx, 31, 0x1257ACu);
 ctx->f[14] = FPU_MOV_S(ctx->f[26]);
 PS2_PANGGIL(0x104398u, sub_00104398_0x104398, 0x1257ACu);
@@ -1170,7 +1171,7 @@ SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294945840));
 { int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[18] = FPU_CVT_S_W(tmp); }
 { uint32_t bits = FAST_READ32(0x3DAB54u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[15] = f; }
 { uint32_t bits = FAST_READ32(0x3DAB58u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[16] = f; }
-ctx->f[13] = FPU_MOV_S(ctx->f[22]);
+ctx->f[13] = FPU_MUL_S(ctx->f[22], ::g_lebarX);
 ctx->f[14] = FPU_MOV_S(ctx->f[26]);
 ctx->f[12] = FPU_MOV_S(ctx->f[23]);
 SET_GPR_U32(ctx, 31, 0x1257ECu);
@@ -1371,7 +1372,7 @@ ctx->f[2] = FPU_MUL_S(ctx->f[3], ctx->f[2]);
 ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[24]);
 { int32_t tmp; std::memcpy(&tmp, &ctx->f[4], sizeof(tmp)); ctx->f[4] = FPU_CVT_S_W(tmp); }
 { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x3DAD84u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3DAD84u, _value); } while (0); }
-{ if (ctx->f[4] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[4] = FPU_DIV_S(ctx->f[5], ctx->f[4]); }
+{ if (ctx->f[4] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[4] = FPU_MUL_S(FPU_DIV_S(ctx->f[5], ctx->f[4]), ::g_lebarX); }
 ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[25]);
 ctx->f[2] = FPU_SUB_S(ctx->f[24], ctx->f[25]);
 ctx->f[1] = FPU_ADD_S(ctx->f[24], ctx->f[25]);

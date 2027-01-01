@@ -166,6 +166,7 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         else if (k == "profip") ipSelesai();
         else if (k == "potretgpu") gpuSimPotret(a);
         else if (k == "gpu") gpuSimStatus();
+        else if (k == "gscatat") { extern FILE *g_gsCatat; if (g_gsCatat) { std::fclose(g_gsCatat); g_gsCatat = nullptr; } else g_gsCatat = std::fopen(a, "w"); }
         else if (k == "pantau") pantauan(rt.memory().getRDRAM() + std::strtoul(a, nullptr, 0));
         else if (k == "gs") { auto &g = rt.memory().gs(); auto &m = rt.memory();
             std::printf("pmode=%llx smode2=%llx dispfb1=%llx display1=%llx dispfb2=%llx display2=%llx dma=%llu gif=%llu gsw=%llu vif=%llu\n", (unsigned long long)g.pmode, (unsigned long long)g.smode2, (unsigned long long)g.dispfb1, (unsigned long long)g.display1, (unsigned long long)g.dispfb2, (unsigned long long)g.display2,

@@ -167,6 +167,9 @@ def dek(p):
     d=collections.defaultdict(set)
     for a,b in p: d[a].add(b)
     return ''.join(f'namespace m_{a} {{\n'+''.join(f'void {n}{PAR};\n' for n in sorted(d[a]))+'}\n' for a in sorted(d))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from tambal import TAMBAL
+sudah_tambal=set()
 MASUK_={k:collections.defaultdict(set) for k in E}
 for k in E:
     for a,nm in E[k].items(): MASUK_[k][nm].add(a)
@@ -243,6 +246,12 @@ for k in E:
         t,pk=HASIL[k,f]; pakai.update(pk)
         t=t.replace('(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime)','(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)')
         al=int(f[:-4].rsplit('_0x',1)[1],16)
+        for m_,a_,daftar in TAMBAL:
+            if (m_,a_)!=(k,al): continue
+            for lama,baru_ in daftar:
+                if t.count(lama)!=1: sys.exit(f'tambal {m_} {a_:#x}: {t.count(lama)}x {lama!r}')
+                t=t.replace(lama,baru_)
+            atas.add('extern float g_lebarX;\n'); sudah_tambal.add((k,al))
         kun=(k,al) if (k,al) in GANTI else next(((k,int(x,16)) for x in re.findall(r'^entry_([0-9a-f]+)_',f) if (k,int(x,16)) in GANTI),None)
         if kun:
             nm,asli=GANTI[kun]; terpakai.add(kun); fn=f[:-4]
@@ -270,6 +279,7 @@ if 1:
 simpan(f'{OUT}/modul.cpp',g.getvalue())
 for f in os.listdir(OUT):
     if f not in ditulis: os.remove(f'{OUT}/{f}')
+if len(sudah_tambal)!=len(TAMBAL): sys.exit('tambal.py: ada fungsi yang tidak ketemu')
 for x in set(GANTI)-terpakai: sys.exit(f'ganti.txt: {x[0]} {x[1]:#x} bukan awal fungsi')
 print(nf,'berkas',dict(stat))
 if os.environ.get('RINCI'):

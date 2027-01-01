@@ -29,6 +29,8 @@ struct GpGambar
 {
     GpKunciPipa pipa;
     uint8_t target;        // indeks GpFrame::target
+    uint8_t foto;          // 1 = tekstur warna langsung (foto layar), bukan palet
+    uint8_t jalur;         // 1 = lewat VU1 (PATH1), 0 = langsung
     uint8_t sampler;       // bit0 clamp U, bit1 clamp V, bit2 linear, bit3 mip
     uint16_t x0, y0, x1, y1;                                          // gunting (x1,y1 eksklusif)
     uint32_t fogcol;
@@ -67,7 +69,7 @@ class GsRekam
 public:
     explicit GsRekam(const GsKait &k);
     ~GsRekam();
-    void paket(const uint8_t *data, uint32_t ukuran);
+    void paket(const uint8_t *data, uint32_t ukuran, bool dariVu1 = false);
     void register_(uint8_t reg, uint64_t nilai);
     uint32_t bacaBalik(uint8_t *tujuan, uint32_t maks);
     // Ambil frame yang terkumpul; dispfb menentukan target yang ditampilkan. null bila tidak ada gambar baru.

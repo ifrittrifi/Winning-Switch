@@ -2390,7 +2390,7 @@ void PS2Memory::submitGifPacket(GifPathId pathId, const uint8_t *data, uint32_t 
     if (g_gsRekam && !g_gsKeduanya)
     {
         // Paket tiap jalur sudah datang berurutan: urai di tempat, tanpa menyalin ke antrean.
-        g_gsRekam->paket(data, sizeBytes);
+        g_gsRekam->paket(data, sizeBytes, pathId == GifPathId::Path1);
         return;
     }
     if (m_gifArbiter)
