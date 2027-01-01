@@ -1,0 +1,4 @@
+// config.ini di folder NRO, dibuat otomatis bila belum ada.
+#pragma once
+struct Setelan { int resolusi = 2; bool lebar = false, fps = true, profil = false; };
+Setelan muatSetelan(const char *berkas);

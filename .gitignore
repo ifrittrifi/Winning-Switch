@@ -1,0 +1,6 @@
+*.o
+*.nro
+*.elf
+*.iso
+*.chd
+__pycache__/

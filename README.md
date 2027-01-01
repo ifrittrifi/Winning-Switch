@@ -1,0 +1,40 @@
+# Winning-Switch
+
+Port World Soccer Winning Eleven 10 (PS2, `SLPM-66374`, terjemahan Inggris) ke Nintendo Switch lewat rekompilasi statis.
+Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe015b1615eb1a5d63e15acf6d69561`),
+[MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
+**Repo ini harus tetap private: berisi kode game.**
+
+Status: dua pertandingan penuh selesai di simulasi PC. **NRO belum diuji di Switch.**
+
+## Memasang
+
+1. Ubah CHD menjadi ISO: `chdman extractdvd -i game.chd -o we10.iso`
+2. Salin ke kartu SD:
+   ```
+   sdmc:/switch/WinningEleven10/WinningEleven10.nro
+   sdmc:/switch/WinningEleven10/we10.iso      (nama bebas, asal .iso)
+   ```
+3. Tahan R saat membuka sebuah game, lalu pilih Winning Eleven 10. Lewat Album memorinya tidak cukup.
+
+Folder `disc/` (salinan berkas kecil), `memcard/` (simpanan), `pipa.bin` (shader), `config.ini`, dan
+`WinningEleven10.log` dibuat otomatis. Simpanan ada di `memcard/`; jangan dihapus.
+
+## Kontrol
+
+Posisi tombol sama dengan DualShock 2: A = ○ (pilih), B = ✕ (batal), X = △, Y = □, L/R = L1/R1, ZL/ZR = L2/R2,
+\+ = START, − = SELECT. Pengendali kedua menjadi pemain 2. Keluar: tahan + dan − selama 1 detik.
+
+## Susunan
+
+| Berkas | Guna |
+|---|---|
+| `rekompilasi/` | kode game hasil terjemahan (22 modul + ELF utama), dibuat `alat/susun.py` |
+| `ps2xRuntime/src/lib/vu/` | mikroprogram VU0/VU1 yang diterjemahkan (`alat/vu2cpp.py`) |
+| `ps2xRuntime/src/lib/gpu/` | perekam GS dan perender Vulkan |
+| `ps2xRuntime/platform/switch/` | utas, layar, suara, pad, log |
+| `ps2xRuntime/platform/sim/` | simulator PC (`alat/buat_ninja_sim.py`) |
+| `ps2xIOP/` | prosesor IOP (suara, disc, kartu memori) |
+| `catatan/` | catatan teknis dan hasil pengujian |
+
+Workflow (manual): `full-build` dari nol, `no-cache-build` hanya berkas yang berubah. Hasilnya artefak `WinningEleven10`.

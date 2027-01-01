@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# Pembuat build.ninja untuk simulasi PC (x86-64, tanpa layar)
+import glob,os,sys
+A=os.path.dirname(os.path.abspath(__file__));B=sys.argv[1];os.makedirs(B,exist_ok=True)
+CXX=os.environ.get('CXX','clang++')
+D='-DPS2X_SIM=1 -DPS2X_HAS_FFMPEG=0 -DPS2_RUNTIME_LOGS=%s'%os.environ.get('LOG','0')
+I=' '.join(f'-I{A}/{x}' for x in('ps2xRuntime/platform/sim','ps2xRuntime/include','ps2xRuntime/src/lib','ps2xRuntime/src/lib/Kernel','ps2xIOP/include','ps2xIOP/src','rekompilasi'))
+F=f'-std=c++20 -march=x86-64-v3 -ffp-contract=off -fno-strict-aliasing -w -g1 {D} {I}'
+G='-std=c++20 -march=x86-64-v3 -ffp-contract=off -fno-strict-aliasing -w %s %s'%(D,I)
+n=[f'cxx = {CXX}','rule cc','  command = $cxx $f -MD -MF $out.d -c $in -o $out','  depfile = $out.d','  deps = gcc','rule pch','  command = $cxx $f -MD -MF $out.d -x c++-header $in -o $out','  depfile = $out.d','  deps = gcc','rule link','  command = $cxx -rdynamic -o $out @$out.rsp -lpthread -ldl','  rspfile = $out.rsp','  rspfile_content = $in']
+O=[]
+def cc(p,f,extra='',imp=''):
+    o='obj/'+os.path.relpath(p,A).replace('/','_')+'.o';O.append(o);n.append(f'build {o}: cc {p}{" | "+imp if imp else ""}\n  f = {f} {extra}')
+bad=('vita','android','debug_panel')
+for p in sorted(glob.glob(f'{A}/ps2xRuntime/src/lib/**/*.cpp',recursive=True)+glob.glob(f'{A}/ps2xIOP/src/**/*.cpp',recursive=True)+glob.glob(f'{A}/ps2xRuntime/platform/sim/*.cpp')):
+    if any(b in os.path.basename(p) for b in bad): continue
+    cc(p,F,'-O2'+(f' -DVK_NO_PROTOTYPES -I{A}/vulkan' if 'gpu' in p else ''))
+n.append(f'build rk.pch: pch {A}/ps2xRuntime/include/rekompilasi.h\n  f = {G} -O1')
+for p in sorted(glob.glob(f'{A}/rekompilasi/*.cpp')):
+    t=os.path.basename(p); cc(p,G,'-O1' if t.startswith(('tabel_','modul')) else '-O1 -include-pch rk.pch','' if t.startswith(('tabel_','modul')) else 'rk.pch')
+n.append('build sim: link '+' '.join(O));n.append('default sim')
+open(f'{B}/build.ninja','w').write('\n'.join(n)+'\n')

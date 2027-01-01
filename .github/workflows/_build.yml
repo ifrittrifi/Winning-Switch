@@ -1,0 +1,82 @@
+# Job bersama untuk full-build.yml dan no-cache-build.yml (tidak dijalankan sendiri).
+#  cache=false: semua dikompilasi dari nol, lalu objeknya disimpan.
+#  cache=true : hanya berkas yang berubah dikompilasi ulang.
+# Hasil: WinningEleven10.nro + WinningEleven10.map.gz
+name: _build
+on:
+  workflow_call:
+    inputs:
+      cache:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  nro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: repo, persist-credentials: false }
+      - name: MesaBO2-Switch (dipin)
+        uses: actions/checkout@v4
+        with:
+          repository: ifrittrifi/MesaBO2-Switch
+          ref: ec3db004e54066cacac044e3f051ec8e1e208472
+          path: mb
+          persist-credentials: false
+      - name: sse2neon (dipin)
+        uses: actions/checkout@v4
+        with:
+          repository: DLTcollab/sse2neon
+          ref: 2272251cc3ad9cba8b8c47c4065811cfb396b802
+          path: sse2neon
+          persist-credentials: false
+      - name: SDK Mesa Horizon (dicek SHA-256)
+        run: |
+          set -euo pipefail
+          out="$(sh mb/tools/fetch-sdk.sh "$RUNNER_TEMP/sdk")"
+          echo "$out" | tail -n1 >> "$GITHUB_ENV"
+      - name: Versi image devkitA64
+        id: image
+        run: |
+          docker pull -q devkitpro/devkita64:latest
+          echo "id=$(docker image inspect --format '{{.Id}}' devkitpro/devkita64:latest | cut -c8-27)" >> "$GITHUB_OUTPUT"
+      - name: Pulihkan objek
+        if: ${{ inputs.cache }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/cache
+          key: we10-${{ steps.image.outputs.id }}-${{ github.run_id }}
+          restore-keys: we10-${{ steps.image.outputs.id }}-
+      - name: Kompilasi
+        id: kompilasi
+        env:
+          PAKAI_CACHE: ${{ inputs.cache && '1' || '0' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/out"
+          docker run --rm -e PAKAI_CACHE -e GITHUB_SHA -e REPO=/src/repo -e MB=/src/mb -e S2N=/src/sse2neon -e MESA_SDK=/sdk -e OUT=/out -e CACHE=/cache \
+            -v "$GITHUB_WORKSPACE:/src:ro" -v "$MESA_SDK:/sdk:ro" -v "$RUNNER_TEMP/out:/out" -v "$RUNNER_TEMP/cache:/cache" \
+            devkitpro/devkita64:latest bash /src/repo/alat/bangun.sh kompilasi
+      - name: Buang objek lama dari cache
+        if: always() && steps.kompilasi.outcome != 'skipped'
+        run: sudo find "$RUNNER_TEMP/cache" -name '*.o' -amin +400 -mmin +400 -delete || true
+      - name: Simpan objek
+        if: always() && steps.kompilasi.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/cache
+          key: we10-${{ steps.image.outputs.id }}-${{ github.run_id }}
+      - name: Tautkan
+        run: |
+          docker run --rm -e REPO=/src/repo -e MB=/src/mb -e S2N=/src/sse2neon -e MESA_SDK=/sdk -e OUT=/out \
+            -v "$GITHUB_WORKSPACE:/src:ro" -v "$MESA_SDK:/sdk:ro" -v "$RUNNER_TEMP/out:/out" \
+            devkitpro/devkita64:latest bash -c 'dkp-pacman -S --needed --noconfirm switch-zlib switch-libexpat >/dev/null && bash /src/repo/alat/bangun.sh tautkan'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WinningEleven10
+          path: |
+            ${{ runner.temp }}/out/WinningEleven10.nro
+            ${{ runner.temp }}/out/WinningEleven10.map.gz
+          if-no-files-found: error
+          retention-days: 14

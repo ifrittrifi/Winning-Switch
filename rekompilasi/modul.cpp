@@ -1,0 +1,26 @@
+#include "overlay.h"
+extern const ModulKode modul_main;
+extern const ModulKode modul_bootset;
+extern const ModulKode modul_defaultdataset;
+extern const ModulKode modul_edit;
+extern const ModulKode modul_ending;
+extern const ModulKode modul_enter;
+extern const ModulKode modul_formation;
+extern const ModulKode modul_game;
+extern const ModulKode modul_ime;
+extern const ModulKode modul_league_common;
+extern const ModulKode modul_leaguecup;
+extern const ModulKode modul_masterleague;
+extern const ModulKode modul_mc_conv;
+extern const ModulKode modul_memorycard;
+extern const ModulKode modul_result;
+extern const ModulKode modul_select;
+extern const ModulKode modul_select1;
+extern const ModulKode modul_title;
+extern const ModulKode modul_training_challenge;
+extern const ModulKode modul_training_common;
+extern const ModulKode modul_training_explanation;
+extern const ModulKode modul_training_free;
+extern const ModulKode modul_training_situation;
+const ModulKode* const g_modul[] = {&modul_main,&modul_bootset,&modul_defaultdataset,&modul_edit,&modul_ending,&modul_enter,&modul_formation,&modul_game,&modul_ime,&modul_league_common,&modul_leaguecup,&modul_masterleague,&modul_mc_conv,&modul_memorycard,&modul_result,&modul_select,&modul_select1,&modul_title,&modul_training_challenge,&modul_training_common,&modul_training_explanation,&modul_training_free,&modul_training_situation};
+const unsigned g_jumlahModul = 23;
