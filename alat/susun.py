@@ -154,7 +154,7 @@ def rapikan(txt,boleh,awal):
         if SETPC.match(l) and not any(hidup[min(x,n)] for x in suc[i]): stat['pc-mati']+=1; continue
         o.append(l)
     if isi:
-        kepala=kepala+['if (__builtin_expect(ctx->pc != 0x%xu, 0)) switch (ctx->pc) {'%awal]+[l for l in isi if int(CASE.match(l)[1],16)!=awal]+['default: break;','}'] if any(int(CASE.match(l)[1],16)!=awal for l in isi) else kepala
+        kepala=kepala+['if (__builtin_expect(ctx->pc != 0x%xu, 0)) switch (ps2Lanjut(ctx->pc)) {'%awal]+[l for l in isi if int(CASE.match(l)[1],16)!=awal]+['default: break;','}'] if any(int(CASE.match(l)[1],16)!=awal for l in isi) else kepala
     return '\n'.join(kepala+o)+'\n'
 os.makedirs(OUT,exist_ok=True);ditulis=set();terpakai=set()
 def simpan(p,t):   # jangan sentuh berkas yang isinya sama -> build bertahap
@@ -162,7 +162,7 @@ def simpan(p,t):   # jangan sentuh berkas yang isinya sama -> build bertahap
     if not (os.path.exists(p) and open(p).read()==t): open(p,'w').write(t);stat['berkas-berubah']+=1
 decl=['#pragma once','#include "ps2_runtime.h"']
 nf=0
-PAR='(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*)'
+PAR='(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*)'
 def dek(p):
     d=collections.defaultdict(set)
     for a,b in p: d[a].add(b)
@@ -237,14 +237,14 @@ print('titik masuk tabel',n0,'->',sum(len(v) for v in E.values()))
 for k in E:
     d=f"{GEN}/{k}/output";fs=sorted(f for f in os.listdir(d) if f.endswith('.cpp') and f!='register_functions.cpp')
     nama=sorted(set(E[k].values())|{f[:-4] for f in fs})
-    decl.append(f'namespace m_{k} {{');decl+= [f'void {n}(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime);' for n in nama]+['}']
+    decl.append(f'namespace m_{k} {{');decl+= [f'void {n}(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime);' for n in nama]+['}']
     buf=[];n=0;c=0;atas=set()
     def tulis():
         global nf
         simpan(f'{OUT}/{k}_{c:03}.cpp','#include "rekompilasi.h"\n'+dek(pakai)+''.join(sorted(atas))+'namespace m_%s {\n'%k+''.join(buf)+'}\n');nf+=1;atas.clear();pakai.clear()
     for f in fs:
         t,pk=HASIL[k,f]; pakai.update(pk)
-        t=t.replace('(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime)','(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)')
+        t=t.replace('(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime)','(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)')
         al=int(f[:-4].rsplit('_0x',1)[1],16)
         t=re.sub(r'^runtime->handleSyscall\(([^;]*)\);',r'if (__builtin_expect(runtime->handleSyscall(\1), 0)) return;',t,flags=re.M)
         for m_,a_,daftar in TAMBAL:
@@ -257,7 +257,7 @@ for k in E:
         if kun:
             nm,asli=GANTI[kun]; terpakai.add(kun); fn=f[:-4]
             atas.add(f'void ganti_{nm}(uint8_t*, R5900Context*, PS2Runtime*);\n')
-            par='(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)'
+            par='(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)'
             baru=f'void {fn}{par} {{ ::ganti_{nm}(rdram, ctx, runtime); }}\n'
             t=(t.replace(f'void {fn}(',f'void {fn}_asli(',1) if asli else '')+baru
         pakai.update((k,x) for x in re.findall(r'(?<![:\w])(\w+_0x[0-9a-f]+)\(rdram, ctx, runtime\)',t) if x!=f[:-4])

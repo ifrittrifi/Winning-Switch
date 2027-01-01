@@ -35,13 +35,15 @@ void surveiTulis(const char *); void surveiTrxTulis(const char *);
 #include <cxxabi.h>
 #include <map>
 #include <algorithm>
-static uintptr_t g_ip[400000], g_ipPemanggil[400000]; static volatile int g_nIp;
-static void ipSig(int, siginfo_t *, void *uc) { const int n = g_nIp; if (n < 400000) { g_ip[n] = uintptr_t(((ucontext_t *)uc)->uc_mcontext.gregs[REG_RIP]); g_ipPemanggil[n] = *reinterpret_cast<uintptr_t *>(((ucontext_t *)uc)->uc_mcontext.gregs[REG_RSP]); g_nIp = n + 1; } }
+#include <unistd.h>
+#include <sys/syscall.h>
+static uintptr_t g_ip[400000], g_ipPemanggil[400000]; static int g_ipTid[400000]; static volatile int g_nIp;
+static void ipSig(int, siginfo_t *, void *uc) { const int n = g_nIp; if (n < 400000) { g_ip[n] = uintptr_t(((ucontext_t *)uc)->uc_mcontext.gregs[REG_RIP]); g_ipPemanggil[n] = *reinterpret_cast<uintptr_t *>(((ucontext_t *)uc)->uc_mcontext.gregs[REG_RSP]); g_ipTid[n] = (int)syscall(SYS_gettid); g_nIp = n + 1; } }
 static void ipMulai() { g_nIp = 0; struct sigaction sa{}; sa.sa_flags = SA_SIGINFO | SA_RESTART; sa.sa_sigaction = ipSig; sigaction(SIGPROF, &sa, nullptr); itimerval t{{0, 1000}, {0, 1000}}; setitimer(ITIMER_PROF, &t, nullptr); }
 static void ipSelesai() {
     itimerval t{}; setitimer(ITIMER_PROF, &t, nullptr);
     std::map<std::string, int> m; const int n = g_nIp;
-    if (FILE *f = std::fopen("ip.txt", "w")) { for (int i = 0; i < n; ++i) { Dl_info d{}; dladdr((void *)g_ip[i], &d); Dl_info e{}; dladdr((void *)g_ipPemanggil[i], &e); std::fprintf(f, "%s %lx %s %lx\n", d.dli_fname ? d.dli_fname : "-", (unsigned long)(g_ip[i] - (uintptr_t)d.dli_fbase), e.dli_fname ? e.dli_fname : "-", (unsigned long)(g_ipPemanggil[i] - (uintptr_t)e.dli_fbase)); } std::fclose(f); }
+    if (FILE *f = std::fopen("ip.txt", "w")) { for (int i = 0; i < n; ++i) { Dl_info d{}; dladdr((void *)g_ip[i], &d); Dl_info e{}; dladdr((void *)g_ipPemanggil[i], &e); std::fprintf(f, "%s %lx %s %lx %d\n", d.dli_fname ? d.dli_fname : "-", (unsigned long)(g_ip[i] - (uintptr_t)d.dli_fbase), e.dli_fname ? e.dli_fname : "-", (unsigned long)(g_ipPemanggil[i] - (uintptr_t)e.dli_fbase), g_ipTid[i]); } std::fclose(f); }
     for (int i = 0; i < n; ++i) { Dl_info d; std::string s = "?"; if (dladdr((void *)g_ip[i], &d) && d.dli_sname) { int st; char *q = abi::__cxa_demangle(d.dli_sname, nullptr, nullptr, &st); s = q ? q : d.dli_sname; free(q); const size_t k = s.find('('); if (k != std::string::npos) s.resize(k); } else if (d.dli_fname) { char b[64]; std::snprintf(b, sizeof b, "?%lx", (unsigned long)(g_ip[i] - (uintptr_t)d.dli_fbase) >> 12); s = b; } ++m[s]; }
     std::vector<std::pair<int, std::string>> v; for (auto &e : m) v.push_back({e.second, e.first}); std::sort(v.rbegin(), v.rend());
     int game = 0; for (auto &e : v) if (e.second.compare(0, 2, "m_") == 0) game += e.first;
@@ -102,7 +104,8 @@ static void potret(PS2Runtime &rt, const char *nama)
     std::printf("potret %s %ux%u\n", nama, w, h);
 }
 static std::map<std::tuple<int, int, uint32_t, uint32_t>, uint64_t> g_sys; static bool g_jejakSys = false;
-void simJejakSyscall(PS2Runtime &rt, uint32_t id, uint32_t ra, uint32_t a0) { if (g_jejakSys) ++g_sys[{rt.eeScheduler().currentThreadIdSim(), (int)id, ra, a0}]; }
+void simJejakSyscall(PS2Runtime &rt, uint32_t id, uint32_t ra, uint32_t a0) {
+    static const char *js = std::getenv("JEJAK_SEMA"); if (js && id >= 0x40 && id <= 0x45) std::fprintf(stderr, "sema %x a0=%u ra=%x utas=%d cyc=%llu\n", id, a0, ra, rt.eeScheduler().currentThreadIdSim(), (unsigned long long)rt.eeScheduler().currentVSyncTick()); if (g_jejakSys) ++g_sys[{rt.eeScheduler().currentThreadIdSim(), (int)id, ra, a0}]; }
 #include <ucontext.h>
 static void *g_pcs[200000]; static volatile int g_npc = 0;
 static void profPc(int, siginfo_t *, void *u) { int i = g_npc; if (i < 200000) { g_pcs[i] = (void *)((ucontext_t *)u)->uc_mcontext.gregs[REG_RIP]; g_npc = i + 1; } }
@@ -119,14 +122,15 @@ static void lapor(unsigned maks) {
     for (auto *m : {&d, &t}) { std::vector<std::pair<int, std::string>> v; for (auto &x : *m) v.push_back({x.second, x.first}); std::sort(v.rbegin(), v.rend()); std::puts(m == &d ? "-- langsung" : "-- termasuk anak"); for (size_t i = 0; i < v.size() && i < maks; ++i) std::printf("%5.1f%% %s\n", 100.0 * v[i].first / n, v[i].second.c_str()); }
 }
 void simTumpukan(FILE *f) { void *b[48]; int n = backtrace(b, 48); std::fputs("  TUMPUK", f); for (int i = 2; i < n; ++i) { auto s = namaFn(b[i]); size_t p = s.rfind("_0x"); if (p != s.npos) std::fprintf(f, " %s", s.c_str() + p + 3); } std::fputc('\n', f); }
-PS2Memory *g_memSim;
+void iopHitung(uint64_t &, uint64_t &);
+PS2Memory *g_memSim; PS2Runtime *g_rtSim;
 bool gpuSimMulai(int, bool); void gpuSimVsync(uint64_t, uint64_t); void gpuSimPotret(const char *); void gpuSimStatus();
 extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
 {
     {
         static bool mulai;
         if (!mulai) { mulai = true; if (const char *e = std::getenv("GPU_SIM")) if (!gpuSimMulai(std::atoi(e), std::getenv("GPU_SAJA") == nullptr)) std::fprintf(stderr, "GPU simulasi gagal\n"); }
-        g_memSim = &rt.memory();
+        g_memSim = &rt.memory(); g_rtSim = &rt;
         auto &g = rt.memory().gs();
         const bool dua = (g.pmode & 3) == 2;
         gpuSimVsync(dua ? g.dispfb2 : g.dispfb1, dua ? g.display2 : g.display1);
@@ -169,7 +173,9 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         else if (k == "profip") ipSelesai();
         else if (k == "potretgpu") gpuSimPotret(a);
         else if (k == "gpu") gpuSimStatus();
+        else if (k == "lambat") { extern uint64_t g_hitungLambat[4]; uint64_t w = 0, t = 0; iopHitung(w, t); std::printf("lambat cermin=%llu scratch=%llu io=%llu iop-kerja=%.0fms iop-tunggu=%.0fms\n", (unsigned long long)g_hitungLambat[0], (unsigned long long)g_hitungLambat[1], (unsigned long long)g_hitungLambat[2], w/1e6, t/1e6); }
         else if (k == "lempar") { extern uint64_t g_lemparEe; std::printf("lempar=%llu\n", (unsigned long long)g_lemparEe); }
+        else if (k == "catat2d") { extern FILE *g_catat2D; g_catat2D = std::fopen(a, "w"); }
         else if (k == "gscatat") { extern FILE *g_gsCatat; if (g_gsCatat) { std::fclose(g_gsCatat); g_gsCatat = nullptr; } else g_gsCatat = std::fopen(a, "w"); }
         else if (k == "pantau") pantauan(rt.memory().getRDRAM() + std::strtoul(a, nullptr, 0));
         else if (k == "gs") { auto &g = rt.memory().gs(); auto &m = rt.memory();

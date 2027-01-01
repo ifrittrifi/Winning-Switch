@@ -508,10 +508,12 @@ bool PS2IopHostAdapter::invokeGuestFunction(uint64_t callToken,
     return false;
 }
 
+bool iopAntreSif(uint32_t id, const void *d, size_t n);
 bool PS2IopHostAdapter::sendSifCommand(uint32_t commandId,
                                        const void *packet,
                                        size_t packetSize)
 {
+    if (iopAntreSif(commandId, packet, packetSize)) return true;   // dipanggil dari utas IOP
     uint8_t *const rdram = m_activeRdram
                                ? m_activeRdram
                                : m_runtime.memory().getRDRAM();

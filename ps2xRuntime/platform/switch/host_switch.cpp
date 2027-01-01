@@ -1,6 +1,7 @@
 // World Soccer Winning Eleven 10 untuk Switch: utas, layar (MesaBO2/Vulkan), suara, pad, dan log.
 // Inti 0: layar. Inti 1: CPU PS2. Inti 2: VU1 + daftar gambar + suara.
 // Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/Winning-Switch/Winning-Switch.log
+#include <cmath>
 #include <mesabo2/mesabo2.h>
 #include <switch.h>
 #include <sys/iosupport.h>
@@ -111,17 +112,24 @@ static void galatCpp()
 }
 
 // ---------- utas ----------
-static Handle g_pegangan[2];   // 0 = CPU PS2, 1 = jalur GS
+static Handle g_pegangan[6];   // menurut peran: 0 = CPU PS2, 1 = jalur GS
+// waktu CPU nyata sebuah utas (bukan waktu tunggu), dalam tik 19,2 MHz
+static u64 utasTik(int peran)
+{
+    u64 t = 0;
+    if (!g_pegangan[peran] || (R_FAILED(svcGetInfo(&t, 25, g_pegangan[peran], ~0ull)) && R_FAILED(svcGetInfo(&t, 0xF0000002, g_pegangan[peran], ~0ull)))) return 0;
+    return t;
+}
 void utasBuat(const char *nama, int peran, std::function<void()> f)
 {
     struct Isi { std::function<void()> f; Thread t; };
     static const struct { int inti, prio; size_t tumpuk; } k[] = {
-        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}};
+        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}, {0, 0x2B, 4u << 20}};
     auto *x = new Isi{std::move(f), {}};
     Result r = threadCreate(&x->t, [](void *p) { static_cast<Isi *>(p)->f(); }, x, nullptr, k[peran].tumpuk, k[peran].prio, k[peran].inti);
     if (R_SUCCEEDED(r)) r = threadStart(&x->t);
     fprintf(stderr, "[utas] %s inti=%d hasil=0x%X\n", nama, k[peran].inti, r);
-    if (R_SUCCEEDED(r) && peran <= UTAS_GS) g_pegangan[peran] = x->t.handle;
+    if (R_SUCCEEDED(r)) g_pegangan[peran] = x->t.handle;
 }
 
 // ---------- antrean frame: jalur GS -> utas layar ----------
@@ -208,8 +216,11 @@ static u64 padPerbarui()
         p.ada = padIsConnected(&g_padSw[i]);
         for (const auto &m : peta) if (t & m.sw) p.tombol |= 1u << m.bit;
         const HidAnalogStickState l = padGetStickPos(&g_padSw[i], 0), r = padGetStickPos(&g_padSw[i], 1);
-        auto n = [](int v) { return std::clamp(v / 32767.0f, -1.0f, 1.0f); };
-        p.lx = n(l.x); p.ly = -n(l.y); p.rx = n(r.x); p.ry = -n(r.y);
+        // zona mati melingkar 12%: stik yang sedikit bergeser dari tengah tidak menggerakkan pemain
+        auto n = [](const HidAnalogStickState &s, float &x, float &y) {
+            const float a = s.x / 32767.0f, b = s.y / 32767.0f, d = std::sqrt(a * a + b * b), k = d <= 0.12f ? 0.0f : std::min(1.0f, (d - 0.12f) / 0.83f) / d;
+            x = std::clamp(a * k, -1.0f, 1.0f); y = std::clamp(-b * k, -1.0f, 1.0f); };
+        n(l, p.lx, p.ly); n(r, p.rx, p.ry);
         padTulis(i, p);
     }
     return padGetButtons(&g_padSw[0]);
@@ -384,6 +395,10 @@ static void utama()
             fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu lempar=%llu pcGame=0x%X\n",
                 (unsigned long long)gameVsync(), (tampil - tampilLama) / d, (j.kerjaNs - jl.kerjaNs) / 1e6 / std::max<u64>(1, tampil - tampilLama), (j.tungguNs - jl.tungguNs) / 1e6 / std::max<u64>(1, tampil - tampilLama),
                 rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), (unsigned long long)g_lemparEe, gamePc());
+            static u64 tikLama[6];
+            const int urut[4] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA}; double ms[4];
+            for (int i = 0; i < 4; ++i) { const u64 x = utasTik(urut[i]); ms[i] = (x - tikLama[urut[i]]) * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama); tikLama[urut[i]] = x; }
+            fprintf(stderr, "[cpu] ms per vsync: ee=%.1f gs=%.1f iop=%.1f suara=%.2f\n", ms[0], ms[1], ms[2], ms[3]);
             status = kini; jl = j; tampilLama = tampil; rekamPuncak = 0;
         }
         if (henti)

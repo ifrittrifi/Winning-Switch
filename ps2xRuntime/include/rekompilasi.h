@@ -7,7 +7,9 @@
 #include "ps2_stubs.h"
 #include "deklarasi.h"
 // Anggaran siklus EE: dikurangi inline, scheduler hanya dipanggil saat habis.
-extern int32_t g_anggaranEe;
+extern __attribute__((visibility("hidden"))) int32_t g_anggaranEe;
+// Titik lanjut jarang dipakai: nilainya disamarkan agar pohon perbandingannya tidak ikut dijalankan pada panggilan biasa.
+static inline __attribute__((always_inline)) uint32_t ps2Lanjut(uint32_t pc) { __asm__("" : "+r"(pc)); return pc; }
 bool ps2AnggaranHabis(PS2Runtime *runtime) noexcept;
 #define PS2_CEK(n) (__builtin_expect((g_anggaranEe -= (n)) < 0, 0) && ps2AnggaranHabis(runtime))
 #define PS2_TABEL(t) ps2AmbilFungsi(runtime, (t))

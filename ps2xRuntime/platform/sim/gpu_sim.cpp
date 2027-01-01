@@ -1,4 +1,5 @@
 // GPU simulasi: lavapipe tanpa jendela, digambar sinkron tiap vsync, hasilnya bisa dipotret.
+#include "ps2_runtime.h"
 #include "../../src/lib/gpu/gpu_vk.h"
 #include <chrono>
 #include <cstdio>
@@ -74,7 +75,7 @@ void gpuSimVsync(uint64_t dispfb, uint64_t display)
 {
     if (!g_gsRekam) return;
     static int j = -1;
-    if (j < 0) { j = std::getenv("JALUR") ? 1 : 0; if (j) { extern PS2Memory *g_memSim; jalurMulai(*g_memSim, [](std::unique_ptr<GpFrame> f) { if (!g_kosong) gambar(f.get(), -1); g_gsRekam->kembalikan(std::move(f)); }); } }
+    if (j < 0) { j = std::getenv("JALUR") ? 1 : 0; if (j) { extern PS2Memory *g_memSim; jalurMulai(*g_memSim, [](std::unique_ptr<GpFrame> f) { if (!g_kosong) gambar(f.get(), -1); g_gsRekam->kembalikan(std::move(f)); }); extern PS2Runtime *g_rtSim; if (std::getenv("IOP_PISAH")) g_rtSim->iopParalelMulai(); } }
     if (j) { jalurVsync(dispfb, display); return; }
     auto f = g_gsRekam->selesai(dispfb, display);
     if (!g_kosong) gambar(f.get(), -1);

@@ -1,118 +1,4782 @@
 #include "rekompilasi.h"
-namespace m_edit {
-void sub_00B879F0_0xb879f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-}
-namespace m_game {
-void sub_00B868E0_0xb868e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B87AD0_0xb87ad0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B87B20_0xb87b20(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B87B90_0xb87b90(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
+namespace m_main {
+void sub_00103BB8_0x103bb8(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00103F50_0x103f50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00103FF8_0x103ff8(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001040A0_0x1040a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0011CE68_0x11ce68(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0011CF68_0x11cf68(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0011D198_0x11d198(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00127340_0x127340(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0012D9C0_0x12d9c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001776F0_0x1776f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019F590_0x19f590(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019FAC0_0x19fac0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019FB10_0x19fb10(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019FC00_0x19fc00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019FC10_0x19fc10(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0019FC20_0x19fc20(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A0870_0x1a0870(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A08D0_0x1a08d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A0940_0x1a0940(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A09A0_0x1a09a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A09E0_0x1a09e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A09F0_0x1a09f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A62D0_0x1a62d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001AB0F0_0x1ab0f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001BEDF8_0x1bedf8(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001BEF00_0x1bef00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FF0A0_0x1ff0a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0026F690_0x26f690(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0026FCC0_0x26fcc0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00271FD0_0x271fd0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0028C8D0_0x28c8d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0028EAC0_0x28eac0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0028ED70_0x28ed70(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0028F250_0x28f250(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0028F9E0_0x28f9e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002905D0_0x2905d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002913E0_0x2913e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00291C50_0x291c50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00294E90_0x294e90(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00294F70_0x294f70(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295140_0x295140(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295300_0x295300(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295AE0_0x295ae0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295D20_0x295d20(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295DC0_0x295dc0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00295EC0_0x295ec0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00296970_0x296970(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00297360_0x297360(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002975C0_0x2975c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00298540_0x298540(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00298940_0x298940(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00298C60_0x298c60(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002990A0_0x2990a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00299200_0x299200(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00299B50_0x299b50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00299EC0_0x299ec0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029A0F0_0x29a0f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029A240_0x29a240(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029A4F0_0x29a4f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029B560_0x29b560(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029BAA0_0x29baa0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029BC50_0x29bc50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029C884_0x29c884(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029CE00_0x29ce00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029CEC0_0x29cec0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0029E130_0x29e130(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002A2A50_0x2a2a50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_002A69E0_0x2a69e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
 namespace m_main {
-void sub_00103BB8_0x103bb8(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00103F50_0x103f50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00103FF8_0x103ff8(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001040A0_0x1040a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00127340_0x127340(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0012D9C0_0x12d9c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001776F0_0x1776f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019F590_0x19f590(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FAC0_0x19fac0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FB10_0x19fb10(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FB80_0x19fb80(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FC00_0x19fc00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FC10_0x19fc10(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0019FC20_0x19fc20(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A0870_0x1a0870(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A08D0_0x1a08d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A0940_0x1a0940(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A09A0_0x1a09a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A09E0_0x1a09e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A09F0_0x1a09f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A0A50_0x1a0a50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A0AD0_0x1a0ad0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A62D0_0x1a62d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001AB0F0_0x1ab0f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001BEDF8_0x1bedf8(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001BEF00_0x1bef00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF0A0_0x1ff0a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0026F690_0x26f690(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0026FCC0_0x26fcc0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00271FD0_0x271fd0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0028C8D0_0x28c8d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0028EAC0_0x28eac0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0028ED70_0x28ed70(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0028F250_0x28f250(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0028F9E0_0x28f9e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002905D0_0x2905d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002913E0_0x2913e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00291C50_0x291c50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002935C0_0x2935c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00294F70_0x294f70(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00295140_0x295140(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002952D0_0x2952d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00295300_0x295300(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00295AE0_0x295ae0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00295D20_0x295d20(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00295DC0_0x295dc0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002975C0_0x2975c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00298540_0x298540(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00298940_0x298940(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00298C60_0x298c60(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002990A0_0x2990a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00299200_0x299200(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00299730_0x299730(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00299960_0x299960(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00299B50_0x299b50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00299EC0_0x299ec0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029A0F0_0x29a0f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029A240_0x29a240(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029A4F0_0x29a4f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029B560_0x29b560(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029BAA0_0x29baa0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029BC50_0x29bc50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029C640_0x29c640(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029C884_0x29c884(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029CB40_0x29cb40(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029CE00_0x29ce00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029CEC0_0x29cec0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029CF44_0x29cf44(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D0D0_0x29d0d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D210_0x29d210(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D4F0_0x29d4f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D540_0x29d540(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D550_0x29d550(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D790_0x29d790(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D7D0_0x29d7d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D800_0x29d800(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029D810_0x29d810(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DB90_0x29db90(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DE00_0x29de00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DE10_0x29de10(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DE20_0x29de20(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DFC0_0x29dfc0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DFD0_0x29dfd0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029DFE0_0x29dfe0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E050_0x29e050(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E060_0x29e060(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E080_0x29e080(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E100_0x29e100(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E130_0x29e130(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029E2E0_0x29e2e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029EA70_0x29ea70(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029ED40_0x29ed40(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029F390_0x29f390(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029F454_0x29f454(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029F50C_0x29f50c(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029F884_0x29f884(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0029F960_0x29f960(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002A0370_0x2a0370(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002A2A50_0x2a2a50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_002A69E0_0x2a69e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00294430_0x294430(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x294430u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x2944acu: goto label_2944ac;
+case 0x2944fcu: goto label_2944fc;
+case 0x294534u: goto label_294534;
+case 0x294544u: goto label_294544;
+case 0x294554u: goto label_294554;
+case 0x294564u: goto label_294564;
+case 0x294574u: goto label_294574;
+case 0x294584u: goto label_294584;
+case 0x294594u: goto label_294594;
+default: break;
 }
-namespace m_main {
-void sub_00297360_0x297360(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x297360u, 0)) switch (ctx->pc) {
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
+{ uint32_t bits = FAST_READ32(0x5C1C08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 6512));
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1970u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1970u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1974u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1974u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1978u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1978u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1980u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1980u, _value); } while (0);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1984u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1984u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1988u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1988u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C19A0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C19A0u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C19A4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C19A4u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C19A8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C19A8u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1990u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1990u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1994u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1994u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1998u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1998u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C19B0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C19B0u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C19B4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C19B4u, _value); } while (0);
+{
+const bool branch_taken_0x29448c = ((ctx->fcr31 & 0x800000));
+WRITE32(ADD32(GPR_U32(ctx, 16), 72), GPR_U32(ctx, 0));
+if (branch_taken_0x29448c) {
+goto label_29449c;
+}
+}
+{
+const bool branch_taken_0x294494 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+if (branch_taken_0x294494) {
+goto label_2944b0;
+}
+}
+label_29449c:
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2944a0 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2944a0) {
+goto label_29459c;
+}
+}
+ctx->f[2] = FPU_NEG_S(ctx->f[2]);
+label_2944ac:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+label_2944b0:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17579 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)57344);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 80), bits); }
+{ uint32_t bits = FAST_READ32(0x5C1C08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2944e4 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2944e4) {
+goto label_2944fc;
+}
+}
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2944f0 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2944f0) {
+goto label_2945a8;
+}
+}
+ctx->f[2] = FPU_NEG_S(ctx->f[2]);
+label_2944fc:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17216 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17579 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)57344);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 88));
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 44));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+SET_GPR_U32(ctx, 31, 0x294534u);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 84), bits); }
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294534u);
+label_294534:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 132));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294544u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 44));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294544u);
+label_294544:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 176));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294554u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 44));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294554u);
+label_294554:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 220));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294564u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 44));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294564u);
+label_294564:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 264));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294574u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 60));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294574u);
+label_294574:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 324));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294584u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 60));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294584u);
+label_294584:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 384));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U32(ctx, 31, 0x294594u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 60));
+PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x294594u);
+label_294594:
+{
+const bool branch_taken_0x294594 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
+if (branch_taken_0x294594) {
+goto label_2945b8;
+}
+}
+label_29459c:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{
+const bool branch_taken_0x2945a0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 7168)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+if (branch_taken_0x2945a0) {
+ctx->pc = 0x2944ACu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_2944ac;
+}
+}
+label_2945a8:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{
+const bool branch_taken_0x2945ac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 7168)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+if (branch_taken_0x2945ac) {
+ctx->pc = 0x2944FCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_2944fc;
+}
+}
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
+label_2945b8:
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x2945d0u;
+}
+void sub_002945D0_0x2945d0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x2945d0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x2946c0u: goto label_2946c0;
+case 0x29471cu: goto label_29471c;
+default: break;
+}
+SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934744)));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)17008 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16960 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[12]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[1], ctx->f[2]); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[3] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294608 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294608) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16153 << 16));
+goto label_294618;
+}
+}
+{
+const bool branch_taken_0x294610 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16672 << 16));
+if (branch_taken_0x294610) {
+goto label_294648;
+}
+}
+label_294618:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)39321);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[3] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294634 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294634) {
+ctx->f[3] = FPU_MOV_S(ctx->f[1]);
+goto label_294644;
+}
+}
+{
+const bool branch_taken_0x29463c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x29463c) {
+goto label_294644;
+}
+}
+label_294644:
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16672 << 16));
+label_294648:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[3], ctx->f[0]); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294668 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294668) {
+goto label_294674;
+}
+}
+ctx->f[0] = FPU_MOV_S(ctx->f[1]);
+label_294674:
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 16)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)8);
+{
+const bool branch_taken_0x29467c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x29467c) {
+SET_GPR_ZE32(ctx, 7, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+goto label_2946d0;
+}
+}
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+{
+const bool branch_taken_0x294688 = (GPR_S64(ctx, 3) < 0);
+if (branch_taken_0x294688) {
+SET_GPR_S32(ctx, 6, (int32_t)SRL32(GPR_U32(ctx, 3), 1));
+goto label_29469c;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x294694 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x294694) {
+goto label_2946b4;
+}
+}
+label_29469c:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[1]);
+label_2946b4:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2946b8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2946b8) {
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 16)));
+goto label_294818;
+}
+}
+label_2946c0:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x2946c8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+if (branch_taken_0x2946c8) {
+goto label_294714;
+}
+}
+label_2946d0:
+{
+const bool branch_taken_0x2946d0 = (GPR_S64(ctx, 7) < 0);
+if (branch_taken_0x2946d0) {
+SET_GPR_S32(ctx, 6, (int32_t)SRL32(GPR_U32(ctx, 7), 1));
+goto label_2946e4;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x2946dc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x2946dc) {
+goto label_2946fc;
+}
+}
+label_2946e4:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 7) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[1]);
+label_2946fc:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294700 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294700) {
+goto label_294710;
+}
+}
+WRITE16(ADD32(GPR_U32(ctx, 5), 14), (uint16_t)GPR_U32(ctx, 7));
+WRITE16(ADD32(GPR_U32(ctx, 5), 12), (uint16_t)GPR_U32(ctx, 0));
+label_294710:
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+label_294714:
+{
+const bool branch_taken_0x294714 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x294714) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+goto label_294830;
+}
+}
+label_29471c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[2], ctx->f[1]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 4), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 1));
+WRITE16(ADD32(GPR_U32(ctx, 5), 12), (uint16_t)GPR_U32(ctx, 3));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294744 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294744) {
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 20), bits); }
+goto label_29474c;
+}
+}
+label_29474c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294758 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294758) {
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 24), bits); }
+goto label_294760;
+}
+}
+label_294760:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29476c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x29476c) {
+ctx->f[3] = FPU_MOV_S(ctx->f[1]);
+goto label_294774;
+}
+}
+label_294774:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294780 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294780) {
+ctx->f[1] = FPU_MOV_S(ctx->f[2]);
+goto label_294788;
+}
+}
+label_294788:
+SET_GPR_ZE32(ctx, 6, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+ctx->f[5] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 14)));
+SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 3)));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[2], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[1], ctx->f[2]); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[4], ctx->f[1]));
+ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[3], ctx->f[5]));
+ctx->f[1] = FPU_MUL_S(ctx->f[3], ctx->f[1]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 16)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)8);
+{
+const bool branch_taken_0x2947d0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x2947d0) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+goto label_294804;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+ctx->f[3] = FPU_SUB_S(ctx->f[0], ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[4], ctx->f[1]));
+ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[3], ctx->f[2]));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+label_294804:
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 36), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x294810 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+if (branch_taken_0x294810) {
+goto label_294860;
+}
+}
+label_294818:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8);
+WRITE16(ADD32(GPR_U32(ctx, 5), 16), (uint16_t)GPR_U32(ctx, 3));
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 12)));
+WRITE16(ADD32(GPR_U32(ctx, 5), 14), (uint16_t)GPR_U32(ctx, 3));
+{
+const bool branch_taken_0x294828 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 5), 12), (uint16_t)GPR_U32(ctx, 0));
+if (branch_taken_0x294828) {
+ctx->pc = 0x2946C0u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_2946c0;
+}
+}
+label_294830:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[2]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 4), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 8), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 28), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 32), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 24), bits); }
+{
+const bool branch_taken_0x294858 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 20), bits); }
+if (branch_taken_0x294858) {
+ctx->pc = 0x29471Cu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_29471c;
+}
+}
+label_294860:
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x294870u;
+}
+void sub_00294870_0x294870(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x294870u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x294994u: goto label_294994;
+case 0x294af4u: goto label_294af4;
+case 0x294bccu: goto label_294bcc;
+case 0x294bdcu: goto label_294bdc;
+case 0x294bfcu: goto label_294bfc;
+case 0x294cf8u: goto label_294cf8;
+default: break;
+}
+SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934744)));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)17008 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17136 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[12]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[1], ctx->f[2]); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2948a8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2948a8) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16448 << 16));
+goto label_2948b8;
+}
+}
+{
+const bool branch_taken_0x2948b0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16704 << 16));
+if (branch_taken_0x2948b0) {
+goto label_2948e4;
+}
+}
+label_2948b8:
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2948d0 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2948d0) {
+ctx->f[0] = FPU_MOV_S(ctx->f[1]);
+goto label_2948e0;
+}
+}
+{
+const bool branch_taken_0x2948d8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x2948d8) {
+goto label_2948e0;
+}
+}
+label_2948e0:
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16704 << 16));
+label_2948e4:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[3] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[3], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294904 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294904) {
+goto label_294910;
+}
+}
+ctx->f[3] = FPU_MOV_S(ctx->f[1]);
+label_294910:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[2], ctx->f[1]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 4), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 8)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 1));
+WRITE16(ADD32(GPR_U32(ctx, 5), 8), (uint16_t)GPR_U32(ctx, 3));
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)8);
+{
+const bool branch_taken_0x294934 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x294934) {
+goto label_2949a4;
+}
+}
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 8)));
+{
+const bool branch_taken_0x294940 = (GPR_S64(ctx, 3) < 0);
+if (branch_taken_0x294940) {
+SET_GPR_S32(ctx, 6, (int32_t)SRL32(GPR_U32(ctx, 3), 1));
+goto label_294954;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x29494c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[3] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x29494c) {
+goto label_29496c;
+}
+}
+label_294954:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[3] = FPU_CVT_S_W(tmp); }
+ctx->f[3] = FPU_ADD_S(ctx->f[3], ctx->f[3]);
+label_29496c:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934744)));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16656 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[2], ctx->f[1]); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29498c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29498c) {
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+goto label_294b14;
+}
+}
+label_294994:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 56), bits); }
+label_2949a4:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
+ctx->f[2] = FPU_SUB_S(ctx->f[3], ctx->f[1]);
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 48)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[4], ctx->f[7]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 44)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[2] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[2], ctx->f[6]));
+{ if (ctx->f[3] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[2] = FPU_DIV_S(ctx->f[2], ctx->f[3]); }
+ctx->f[3] = FPU_SUB_S(ctx->f[2], ctx->f[6]);
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[3]);
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2949d8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2949d8) {
+goto label_294b74;
+}
+}
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 52)));
+{
+const bool branch_taken_0x2949e4 = (GPR_S64(ctx, 3) < 0);
+if (branch_taken_0x2949e4) {
+SET_GPR_S32(ctx, 6, (int32_t)SRL32(GPR_U32(ctx, 3), 1));
+goto label_2949f8;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x2949f0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[5] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x2949f0) {
+goto label_294a10;
+}
+}
+label_2949f8:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[5] = FPU_CVT_S_W(tmp); }
+ctx->f[5] = FPU_ADD_S(ctx->f[5], ctx->f[5]);
+label_294a10:
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16256 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[4] = FPU_ADD_S(ctx->f[4], ctx->f[5]);
+SET_GPR_ZE32(ctx, 6, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)1);
+{
+const bool branch_taken_0x294a2c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[4]);
+if (branch_taken_0x294a2c) {
+goto label_294b50;
+}
+}
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)2);
+{
+const bool branch_taken_0x294a38 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x294a38) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+goto label_294a80;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[5], ctx->f[6]));
+ctx->f[5] = FPU_SUB_S(ctx->f_acc, FPU_MUL_S(ctx->f[7], ctx->f[1]));
+ctx->f[4] = FPU_ADD_S(ctx->f[4], ctx->f[5]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 16), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[5] = FPU_SUB_S(ctx->f[5], ctx->f[1]);
+ctx->f[4] = FPU_ADD_S(ctx->f[4], ctx->f[5]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 28), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4);
+{
+const bool branch_taken_0x294a78 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 5), 10), (uint16_t)GPR_U32(ctx, 3));
+if (branch_taken_0x294a78) {
+goto label_294aa0;
+}
+}
+label_294a80:
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[4], ctx->f[5]));
+ctx->f[4] = FPU_SUB_S(ctx->f_acc, FPU_MUL_S(ctx->f[7], ctx->f[1]));
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 16), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[4] = FPU_SUB_S(ctx->f[4], ctx->f[1]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 28), bits); }
+label_294aa0:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 48)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[5], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294aac = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294aac) {
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 36), bits); }
+goto label_294ac8;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[5], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294abc = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294abc) {
+goto label_294ac8;
+}
+}
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 40), bits); }
+label_294ac8:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16204 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+ctx->f[4] = FPU_MUL_S(ctx->f[4], ctx->f[0]);
+ctx->f[5] = FPU_SUB_S(ctx->f[6], ctx->f[5]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[5], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294aec = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294aec) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+goto label_294b20;
+}
+}
+label_294af4:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 48)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[4] = FPU_MUL_S(ctx->f[4], ctx->f[1]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 12), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 24), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)2);
+{
+const bool branch_taken_0x294b0c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 5), 10), (uint16_t)GPR_U32(ctx, 3));
+if (branch_taken_0x294b0c) {
+goto label_294b74;
+}
+}
+label_294b14:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8);
+{
+const bool branch_taken_0x294b18 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 5), 10), (uint16_t)GPR_U32(ctx, 3));
+if (branch_taken_0x294b18) {
+ctx->pc = 0x294994u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294994;
+}
+}
+label_294b20:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[4] = FPU_SUB_S(ctx->f[4], ctx->f[5]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 16), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[4] = FPU_SUB_S(ctx->f[4], ctx->f[5]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 28), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 20), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{
+const bool branch_taken_0x294b48 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 32), bits); }
+if (branch_taken_0x294b48) {
+ctx->pc = 0x294AF4u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294af4;
+}
+}
+label_294b50:
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 40), bits); }
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 36), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[4] = FPU_MUL_S(ctx->f[4], ctx->f[1]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 12), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 24), bits); }
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)1);
+WRITE16(ADD32(GPR_U32(ctx, 5), 10), (uint16_t)GPR_U32(ctx, 3));
+label_294b74:
+SET_GPR_ZE32(ctx, 6, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)8);
+{
+const bool branch_taken_0x294b7c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x294b7c) {
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+goto label_294bcc;
+}
+}
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)4);
+{
+const bool branch_taken_0x294b88 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x294b88) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+goto label_294c48;
+}
+}
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)2);
+{
+const bool branch_taken_0x294b94 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x294b94) {
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+goto label_294bcc;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+{ if (ctx->f[6] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[6] = FPU_DIV_S(ctx->f[7], ctx->f[6]); }
+ctx->f[1] = FPU_ADD_S(ctx->f[4], ctx->f[1]);
+ctx->f[1] = FPU_MUL_S(ctx->f[5], ctx->f[1]);
+FPU_SET_ACC(ctx, FPU_MUL_S(ctx->f[5], ctx->f[1]));
+ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[5], ctx->f[6]));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+label_294bcc:
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
+{
+const bool branch_taken_0x294bd4 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x294bd4) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+goto label_294c8c;
+}
+}
+label_294bdc:
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294be8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294be8) {
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 52)));
+goto label_294dc4;
+}
+}
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 44), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 48), bits); }
+WRITE16(ADD32(GPR_U32(ctx, 5), 52), (uint16_t)GPR_U32(ctx, 0));
+label_294bfc:
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)16076 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[4] = FPU_MUL_S(ctx->f[2], ctx->f[0]);
+ctx->f[3] = FPU_SUB_S(ctx->f[4], ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 56)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[0], ctx->f[1]));
+ctx->f[0] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[3], ctx->f[2]));
+{ if (ctx->f[4] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[4]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+{
+const bool branch_taken_0x294c40 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 56), bits); }
+if (branch_taken_0x294c40) {
+goto label_294dd0;
+}
+}
+label_294c48:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ if (ctx->f[4] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[6] = FPU_DIV_S(ctx->f[5], ctx->f[4]); }
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[6]);
+ctx->f[7] = FPU_ABS_S(ctx->f[1]);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)15820 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[4] = FPU_SUB_S(ctx->f[5], ctx->f[4]);
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[4]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[7], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294c7c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294c7c) {
+ctx->pc = 0x294BCCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bcc;
+}
+}
+{
+const bool branch_taken_0x294c84 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+if (branch_taken_0x294c84) {
+ctx->pc = 0x294BCCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bcc;
+}
+}
+label_294c8c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16268 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[5] = FPU_ADD_S(ctx->f[6], ctx->f[5]);
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 12), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+ctx->f[4] = FPU_ADD_S(ctx->f[5], ctx->f[4]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 24), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+ctx->f[4] = FPU_SUB_S(ctx->f[6], ctx->f[7]);
+ctx->f[5] = FPU_MUL_S(ctx->f[1], ctx->f[4]);
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[5], ctx->f[13])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294ccc = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294ccc) {
+goto label_294cd8;
+}
+}
+ctx->f[5] = FPU_MOV_S(ctx->f[13]);
+label_294cd8:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294ce0 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294ce0) {
+goto label_294d90;
+}
+}
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
+{
+const bool branch_taken_0x294cf0 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x294cf0) {
+ctx->f[4] = FPU_ADD_S(ctx->f[6], ctx->f[7]);
+goto label_294d6c;
+}
+}
+label_294cf8:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16320 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+ctx->f[4] = FPU_SUB_S(ctx->f[5], ctx->f[4]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[4], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294d18 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294d18) {
+ctx->pc = 0x294BDCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bdc;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[4]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 16), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[4]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 28), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 20), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 32), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[4], ctx->f[1]); }
+{
+const bool branch_taken_0x294d64 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+if (branch_taken_0x294d64) {
+ctx->pc = 0x294BDCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bdc;
+}
+}
+label_294d6c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[4], ctx->f[1]); }
+ctx->f[1] = FPU_SUB_S(ctx->f[2], ctx->f[1]);
+ctx->f[1] = FPU_ABS_S(ctx->f[1]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294d88 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x294d88) {
+ctx->pc = 0x294CF8u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294cf8;
+}
+}
+label_294d90:
+WRITE32(ADD32(GPR_U32(ctx, 5), 24), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 12), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 28), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 16), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 32), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 20), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 40), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 5), 36), GPR_U32(ctx, 0));
+SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)65512);
+WRITE16(ADD32(GPR_U32(ctx, 5), 10), (uint16_t)GPR_U32(ctx, 3));
+{
+const bool branch_taken_0x294dbc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+if (branch_taken_0x294dbc) {
+ctx->pc = 0x294BDCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bdc;
+}
+}
+label_294dc4:
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 1));
+{
+const bool branch_taken_0x294dc8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 5), 52), (uint16_t)GPR_U32(ctx, 3));
+if (branch_taken_0x294dc8) {
+ctx->pc = 0x294BFCu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_294bfc;
+}
+}
+label_294dd0:
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x294de0u;
+}
+void sub_00294DE0_0x294de0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
+SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 12)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 0));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 48)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 7));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 16)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 6, _mm_castps_si128(ctx->vu0_vf[5]));
+WRITE32(ADD32(GPR_U32(ctx, 5), 0), GPR_U32(ctx, 6));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 6, _mm_castps_si128(ctx->vu0_vf[5]));
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 4), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 3, _mm_castps_si128(ctx->vu0_vf[5]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+WRITE32(ADD32(GPR_U32(ctx, 5), 8), GPR_U32(ctx, 3));
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 12), bits); }
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x294e90u;
+}
+void sub_00294E90_0x294e90(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 0)));
+WRITE32(ADD32(GPR_U32(ctx, 29), 0), GPR_U32(ctx, 0));
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+WRITE32(ADD32(GPR_U32(ctx, 29), 4), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 29), 8), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 29), 12), GPR_U32(ctx, 0));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 16)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 7), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 0));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 8, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 8));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 7), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 8, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 8)));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 8));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 7), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 12)));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 48)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 6));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 7), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_VEC(ctx, 3, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+WRITE128(ADD32(GPR_U32(ctx, 5), 0), GPR_VEC(ctx, 3));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x294f70u;
+}
+void sub_00294F70_0x294f70(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5B0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5B4u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5B8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5BCu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 8), bits); }
+SET_GPR_VEC(ctx, 3, READ128(ADD32(GPR_U32(ctx, 6), 0)));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 12), bits); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 48), GPR_VEC(ctx, 3));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294fc8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294fc8) {
+goto label_295024;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294fd8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294fd8) {
+goto label_295024;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x294fe8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x294fe8) {
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+goto label_295008;
+}
+}
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 4), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 3));
+{
+const bool branch_taken_0x295000 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 3));
+if (branch_taken_0x295000) {
+goto label_295024;
+}
+}
+label_295008:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)14119 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)50604);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 4), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 3));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 12), bits); }
+label_295024:
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ float ft = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_q = sqrtf(std::max(0.0f, ft)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[0], _mm_set1_ps(ctx->vu0_q)); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 5, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+WRITE32(ADD32(GPR_U32(ctx, 4), 60), GPR_U32(ctx, 5));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 0));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 3, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 4), 32));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 32), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ float ft = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_q = sqrtf(std::max(0.0f, ft)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[0], _mm_set1_ps(ctx->vu0_q)); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 6, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)14459 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)43138);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2950e8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2950e8) {
+goto label_2950fc;
+}
+}
+SET_GPR_VEC(ctx, 3, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+ctx->f[2] = FPU_MOV_S(ctx->f[1]);
+WRITE128(ADD32(GPR_U32(ctx, 5), 0), GPR_VEC(ctx, 3));
+label_2950fc:
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[2]); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 32), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 fs_yzx = _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,0,2,1)); __m128 ft_zxy = _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(3,1,0,2)); __m128 res = PS2_VMUL(fs_yzx, ft_zxy); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1))); }
+{ __m128 fs_yzx = _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(3,0,2,1)); __m128 ft_zxy = _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,1,0,2)); __m128 mul_res = PS2_VMUL(fs_yzx, ft_zxy); __m128 res = PS2_VSUB(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[6], ctx->vu0_vf[6]); __m128i mask = _mm_set_epi32(-1, 0, 0, 0); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 16), _mm_castps_si128(ctx->vu0_vf[6]));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295140u;
+}
+void sub_00295140_0x295140(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_VEC(ctx, 7, READ128(ADD32(GPR_U32(ctx, 6), 0)));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5A4u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5A0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5ACu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)57 << 16));
+{ uint32_t bits = FAST_READ32(0x38E5A8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 12), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 48), GPR_VEC(ctx, 7));
+SET_GPR_VEC(ctx, 3, READ128(ADD32(GPR_U32(ctx, 5), 0)));
+WRITE128(ADD32(GPR_U32(ctx, 4), 32), GPR_VEC(ctx, 3));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29518c = (!(ctx->fcr31 & 0x800000));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 8), bits); }
+if (branch_taken_0x29518c) {
+goto label_2951ec;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29519c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29519c) {
+goto label_2951ec;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2951ac = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2951ac) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)46887 << 16));
+goto label_2951d0;
+}
+}
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 32), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49024 << 16));
+WRITE32(ADD32(GPR_U32(ctx, 4), 36), GPR_U32(ctx, 3));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 40), bits); }
+{
+const bool branch_taken_0x2951c8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 4), 44), GPR_U32(ctx, 3));
+if (branch_taken_0x2951c8) {
+goto label_2951ec;
+}
+}
+label_2951d0:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 32), bits); }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)50604);
+WRITE32(ADD32(GPR_U32(ctx, 4), 36), GPR_U32(ctx, 3));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 40), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 44), bits); }
+label_2951ec:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 60), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 3, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ float ft = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_q = sqrtf(std::max(0.0f, ft)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[0], _mm_set1_ps(ctx->vu0_q)); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 5, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)14459 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)43138);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295268 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x295268) {
+goto label_295280;
+}
+}
+SET_GPR_VEC(ctx, 5, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 5));
+label_295280:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 32)));
+{ __m128 fs_yzx = _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,0,2,1)); __m128 ft_zxy = _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(3,1,0,2)); __m128 res = PS2_VMUL(fs_yzx, ft_zxy); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1))); }
+{ __m128 fs_yzx = _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(3,0,2,1)); __m128 ft_zxy = _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,1,0,2)); __m128 mul_res = PS2_VMUL(fs_yzx, ft_zxy); __m128 res = PS2_VSUB(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[6], ctx->vu0_vf[6]); __m128i mask = _mm_set_epi32(-1, 0, 0, 0); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 16), _mm_castps_si128(ctx->vu0_vf[6]));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x2952d0u;
+}
+void sub_002952D0_0x2952d0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x2952d0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x2952e0u: goto label_2952e0;
+case 0x2952e8u: goto label_2952e8;
+case 0x2952f0u: goto label_2952f0;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
+WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+SET_GPR_U32(ctx, 31, 0x2952E0u);
+PS2_PANGGIL(0x291C50u, sub_00291C50_0x291c50, 0x2952E0u);
+label_2952e0:
+SET_GPR_U32(ctx, 31, 0x2952E8u);
+PS2_PANGGIL(0x2913E0u, sub_002913E0_0x2913e0, 0x2952E8u);
+label_2952e8:
+SET_GPR_U32(ctx, 31, 0x2952F0u);
+PS2_PANGGIL(0x28F9E0u, sub_0028F9E0_0x28f9e0, 0x2952F0u);
+label_2952f0:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295300u;
+}
+void sub_00295300_0x295300(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295300u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x2953d4u: goto label_2953d4;
+case 0x29542cu: goto label_29542c;
+case 0x29556cu: goto label_29556c;
+case 0x29559cu: goto label_29559c;
+case 0x2956a8u: goto label_2956a8;
+case 0x295778u: goto label_295778;
+case 0x2957c4u: goto label_2957c4;
+case 0x2957e8u: goto label_2957e8;
+case 0x295804u: goto label_295804;
+case 0x2958d0u: goto label_2958d0;
+case 0x2958fcu: goto label_2958fc;
+case 0x295924u: goto label_295924;
+case 0x295a08u: goto label_295a08;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967088));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
+WRITE128(ADD32(GPR_U32(ctx, 29), 80), GPR_VEC(ctx, 20));
+WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 19));
+WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 18));
+WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 17));
+WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
+{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13DCu));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2);
+{
+const bool branch_taken_0x29532c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
+if (branch_taken_0x29532c) {
+goto label_295734;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5C13A0u));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2048);
+{
+const bool branch_taken_0x295340 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
+if (branch_taken_0x295340) {
+goto label_295734;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C1732u));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)15);
+{
+const bool branch_taken_0x295358 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
+if (branch_taken_0x295358) {
+goto label_295394;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)14537 << 16));
+SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x5C1430u));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 4), 16384));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) << (32 + 16));
+SET_GPR_S64(ctx, 2, GPR_S64(ctx, 2) >> (32 + 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+{
+const bool branch_taken_0x29538c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[1] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x29538c) {
+goto label_2953b8;
+}
+}
+label_295394:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)14537 << 16));
+SET_GPR_S32(ctx, 4, (int16_t)FAST_READ16(0x5C1430u));
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+ctx->f[1] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+label_2953b8:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)15906 << 16));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)63875);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[20] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+SET_GPR_U32(ctx, 31, 0x2953D4u);
+ctx->f[12] = FPU_MOV_S(ctx->f[20]);
+PS2_PANGGIL(0x11CF68u, sub_0011CF68_0x11cf68, 0x2953D4u);
+label_2953d4:
+ctx->f[20] = FPU_SUB_S(ctx->f[20], ctx->f[0]);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2953e8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2953e8) {
+goto label_295400;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[20] = FPU_SUB_S(ctx->f[20], ctx->f[0]);
+label_295400:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16384 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16457 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)54 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 144));
+ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[20]);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294935120));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U32(ctx, 31, 0x29542Cu);
+ctx->f[12] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+PS2_PANGGIL(0x1040A0u, sub_001040A0_0x1040a0, 0x29542Cu);
+label_29542c:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 29), 132));
+{ uint32_t bits = FAST_READ32(0x5C1D10u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 29), 136));
+SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 140));
+SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)16256 << 16));
+WRITE32(ADD32(GPR_U32(ctx, 10), 0), GPR_U32(ctx, 9));
+SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 144));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1D14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 128), bits); }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1D18u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+ctx->vu0_vf[8] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 8), 0)));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 16)));
+ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 32)));
+ctx->vu0_vf[7] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 48)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[8] = _mm_blendv_ps(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 8), 0), _mm_castps_si128(ctx->vu0_vf[8]));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1D00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 10), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1D04u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 128), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 10), 0), GPR_U32(ctx, 9));
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D10u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D10u, _value); } while (0); }
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D14u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D14u, _value); } while (0); }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D1Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D1Cu, _value); } while (0); }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1D08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D18u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D18u, _value); } while (0); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+ctx->vu0_vf[8] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 8), 0)));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 16)));
+ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 32)));
+ctx->vu0_vf[7] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 7), 48)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+{ __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[8] = _mm_blendv_ps(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 8), 0), _mm_castps_si128(ctx->vu0_vf[8]));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+SET_GPR_ZE32(ctx, 7, (uint8_t)FAST_READ8(0x5C13B5u));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 10), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 7)) ? 1 : 0);
+WRITE32(ADD32(GPR_U32(ctx, 29), 128), GPR_U32(ctx, 0));
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 7424), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 19), 0), GPR_U32(ctx, 0));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 7428), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 18), 0), GPR_U32(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7436), bits); }
+{
+const bool branch_taken_0x29555c = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 7432), bits); }
+if (branch_taken_0x29555c) {
+goto label_2955e0;
+}
+}
+SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 29), 116));
+SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 120));
+label_29556c:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 20) & (uint64_t)(uint16_t)255);
+SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 3) < (int64_t)GPR_S64(ctx, 7)) ? 1 : 0);
+{
+const bool branch_taken_0x295574 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
+if (branch_taken_0x295574) {
+goto label_295584;
+}
+}
+{
+const bool branch_taken_0x29557c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
+if (branch_taken_0x29557c) {
+goto label_295594;
+}
+}
+label_295584:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 5024));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
+SET_GPR_ZE32(ctx, 5, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 18)));
+label_295594:
+SET_GPR_U32(ctx, 31, 0x29559Cu);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 112));
+PS2_PANGGIL(0x295DC0u, sub_00295DC0_0x295dc0, 0x29559Cu);
+label_29559c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 112)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_ZE32(ctx, 7, (uint8_t)FAST_READ8(0x5C13B5u));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 1));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[4] = FPU_ADD_S(ctx->f[5], ctx->f[4]);
+SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 20) < (int64_t)GPR_S64(ctx, 7)) ? 1 : 0);
+ctx->f[2] = FPU_ADD_S(ctx->f[3], ctx->f[2]);
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 128), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+{
+const bool branch_taken_0x2955d8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+if (branch_taken_0x2955d8) {
+ctx->pc = 0x29556Cu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_29556c;
+}
+}
+label_2955e0:
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 20) < (int64_t)(int32_t)2) ? 1 : 0);
+{
+const bool branch_taken_0x2955e4 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+if (branch_taken_0x2955e4) {
+goto label_295620;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 20); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 0)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+label_295620:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C13B0u));
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)27) ? 1 : 0);
+{
+const bool branch_taken_0x29562c = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+if (branch_taken_0x29562c) {
+goto label_295700;
+}
+}
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)23) ? 1 : 0);
+{
+const bool branch_taken_0x295638 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+if (branch_taken_0x295638) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 4294967273));
+goto label_2956a0;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
+{
+const bool branch_taken_0x295644 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0x295644) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+goto label_295658;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 23));
+{ int32_t divisor = GPR_S32(ctx, 2);    int32_t dividend = GPR_S32(ctx, 3);    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
+SET_GPR_U64(ctx, 4, ctx->hi);
+label_295658:
+SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 4), 3));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294959028));
+SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 6));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49187 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)55050);
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
+SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 57)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294967113));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+{
+const bool branch_taken_0x295698 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x295698) {
+goto label_2956d0;
+}
+}
+label_2956a0:
+SET_GPR_U32(ctx, 31, 0x2956A8u);
+PS2_PANGGIL(0x28EAC0u, sub_0028EAC0_0x28eac0, 0x2956A8u);
+label_2956a8:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49187 << 16));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)55050);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 57)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294967113));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+label_2956d0:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49440 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = FAST_READ32(0x5C1D14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[3]);
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[2]);
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2956f4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2956f4) {
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+goto label_295700;
+}
+}
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+label_295700:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7440));
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1D10u));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7424));
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1D00u));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+label_295734:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x5C13B6u));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65311);
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13DCu));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
+{
+const bool branch_taken_0x295750 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 3), 5046), (uint16_t)GPR_U32(ctx, 4));
+if (branch_taken_0x295750) {
+goto label_2957cc;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13B4u));
+{
+const bool branch_taken_0x295760 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
+if (branch_taken_0x295760) {
+goto label_2957cc;
+}
+}
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_U32(ctx, 31, 0x295778u);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7408));
+PS2_PANGGIL(0x295EC0u, sub_00295EC0_0x295ec0, 0x295778u);
+label_295778:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 132)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 136)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 140)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7200));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7424));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 7440));
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D00u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D00u, _value); } while (0); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D04u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D04u, _value); } while (0); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1D08u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1D08u, _value); } while (0); }
+SET_GPR_U32(ctx, 31, 0x2957C4u);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 7436), bits); }
+PS2_PANGGIL(0x294F70u, sub_00294F70_0x294f70, 0x2957C4u);
+label_2957c4:
+{
+const bool branch_taken_0x2957c4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x2957c4) {
+goto label_2958f0;
+}
+}
+label_2957cc:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13B4u));
+{
+const bool branch_taken_0x2957d4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
+if (branch_taken_0x2957d4) {
+goto label_2958b4;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_U32(ctx, 31, 0x2957E8u);
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x295EC0u, sub_00295EC0_0x295ec0, 0x2957E8u);
+label_2957e8:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7200));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7424));
+SET_GPR_U32(ctx, 31, 0x295804u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 7440));
+PS2_PANGGIL(0x294F70u, sub_00294F70_0x294f70, 0x295804u);
+label_295804:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7248));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7200));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C20u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 4, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295858 = (!(ctx->fcr31 & 0x800000));
+WRITE32(ADD32(GPR_U32(ctx, 2), 7260), GPR_U32(ctx, 4));
+if (branch_taken_0x295858) {
+goto label_295868;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1C5Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C5Cu, _value); } while (0); }
+label_295868:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C1C5Cu));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7200));
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1C20u));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7248));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7424));
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+{
+const bool branch_taken_0x2958ac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+if (branch_taken_0x2958ac) {
+goto label_2958d0;
+}
+}
+label_2958b4:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7200));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7424));
+SET_GPR_U32(ctx, 31, 0x2958D0u);
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 7440));
+PS2_PANGGIL(0x294F70u, sub_00294F70_0x294f70, 0x2958D0u);
+label_2958d0:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1CF0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1CF0u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1CF4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1CF4u, _value); } while (0);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1CF8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1CF8u, _value); } while (0);
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1CFCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1CFCu, _value); } while (0);
+label_2958f0:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U32(ctx, 31, 0x2958FCu);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 7260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
+PS2_PANGGIL(0x2905D0u, sub_002905D0_0x2905d0, 0x2958FCu);
+label_2958fc:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 8, (uint8_t)FAST_READ8(0x5C13B4u));
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 8)) ? 1 : 0);
+{
+const bool branch_taken_0x29590c = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x29590c) {
+goto label_295958;
+}
+}
+SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 5024));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+label_295924:
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 10) & (uint64_t)(uint16_t)255);
+SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 4) < (int64_t)GPR_S64(ctx, 8)) ? 1 : 0);
+{
+const bool branch_taken_0x29592c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x29592c) {
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 4)));
+goto label_29593c;
+}
+}
+{
+const bool branch_taken_0x295934 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x295934) {
+goto label_295940;
+}
+}
+label_29593c:
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 16)));
+label_295940:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)255);
+SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 10), 1));
+SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 5), GPR_U32(ctx, 3) & 0x1F));
+SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 10) < (int64_t)GPR_S64(ctx, 8)) ? 1 : 0);
+{
+const bool branch_taken_0x295950 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) | GPR_U64(ctx, 4));
+if (branch_taken_0x295950) {
+ctx->pc = 0x295924u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_295924;
+}
+}
+label_295958:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13B8u));
+SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C13E0u));
+SET_GPR_U64(ctx, 5, GPR_U64(ctx, 9) | GPR_U64(ctx, 4));
+{
+const bool branch_taken_0x29596c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
+if (branch_taken_0x29596c) {
+goto label_2959b0;
+}
+}
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 5));
+{
+const bool branch_taken_0x295978 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
+if (branch_taken_0x295978) {
+goto label_295994;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x5C13B6u));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)128);
+do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B6u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C13B6u, _value); } while (0);
+label_295994:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x5C13B6u));
+do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C13E0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13E0u, _value); } while (0);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)64);
+do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B6u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C13B6u, _value); } while (0);
+label_2959b0:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C13DCu));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
+{
+const bool branch_taken_0x2959bc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x2959bc) {
+goto label_295a08;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2959d8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2959d8) {
+goto label_2959e8;
+}
+}
+{
+const bool branch_taken_0x2959e0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x2959e0) {
+goto label_2959fc;
+}
+}
+label_2959e8:
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2959ec = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2959ec) {
+ctx->f[12] = FPU_NEG_S(ctx->f[12]);
+goto label_2959fc;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
+label_2959fc:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U32(ctx, 31, 0x295A08u);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7424));
+PS2_PANGGIL(0x29A4F0u, sub_0029A4F0_0x29a4f0, 0x295A08u);
+label_295a08:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 96)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
+SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 80)));
+SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 64)));
+SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 48)));
+SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 32)));
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 16)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 208));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295a30u;
+}
+void sub_00295A30_0x295a30(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295a30u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x295ac0u: goto label_295ac0;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 4) < (int64_t)(int32_t)23) ? 1 : 0);
+{
+const bool branch_taken_0x295a3c = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+if (branch_taken_0x295a3c) {
+goto label_295a94;
+}
+}
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 4) < (int64_t)(int32_t)27) ? 1 : 0);
+{
+const bool branch_taken_0x295a48 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+if (branch_taken_0x295a48) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294967273));
+goto label_295ab8;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
+{
+const bool branch_taken_0x295a54 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 2));
+if (branch_taken_0x295a54) {
+goto label_295a7c;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+{
+const bool branch_taken_0x295a60 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 2));
+if (branch_taken_0x295a60) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+goto label_295a70;
+}
+}
+{
+const bool branch_taken_0x295a68 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x295a68) {
+goto label_295a88;
+}
+}
+label_295a70:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 80)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x295a74 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x295a74) {
+goto label_295ac8;
+}
+}
+label_295a7c:
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x295a80 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+if (branch_taken_0x295a80) {
+goto label_295acc;
+}
+}
+label_295a88:
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x295a8c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x295a8c) {
+goto label_295ac8;
+}
+}
+label_295a94:
+SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 4), 3));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294959024));
+SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 6));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x295ab0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x295ab0) {
+goto label_295ac8;
+}
+}
+label_295ab8:
+SET_GPR_U32(ctx, 31, 0x295AC0u);
+PS2_PANGGIL(0x28EAC0u, sub_0028EAC0_0x28eac0, 0x295AC0u);
+label_295ac0:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+label_295ac8:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+label_295acc:
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295ae0u;
+}
+void sub_00295AE0_0x295ae0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295ae0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x295b88u: goto label_295b88;
+case 0x295c0cu: goto label_295c0c;
+case 0x295c4cu: goto label_295c4c;
+case 0x295cbcu: goto label_295cbc;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)255);
+WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 5) < (int64_t)(int32_t)23) ? 1 : 0);
+WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
+{
+const bool branch_taken_0x295af4 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x295af4) {
+goto label_295c54;
+}
+}
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 5) < (int64_t)(int32_t)27) ? 1 : 0);
+{
+const bool branch_taken_0x295b00 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+if (branch_taken_0x295b00) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), 4294967273));
+goto label_295cb4;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
+{
+const bool branch_taken_0x295b0c = (GPR_U64(ctx, 5) == GPR_U64(ctx, 3));
+if (branch_taken_0x295b0c) {
+WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 0));
+goto label_295c38;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+{
+const bool branch_taken_0x295b18 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 3));
+if (branch_taken_0x295b18) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+goto label_295b28;
+}
+}
+{
+const bool branch_taken_0x295b20 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 0));
+if (branch_taken_0x295b20) {
+goto label_295c44;
+}
+}
+label_295b28:
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 88)));
+{
+const bool branch_taken_0x295b2c = (GPR_S64(ctx, 2) < 0);
+if (branch_taken_0x295b2c) {
+SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
+goto label_295b40;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x295b38 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x295b38) {
+goto label_295b58;
+}
+}
+label_295b40:
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[2]);
+label_295b58:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16457 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18176 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[12] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+SET_GPR_U32(ctx, 31, 0x295B88u);
+PS2_PANGGIL(0x11CE68u, sub_0011CE68_0x11ce68, 0x295B88u);
+label_295b88:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17280 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 80)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[2], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+ctx->f[0] = FPU_MUL_S(ctx->f[2], ctx->f[0]);
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 88)));
+{
+const bool branch_taken_0x295bb0 = (GPR_S64(ctx, 2) < 0);
+if (branch_taken_0x295bb0) {
+SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
+goto label_295bc4;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x295bbc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x295bbc) {
+goto label_295bdc;
+}
+}
+label_295bc4:
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[2]);
+label_295bdc:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16457 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18176 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[12] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+SET_GPR_U32(ctx, 31, 0x295C0Cu);
+PS2_PANGGIL(0x11D198u, sub_0011D198_0x11d198, 0x295C0Cu);
+label_295c0c:
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 80)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[2], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
+ctx->f[0] = FPU_MUL_S(ctx->f[2], ctx->f[0]);
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+{
+const bool branch_taken_0x295c30 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
+if (branch_taken_0x295c30) {
+goto label_295c4c;
+}
+}
+label_295c38:
+WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
+{
+const bool branch_taken_0x295c3c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 16), 8), GPR_U32(ctx, 0));
+if (branch_taken_0x295c3c) {
+goto label_295c4c;
+}
+}
+label_295c44:
+WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 16), 8), GPR_U32(ctx, 0));
+label_295c4c:
+{
+const bool branch_taken_0x295c4c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
+if (branch_taken_0x295c4c) {
+goto label_295d08;
+}
+}
+label_295c54:
+SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 5), 3));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 5)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294959024));
+SET_GPR_S32(ctx, 6, (int32_t)SLL32(GPR_U32(ctx, 5), 6));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 6)));
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)17280 << 16));
+{ uint32_t bits = FAST_READ32(0x5715ECu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 240)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 248)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = FAST_READ32(0x5715ECu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+{
+const bool branch_taken_0x295cac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+if (branch_taken_0x295cac) {
+ctx->pc = 0x295C4Cu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_295c4c;
+}
+}
+label_295cb4:
+SET_GPR_U32(ctx, 31, 0x295CBCu);
+PS2_PANGGIL(0x28EAC0u, sub_0028EAC0_0x28eac0, 0x295CBCu);
+label_295cbc:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+{ uint32_t bits = FAST_READ32(0x5715ECu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
+{ uint32_t bits = FAST_READ32(0x5715ECu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 48)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[2]); }
+{
+const bool branch_taken_0x295d00 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+if (branch_taken_0x295d00) {
+ctx->pc = 0x295C4Cu;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_295c4c;
+}
+}
+label_295d08:
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295d20u;
+}
+void sub_00295D20_0x295d20(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295d20u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x295da4u: goto label_295da4;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 4) < (int64_t)(int32_t)23) ? 1 : 0);
+{
+const bool branch_taken_0x295d2c = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+if (branch_taken_0x295d2c) {
+goto label_295d7c;
+}
+}
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 4) < (int64_t)(int32_t)27) ? 1 : 0);
+{
+const bool branch_taken_0x295d38 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+if (branch_taken_0x295d38) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294967273));
+goto label_295d9c;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
+{
+const bool branch_taken_0x295d44 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 2));
+if (branch_taken_0x295d44) {
+goto label_295d68;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+{
+const bool branch_taken_0x295d50 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 2));
+if (branch_taken_0x295d50) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+goto label_295d60;
+}
+}
+{
+const bool branch_taken_0x295d58 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x295d58) {
+goto label_295d74;
+}
+}
+label_295d60:
+{
+const bool branch_taken_0x295d60 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 88)));
+if (branch_taken_0x295d60) {
+goto label_295da8;
+}
+}
+label_295d68:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{
+const bool branch_taken_0x295d6c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 5168)));
+if (branch_taken_0x295d6c) {
+goto label_295da8;
+}
+}
+label_295d74:
+{
+const bool branch_taken_0x295d74 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+if (branch_taken_0x295d74) {
+goto label_295dac;
+}
+}
+label_295d7c:
+SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 4), 3));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294959024));
+SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 6));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
+{
+const bool branch_taken_0x295d94 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 38)));
+if (branch_taken_0x295d94) {
+goto label_295da8;
+}
+}
+label_295d9c:
+SET_GPR_U32(ctx, 31, 0x295DA4u);
+PS2_PANGGIL(0x28EAC0u, sub_0028EAC0_0x28eac0, 0x295DA4u);
+label_295da4:
+SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 20)));
+label_295da8:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+label_295dac:
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295dc0u;
+}
+void sub_00295DC0_0x295dc0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295dc0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x295e50u: goto label_295e50;
+case 0x295e94u: goto label_295e94;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
+SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)255);
+WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 5) < (int64_t)(int32_t)23) ? 1 : 0);
+WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
+{
+const bool branch_taken_0x295dd4 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x295dd4) {
+goto label_295e58;
+}
+}
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 5) < (int64_t)(int32_t)27) ? 1 : 0);
+{
+const bool branch_taken_0x295de0 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
+if (branch_taken_0x295de0) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), 4294967273));
+goto label_295e8c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
+{
+const bool branch_taken_0x295dec = (GPR_U64(ctx, 5) == GPR_U64(ctx, 3));
+if (branch_taken_0x295dec) {
+goto label_295e2c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+{
+const bool branch_taken_0x295df8 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 3));
+if (branch_taken_0x295df8) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+goto label_295e08;
+}
+}
+{
+const bool branch_taken_0x295e00 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x295e00) {
+goto label_295e50;
+}
+}
+label_295e08:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 4), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934904)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x295e24 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+if (branch_taken_0x295e24) {
+goto label_295e50;
+}
+}
+label_295e2c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1420u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1424u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 4), bits); }
+{ uint32_t bits = FAST_READ32(0x5C1428u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+label_295e50:
+{
+const bool branch_taken_0x295e50 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
+if (branch_taken_0x295e50) {
+goto label_295eb0;
+}
+}
+label_295e58:
+SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 5), 3));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 5)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294959024));
+SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 6));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 224)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 228)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 4), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 232)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x295e84 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+if (branch_taken_0x295e84) {
+ctx->pc = 0x295E50u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_295e50;
+}
+}
+label_295e8c:
+SET_GPR_U32(ctx, 31, 0x295E94u);
+PS2_PANGGIL(0x28EAC0u, sub_0028EAC0_0x28eac0, 0x295E94u);
+label_295e94:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 4), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 36)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x295ea8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 8), bits); }
+if (branch_taken_0x295ea8) {
+ctx->pc = 0x295E50u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_295e50;
+}
+}
+label_295eb0:
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x295ec0u;
+}
+void sub_00295EC0_0x295ec0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x295ec0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x295f28u: goto label_295f28;
+case 0x296050u: goto label_296050;
+case 0x296274u: goto label_296274;
+case 0x2968acu: goto label_2968ac;
+case 0x2968c0u: goto label_2968c0;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294966864));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+WRITE64(ADD32(GPR_U32(ctx, 29), 112), GPR_U64(ctx, 31));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+WRITE128(ADD32(GPR_U32(ctx, 29), 96), GPR_VEC(ctx, 21));
+WRITE128(ADD32(GPR_U32(ctx, 29), 80), GPR_VEC(ctx, 20));
+WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 19));
+WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 18));
+SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 17));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
+WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
+SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)92 << 16));
+{ float f = ctx->f[21]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
+SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 356));
+{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
+SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x5C13B6u));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 352)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[21] = f; }
+SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 5040));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)32);
+{
+const bool branch_taken_0x295f18 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 3), 5172), GPR_U32(ctx, 4));
+if (branch_taken_0x295f18) {
+goto label_295f3c;
+}
+}
+SET_GPR_U32(ctx, 31, 0x295F28u);
+PS2_PANGGIL(0x297360u, sub_00297360_0x297360, 0x295F28u);
+label_295f28:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x5C13B6u));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)32);
+do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C13B6u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C13B6u, _value); } while (0);
+label_295f3c:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295f50 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x295f50) {
+goto label_295f60;
+}
+}
+{
+const bool branch_taken_0x295f58 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[4] = FPU_MOV_S(ctx->f[3]);
+if (branch_taken_0x295f58) {
+goto label_295f74;
+}
+}
+label_295f60:
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295f64 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x295f64) {
+ctx->f[4] = FPU_NEG_S(ctx->f[3]);
+goto label_295f74;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+label_295f74:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17216 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17579 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)57344);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[4]);
+{ if (ctx->f[2] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[13] = FPU_DIV_S(ctx->f[1], ctx->f[2]); }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295fa0 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x295fa0) {
+goto label_295fb0;
+}
+}
+{
+const bool branch_taken_0x295fa8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+if (branch_taken_0x295fa8) {
+goto label_295fc8;
+}
+}
+label_295fb0:
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x295fb4 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x295fb4) {
+ctx->f[3] = FPU_NEG_S(ctx->f[3]);
+goto label_295fc4;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+label_295fc4:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17280 << 16));
+label_295fc8:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17579 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)57344);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 13, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[3]);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16192 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 12, (uint8_t)FAST_READ8(0x5C13B4u));
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[12] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 12)) ? 1 : 0);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[14], &bits, sizeof(bits)); }
+ctx->f[7] = FPU_MUL_S(ctx->f[0], ctx->f[13]);
+{
+const bool branch_taken_0x296000 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+ctx->f[8] = FPU_MUL_S(ctx->f[0], ctx->f[12]);
+if (branch_taken_0x296000) {
+goto label_29615c;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 408));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 392));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+SET_GPR_S32(ctx, 14, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 11, (int32_t)ADD32(GPR_U32(ctx, 29), 420));
+{ uint32_t bits = GPR_U32(ctx, 14); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 404));
+SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 29), 388));
+SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 29), 372));
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 376));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 360));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 424));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 312));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 5024));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
+ctx->f[5] = FPU_MOV_S(ctx->f[14]);
+label_296050:
+SET_GPR_U64(ctx, 15, GPR_U64(ctx, 13) & (uint64_t)(uint16_t)255);
+SET_GPR_U64(ctx, 14, ((int64_t)GPR_S64(ctx, 15) < (int64_t)GPR_S64(ctx, 12)) ? 1 : 0);
+{
+const bool branch_taken_0x296058 = (GPR_U64(ctx, 14) != GPR_U64(ctx, 0));
+if (branch_taken_0x296058) {
+SET_GPR_S32(ctx, 14, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 15)));
+goto label_296068;
+}
+}
+{
+const bool branch_taken_0x296060 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 14, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0x296060) {
+goto label_29606c;
+}
+}
+label_296068:
+SET_GPR_ZE32(ctx, 14, (uint8_t)READ8(ADD32(GPR_U32(ctx, 14), 16)));
+label_29606c:
+SET_GPR_U64(ctx, 20, GPR_U64(ctx, 14) & (uint64_t)(uint16_t)255);
+SET_GPR_S32(ctx, 14, (int32_t)SLL32(GPR_U32(ctx, 20), 1));
+SET_GPR_S32(ctx, 15, (int32_t)ADD32(GPR_U32(ctx, 14), GPR_U32(ctx, 20)));
+SET_GPR_S32(ctx, 15, (int32_t)SLL32(GPR_U32(ctx, 15), 2));
+SET_GPR_S32(ctx, 14, (int32_t)SLL32(GPR_U32(ctx, 20), 3));
+SET_GPR_S32(ctx, 15, (int32_t)ADD32(GPR_U32(ctx, 17), GPR_U32(ctx, 15)));
+SET_GPR_S32(ctx, 14, (int32_t)ADD32(GPR_U32(ctx, 17), GPR_U32(ctx, 14)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 15), 264)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 15), 268)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 15), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[11] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 14), 608)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 14), 612)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[14], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 420), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 11), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->f[10] = FPU_ADD_S(ctx->f[11], ctx->f[4]);
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 424), bits); }
+ctx->f[6] = FPU_ADD_S(ctx->f[9], ctx->f[1]);
+ctx->f[4] = FPU_SUB_S(ctx->f[11], ctx->f[4]);
+ctx->f[1] = FPU_SUB_S(ctx->f[9], ctx->f[1]);
+{ float f = ctx->f[11]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 416), bits); }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 400), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 384), bits); }
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 10), 0), bits); }
+{
+const bool branch_taken_0x2960cc = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 0), bits); }
+if (branch_taken_0x2960cc) {
+goto label_29612c;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 368)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2960dc = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2960dc) {
+ctx->f[1] = FPU_MOV_S(ctx->f[10]);
+goto label_2960e4;
+}
+}
+label_2960e4:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 368), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 10), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2960f4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2960f4) {
+ctx->f[1] = FPU_MOV_S(ctx->f[4]);
+goto label_2960fc;
+}
+}
+label_2960fc:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 8), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 384)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296108 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296108) {
+ctx->f[1] = FPU_MOV_S(ctx->f[20]);
+goto label_296110;
+}
+}
+label_296110:
+ctx->f[20] = FPU_MOV_S(ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 9), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[21], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29611c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x29611c) {
+ctx->f[1] = FPU_MOV_S(ctx->f[21]);
+goto label_296124;
+}
+}
+label_296124:
+{
+const bool branch_taken_0x296124 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[21] = FPU_MOV_S(ctx->f[1]);
+if (branch_taken_0x296124) {
+goto label_29614c;
+}
+}
+label_29612c:
+ctx->f[21] = FPU_MOV_S(ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 368), bits); }
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 8), 0), bits); }
+ctx->f[20] = FPU_MOV_S(ctx->f[4]);
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 7), 0), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+label_29614c:
+SET_GPR_S32(ctx, 13, (int32_t)ADD32(GPR_U32(ctx, 13), 1));
+SET_GPR_U64(ctx, 14, ((int64_t)GPR_S64(ctx, 13) < (int64_t)GPR_S64(ctx, 12)) ? 1 : 0);
+{
+const bool branch_taken_0x296154 = (GPR_U64(ctx, 14) != GPR_U64(ctx, 0));
+ctx->f[14] = FPU_ADD_S(ctx->f[14], ctx->f[0]);
+if (branch_taken_0x296154) {
+ctx->pc = 0x296050u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_296050;
+}
+}
+label_29615c:
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 372));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 376)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 276));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 368)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+SET_GPR_S32(ctx, 11, (int32_t)ADD32(GPR_U32(ctx, 29), 308));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 29), 260));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 29), 164));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 360)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 180));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49024 << 16));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 280), bits); }
+ctx->f[5] = FPU_SUB_S(ctx->f[5], ctx->f[20]);
+ctx->f[1] = FPU_SUB_S(ctx->f[4], ctx->f[21]);
+ctx->f[4] = FPU_MUL_S(ctx->f[5], ctx->f[2]);
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 264), bits); }
+ctx->f[2] = FPU_MUL_S(ctx->f[3], ctx->f[4]);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 25, (int32_t)FAST_READ32(0x5C13B8u));
+ctx->f[0] = FPU_MUL_S(ctx->f[3], ctx->f[1]);
+ctx->f[10] = FPU_ADD_S(ctx->f[20], ctx->f[4]);
+ctx->f[3] = FPU_SUB_S(ctx->f[8], ctx->f[4]);
+ctx->f[9] = FPU_ADD_S(ctx->f[21], ctx->f[1]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 368), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 272), bits); }
+ctx->f[6] = FPU_NEG_S(ctx->f[8]);
+ctx->f[4] = FPU_SUB_S(ctx->f[6], ctx->f[2]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 10), 0), bits); }
+ctx->f[1] = FPU_SUB_S(ctx->f[7], ctx->f[1]);
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 352), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 256), bits); }
+ctx->f[5] = FPU_NEG_S(ctx->f[7]);
+ctx->f[2] = FPU_SUB_S(ctx->f[5], ctx->f[0]);
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 304), bits); }
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 11), 0), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 0), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 7), 0), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+{
+const bool branch_taken_0x296210 = (GPR_U64(ctx, 25) == GPR_U64(ctx, 0));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 8), 0), bits); }
+if (branch_taken_0x296210) {
+goto label_296784;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16396 << 16));
+SET_GPR_U64(ctx, 12, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 20, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)52429);
+SET_GPR_U64(ctx, 24, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
+SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 420));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 404));
+{ uint32_t bits = GPR_U32(ctx, 20); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 388));
+SET_GPR_S32(ctx, 13, (int32_t)ADD32(GPR_U32(ctx, 29), 244));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 248));
+SET_GPR_S32(ctx, 15, (int32_t)ADD32(GPR_U32(ctx, 29), 340));
+SET_GPR_S32(ctx, 14, (int32_t)ADD32(GPR_U32(ctx, 29), 324));
+ctx->f[17] = FPU_MOV_S(ctx->f[4]);
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+ctx->f[16] = FPU_MOV_S(ctx->f[4]);
+ctx->f[1] = FPU_MOV_S(ctx->f[4]);
+ctx->f[0] = FPU_MOV_S(ctx->f[4]);
+{
+const bool branch_taken_0x29626c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[15] = FPU_MOV_S(ctx->f[4]);
+if (branch_taken_0x29626c) {
+goto label_296480;
+}
+}
+label_296274:
+SET_GPR_U64(ctx, 20, GPR_U64(ctx, 25) & GPR_U64(ctx, 21));
+{
+const bool branch_taken_0x296278 = (GPR_U64(ctx, 20) == GPR_U64(ctx, 0));
+if (branch_taken_0x296278) {
+goto label_296474;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 24), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 608)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 24), 264)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[18] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 24), 268)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[11] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 612)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[14] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 272)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 416), bits); }
+ctx->f[19] = FPU_ADD_S(ctx->f[20], ctx->f[10]);
+{ float f = ctx->f[18]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 420), bits); }
+ctx->f[10] = FPU_SUB_S(ctx->f[20], ctx->f[10]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[18] = f; }
+{ float f = ctx->f[11]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 424), bits); }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 384), bits); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[19])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{ float f = ctx->f[19]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 400), bits); }
+ctx->f[11] = FPU_ADD_S(ctx->f[18], ctx->f[14]);
+ctx->f[10] = FPU_SUB_S(ctx->f[18], ctx->f[14]);
+{ float f = ctx->f[11]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+{
+const bool branch_taken_0x2962c8 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+if (branch_taken_0x2962c8) {
+goto label_2962d8;
+}
+}
+{
+const bool branch_taken_0x2962d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 272), bits); }
+if (branch_taken_0x2962d0) {
+goto label_2962e0;
+}
+}
+label_2962d8:
+ctx->f[9] = FPU_MOV_S(ctx->f[19]);
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 272), bits); }
+label_2962e0:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 10), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2962ec = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2962ec) {
+ctx->f[9] = FPU_MOV_S(ctx->f[10]);
+goto label_2962f4;
+}
+}
+label_2962f4:
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 10), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 384)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 256)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296304 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296304) {
+ctx->f[10] = FPU_MOV_S(ctx->f[9]);
+goto label_29630c;
+}
+}
+label_29630c:
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 256), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 9), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29631c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x29631c) {
+ctx->f[10] = FPU_MOV_S(ctx->f[9]);
+goto label_296324;
+}
+}
+label_296324:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 416)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 0), bits); }
+ctx->f[9] = FPU_ABS_S(ctx->f[9]);
+{ if (ctx->f[12] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[10] = FPU_DIV_S(ctx->f[9], ctx->f[12]); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 240), bits); }
+ctx->f[9] = FPU_ABS_S(ctx->f[9]);
+{ if (ctx->f[13] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[9] = FPU_DIV_S(ctx->f[9], ctx->f[13]); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[10], ctx->f[9])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29634c = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 13), 0), bits); }
+if (branch_taken_0x29634c) {
+goto label_29635c;
+}
+}
+{
+const bool branch_taken_0x296354 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[18] = FPU_SUB_S(ctx->f[3], ctx->f[9]);
+if (branch_taken_0x296354) {
+goto label_296364;
+}
+}
+label_29635c:
+ctx->f[9] = FPU_MOV_S(ctx->f[10]);
+ctx->f[18] = FPU_SUB_S(ctx->f[3], ctx->f[9]);
+label_296364:
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[18], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296368 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[18]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
+if (branch_taken_0x296368) {
+goto label_296378;
+}
+}
+{
+const bool branch_taken_0x296370 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[18] = FPU_MOV_S(ctx->f[2]);
+if (branch_taken_0x296370) {
+goto label_29638c;
+}
+}
+label_296378:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[18], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29637c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29637c) {
+goto label_29638c;
+}
+}
+{
+const bool branch_taken_0x296384 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[18] = FPU_MOV_S(ctx->f[1]);
+if (branch_taken_0x296384) {
+goto label_29638c;
+}
+}
+label_29638c:
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[4], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296390 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[18]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
+if (branch_taken_0x296390) {
+goto label_296438;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 336)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 400)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2963a4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2963a4) {
+goto label_2963bc;
+}
+}
+ctx->f[9] = FPU_SUB_S(ctx->f[9], ctx->f[10]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[0], ctx->f[10]));
+ctx->f[9] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[18], ctx->f[9]));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 336), bits); }
+label_2963bc:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 15), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2963c8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2963c8) {
+goto label_2963e4;
+}
+}
+ctx->f[9] = FPU_SUB_S(ctx->f[9], ctx->f[10]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[17], ctx->f[10]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+ctx->f[9] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[10], ctx->f[9]));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 15), 0), bits); }
+label_2963e4:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 320)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 384)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2963f0 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2963f0) {
+goto label_29640c;
+}
+}
+ctx->f[9] = FPU_SUB_S(ctx->f[9], ctx->f[10]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[16], ctx->f[10]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+ctx->f[9] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[10], ctx->f[9]));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 320), bits); }
+label_29640c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 14), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[9], ctx->f[10])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296418 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296418) {
+goto label_296468;
+}
+}
+ctx->f[9] = FPU_SUB_S(ctx->f[9], ctx->f[10]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[15], ctx->f[10]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+ctx->f[9] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[10], ctx->f[9]));
+{
+const bool branch_taken_0x296430 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 14), 0), bits); }
+if (branch_taken_0x296430) {
+goto label_296468;
+}
+}
+label_296438:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 400)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[14] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[11] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 384)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+ctx->f[14] = FPU_MUL_S(ctx->f[14], ctx->f[18]);
+ctx->f[11] = FPU_MUL_S(ctx->f[11], ctx->f[18]);
+ctx->f[10] = FPU_MUL_S(ctx->f[10], ctx->f[18]);
+ctx->f[9] = FPU_MUL_S(ctx->f[9], ctx->f[18]);
+{ float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 336), bits); }
+{ float f = ctx->f[11]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 15), 0), bits); }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 320), bits); }
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 14), 0), bits); }
+label_296468:
+ctx->f[4] = FPU_ADD_S(ctx->f[4], ctx->f[2]);
+SET_GPR_U64(ctx, 20, ~(GPR_U64(ctx, 21) | GPR_U64(ctx, 0)));
+SET_GPR_U64(ctx, 25, GPR_U64(ctx, 25) & GPR_U64(ctx, 20));
+label_296474:
+SET_GPR_S32(ctx, 24, (int32_t)ADD32(GPR_U32(ctx, 24), 12));
+SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 8));
+SET_GPR_S32(ctx, 12, (int32_t)ADD32(GPR_U32(ctx, 12), 1));
+label_296480:
+SET_GPR_U64(ctx, 20, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 25)) ? 1 : 0);
+SET_GPR_U64(ctx, 20, GPR_U64(ctx, 20) ^ (uint64_t)(uint16_t)1);
+{
+const bool branch_taken_0x296488 = (GPR_U64(ctx, 20) != GPR_U64(ctx, 0));
+if (branch_taken_0x296488) {
+goto label_29649c;
+}
+}
+SET_GPR_U64(ctx, 20, ((int64_t)GPR_S64(ctx, 12) < (int64_t)(int32_t)29) ? 1 : 0);
+{
+const bool branch_taken_0x296494 = (GPR_U64(ctx, 20) != GPR_U64(ctx, 0));
+if (branch_taken_0x296494) {
+SET_GPR_S32(ctx, 21, (int32_t)SLL32(GPR_U32(ctx, 2), GPR_U32(ctx, 12) & 0x1F));
+ctx->pc = 0x296274u;
+if (PS2_CEK(32)) {
+return;
+}
+goto label_296274;
+}
+}
+label_29649c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 14), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[14] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 15), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 132));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 320)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 148));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 336)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 292));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 12, (int32_t)ADD32(GPR_U32(ctx, 29), 228));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 304)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+WRITE32(ADD32(GPR_U32(ctx, 29), 232), GPR_U32(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49024 << 16));
+ctx->f[9] = FPU_SUB_S(ctx->f[1], ctx->f[14]);
+ctx->f[11] = FPU_MUL_S(ctx->f[9], ctx->f[2]);
+ctx->f[4] = FPU_SUB_S(ctx->f[4], ctx->f[10]);
+ctx->f[4] = FPU_MUL_S(ctx->f[4], ctx->f[2]);
+ctx->f[2] = FPU_SUB_S(ctx->f[8], ctx->f[4]);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 144), bits); }
+ctx->f[2] = FPU_MUL_S(ctx->f[3], ctx->f[4]);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+ctx->f[10] = FPU_ADD_S(ctx->f[10], ctx->f[4]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 336), bits); }
+ctx->f[4] = FPU_MUL_S(ctx->f[3], ctx->f[11]);
+ctx->f[3] = FPU_SUB_S(ctx->f[6], ctx->f[2]);
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 128), bits); }
+ctx->f[3] = FPU_SUB_S(ctx->f[5], ctx->f[4]);
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 320), bits); }
+ctx->f[2] = FPU_SUB_S(ctx->f[7], ctx->f[11]);
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+ctx->f[2] = FPU_SUB_S(ctx->f[10], ctx->f[0]);
+ctx->f[9] = FPU_ADD_S(ctx->f[14], ctx->f[11]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 11), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 14), 0), bits); }
+{ uint32_t bits = FAST_READ32(0x5C13C4u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 224), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+ctx->f[5] = FPU_SUB_S(ctx->f[9], ctx->f[5]);
+ctx->f[2] = FPU_MUL_S(ctx->f[2], ctx->f[3]);
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 240), bits); }
+ctx->f[2] = FPU_MUL_S(ctx->f[5], ctx->f[3]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{ float f = ctx->f[11]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 15), 0), bits); }
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 288), bits); }
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 12), 0), bits); }
+{
+const bool branch_taken_0x296568 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 13), 0), bits); }
+if (branch_taken_0x296568) {
+goto label_296578;
+}
+}
+{
+const bool branch_taken_0x296570 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+if (branch_taken_0x296570) {
+goto label_296580;
+}
+}
+label_296578:
+ctx->f[4] = FPU_MOV_S(ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+label_296580:
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29658c = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 208), bits); }
+if (branch_taken_0x29658c) {
+goto label_2965a0;
+}
+}
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 212));
+{
+const bool branch_taken_0x296598 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+if (branch_taken_0x296598) {
+goto label_2965a8;
+}
+}
+label_2965a0:
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 212));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+label_2965a8:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2965b8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2965b8) {
+ctx->f[1] = FPU_MOV_S(ctx->f[2]);
+goto label_2965c0;
+}
+}
+label_2965c0:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 192), bits); }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2965d4 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2965d4) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 196));
+goto label_2965e8;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 196));
+{
+const bool branch_taken_0x2965e0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 0), bits); }
+if (branch_taken_0x2965e0) {
+goto label_2965ec;
+}
+}
+label_2965e8:
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 0), bits); }
+label_2965ec:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 208)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 240)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+ctx->f[1] = FPU_NEG_S(ctx->f[1]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2965fc = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2965fc) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 192)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+goto label_29660c;
+}
+}
+{
+const bool branch_taken_0x296604 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 240), bits); }
+if (branch_taken_0x296604) {
+goto label_296628;
+}
+}
+label_29660c:
+ctx->f[1] = FPU_NEG_S(ctx->f[1]);
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296614 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296614) {
+ctx->f[1] = FPU_MOV_S(ctx->f[2]);
+goto label_296624;
+}
+}
+{
+const bool branch_taken_0x29661c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x29661c) {
+goto label_296624;
+}
+}
+label_296624:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 240), bits); }
+label_296628:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 13), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+ctx->f[5] = FPU_NEG_S(ctx->f[1]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296638 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296638) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+goto label_296648;
+}
+}
+{
+const bool branch_taken_0x296640 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 240)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+if (branch_taken_0x296640) {
+goto label_296664;
+}
+}
+label_296648:
+ctx->f[5] = FPU_NEG_S(ctx->f[1]);
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296650 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296650) {
+ctx->f[5] = FPU_MOV_S(ctx->f[2]);
+goto label_296660;
+}
+}
+{
+const bool branch_taken_0x296658 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296658) {
+goto label_296660;
+}
+}
+label_296660:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 240)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[10] = f; }
+label_296664:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 11), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 312)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 13), 0), bits); }
+ctx->f[4] = FPU_ADD_S(ctx->f[0], ctx->f[10]);
+ctx->f[3] = FPU_ADD_S(ctx->f[3], ctx->f[5]);
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+ctx->f[0] = FPU_ADD_S(ctx->f[2], ctx->f[1]);
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 4), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 8), bits); }
+{
+const bool branch_taken_0x296690 = (GPR_U64(ctx, 18) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 19), 12), GPR_U32(ctx, 2));
+if (branch_taken_0x296690) {
+goto label_2967b0;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 224)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 244));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 144)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[8] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 12), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+ctx->f[4] = FPU_SUB_S(ctx->f[10], ctx->f[4]);
+ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[4]);
+ctx->f[3] = FPU_SUB_S(ctx->f[8], ctx->f[3]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 144), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
+ctx->f[9] = FPU_ADD_S(ctx->f[9], ctx->f[10]);
+ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[4]);
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[7] = FPU_ADD_S(ctx->f[7], ctx->f[8]);
+ctx->f[6] = FPU_ADD_S(ctx->f[6], ctx->f[10]);
+ctx->f[5] = FPU_ADD_S(ctx->f[5], ctx->f[8]);
+ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[3]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[9], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+{ float f = ctx->f[7]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 8), 0), bits); }
+{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 224), bits); }
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 7), 0), bits); }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 12), 0), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 128), bits); }
+{
+const bool branch_taken_0x296718 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
+if (branch_taken_0x296718) {
+goto label_296728;
+}
+}
+{
+const bool branch_taken_0x296720 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+if (branch_taken_0x296720) {
+goto label_296730;
+}
+}
+label_296728:
+ctx->f[9] = FPU_MOV_S(ctx->f[2]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+label_296730:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296738 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+if (branch_taken_0x296738) {
+goto label_296748;
+}
+}
+{
+const bool branch_taken_0x296740 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 4), bits); }
+if (branch_taken_0x296740) {
+goto label_296750;
+}
+}
+label_296748:
+ctx->f[0] = FPU_MOV_S(ctx->f[1]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 4), bits); }
+label_296750:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 144)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29675c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x29675c) {
+ctx->f[1] = FPU_MOV_S(ctx->f[0]);
+goto label_296764;
+}
+}
+label_296764:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 8), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296774 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296774) {
+ctx->f[1] = FPU_MOV_S(ctx->f[0]);
+goto label_29677c;
+}
+}
+label_29677c:
+{
+const bool branch_taken_0x29677c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 12), bits); }
+if (branch_taken_0x29677c) {
+goto label_2967b0;
+}
+}
+label_296784:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 312)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
+{ float f = ctx->f[10]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+{ float f = ctx->f[9]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 4), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 8), bits); }
+{
+const bool branch_taken_0x296798 = (GPR_U64(ctx, 18) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 19), 12), GPR_U32(ctx, 2));
+if (branch_taken_0x296798) {
+goto label_2967b0;
+}
+}
+{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 4), bits); }
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 8), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 12), bits); }
+label_2967b0:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 10), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16128 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 9), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 272)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 256)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
+ctx->f[2] = FPU_SUB_S(ctx->f[3], ctx->f[2]);
+ctx->f[1] = FPU_MUL_S(ctx->f[4], ctx->f[2]);
+ctx->f[0] = FPU_MUL_S(ctx->f[4], ctx->f[0]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 17), 192), bits); }
+{
+const bool branch_taken_0x2967dc = (GPR_U64(ctx, 18) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 17), 196), bits); }
+if (branch_taken_0x2967dc) {
+goto label_2968ac;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2967f4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2967f4) {
+goto label_296800;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+label_296800:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296810 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296810) {
+goto label_29681c;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 4), bits); }
+label_29681c:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29682c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29682c) {
+goto label_296838;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 8), bits); }
+label_296838:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296848 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296848) {
+goto label_296854;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 12), bits); }
+label_296854:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16000 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
+{ if (ctx->f[12] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[12]); }
+ctx->f[0] = FPU_SUB_S(ctx->f[0], ctx->f[1]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ if (ctx->f[13] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[13]); }
+ctx->f[0] = FPU_SUB_S(ctx->f[0], ctx->f[1]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 4), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ if (ctx->f[12] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[12]); }
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 8), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ if (ctx->f[13] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[13]); }
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
+SET_GPR_U32(ctx, 31, 0x2968ACu);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 12), bits); }
+PS2_PANGGIL(0x296970u, sub_00296970_0x296970, 0x2968ACu);
+label_2968ac:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7200));
+SET_GPR_U32(ctx, 31, 0x2968C0u);
+SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x294E90u, sub_00294E90_0x294e90, 0x2968C0u);
+label_2968c0:
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 240));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7248));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 19), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 6), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ float ft = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_q = sqrtf(std::max(0.0f, ft)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[0], _mm_set1_ps(ctx->vu0_q)); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 7, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1C5Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 252));
+{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 7));
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 6), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+{ __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 19), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 112)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[21] = f; }
+SET_GPR_VEC(ctx, 21, READ128(ADD32(GPR_U32(ctx, 29), 96)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
+SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 80)));
+SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 64)));
+SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 48)));
+SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 32)));
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 16)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 432));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x296970u;
+}
+void sub_00296970_0x296970(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x296970u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0x2969e4u: goto label_2969e4;
+case 0x296a44u: goto label_296a44;
+case 0x296a50u: goto label_296a50;
+case 0x296cf8u: goto label_296cf8;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967104));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+WRITE128(ADD32(GPR_U32(ctx, 29), 80), GPR_VEC(ctx, 20));
+WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 19));
+SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 18));
+SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
+WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 17));
+SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 29), 164));
+WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
+SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 29), 168));
+{ float f = ctx->f[22]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 8), bits); }
+SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 172));
+{ float f = ctx->f[21]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 29), 160), GPR_U32(ctx, 0));
+{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
+WRITE32(ADD32(GPR_U32(ctx, 18), 0), GPR_U32(ctx, 0));
+{ uint32_t bits = FAST_READ32(0x5C13C8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+WRITE32(ADD32(GPR_U32(ctx, 17), 0), GPR_U32(ctx, 0));
+ctx->f[21] = FPU_MOV_S(ctx->f[12]);
+WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 0));
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2969d0 = ((ctx->fcr31 & 0x800000));
+ctx->f[20] = FPU_MOV_S(ctx->f[13]);
+if (branch_taken_0x2969d0) {
+goto label_296ccc;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U32(ctx, 31, 0x2969E4u);
+SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5042)));
+PS2_PANGGIL(0x295D20u, sub_00295D20_0x295d20, 0x2969E4u);
+label_2969e4:
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16457 << 16));
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)4059);
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x2969f4 = (GPR_S64(ctx, 4) < 0);
+if (branch_taken_0x2969f4) {
+SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 4), 1));
+goto label_296a08;
+}
+}
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{
+const bool branch_taken_0x296a00 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+if (branch_taken_0x296a00) {
+goto label_296a20;
+}
+}
+label_296a08:
+SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)1);
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
+ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[0]);
+label_296a20:
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18176 << 16));
+{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[22] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+SET_GPR_U32(ctx, 31, 0x296A44u);
+ctx->f[12] = FPU_MOV_S(ctx->f[22]);
+PS2_PANGGIL(0x11CE68u, sub_0011CE68_0x11ce68, 0x296A44u);
+label_296a44:
+ctx->f[12] = FPU_MOV_S(ctx->f[22]);
+SET_GPR_U32(ctx, 31, 0x296A50u);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+PS2_PANGGIL(0x11D198u, sub_0011D198_0x11d198, 0x296A50u);
+label_296a50:
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 188));
+WRITE32(ADD32(GPR_U32(ctx, 29), 180), GPR_U32(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 0));
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 144));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7248));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 184), bits); }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 176));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7216));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C30u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 5, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7232));
+WRITE32(ADD32(GPR_U32(ctx, 29), 160), GPR_U32(ctx, 5));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C40u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 5, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7200));
+{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C20u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 4, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 156)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C13B4u));
+WRITE32(ADD32(GPR_U32(ctx, 17), 0), GPR_U32(ctx, 4));
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)2) ? 1 : 0);
+{
+const bool branch_taken_0x296b2c = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 0), bits); }
+if (branch_taken_0x296b2c) {
+goto label_296b44;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C13B8u));
+{
+const bool branch_taken_0x296b3c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0x296b3c) {
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+goto label_296b50;
+}
+}
+label_296b44:
+WRITE32(ADD32(GPR_U32(ctx, 18), 0), GPR_U32(ctx, 0));
+{
+const bool branch_taken_0x296b48 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE32(ADD32(GPR_U32(ctx, 29), 160), GPR_U32(ctx, 0));
+if (branch_taken_0x296b48) {
+goto label_296ccc;
+}
+}
+label_296b50:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296b54 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296b54) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48844 << 16));
+goto label_296bb4;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16076 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296b70 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296b70) {
+goto label_296b80;
+}
+}
+{
+const bool branch_taken_0x296b78 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+if (branch_taken_0x296b78) {
+goto label_296c04;
+}
+}
+label_296b80:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16153 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13C8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)39322);
+ctx->f[2] = FPU_SUB_S(ctx->f[2], ctx->f[0]);
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+{
+const bool branch_taken_0x296bac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+if (branch_taken_0x296bac) {
+goto label_296c04;
+}
+}
+label_296bb4:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296bc4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296bc4) {
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16076 << 16));
+goto label_296bd4;
+}
+}
+{
+const bool branch_taken_0x296bcc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+if (branch_taken_0x296bcc) {
+goto label_296c04;
+}
+}
+label_296bd4:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 5, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16153 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13C8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)39322);
+ctx->f[2] = FPU_ADD_S(ctx->f[0], ctx->f[2]);
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+label_296c04:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296c14 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296c14) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48844 << 16));
+goto label_296c78;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16076 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296c30 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296c30) {
+goto label_296c40;
+}
+}
+{
+const bool branch_taken_0x296c38 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+if (branch_taken_0x296c38) {
+goto label_296ccc;
+}
+}
+label_296c40:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16153 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13C8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)39322);
+ctx->f[2] = FPU_SUB_S(ctx->f[2], ctx->f[0]);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 164));
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+{
+const bool branch_taken_0x296c70 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+if (branch_taken_0x296c70) {
+goto label_296ccc;
+}
+}
+label_296c78:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296c88 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296c88) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16076 << 16));
+goto label_296c98;
+}
+}
+{
+const bool branch_taken_0x296c90 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+if (branch_taken_0x296c90) {
+goto label_296ccc;
+}
+}
+label_296c98:
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 164));
+SET_GPR_U64(ctx, 4, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = FAST_READ32(0x5C13C8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[2] = FPU_ADD_S(ctx->f[0], ctx->f[2]);
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16153 << 16));
+ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)39322);
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+label_296ccc:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13CCu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296ce0 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296ce0) {
+goto label_296f34;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
+SET_GPR_ZE32(ctx, 5, (uint8_t)FAST_READ8(0x5C13B0u));
+SET_GPR_U32(ctx, 31, 0x296CF8u);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 176));
+PS2_PANGGIL(0x295AE0u, sub_00295AE0_0x295ae0, 0x296CF8u);
+label_296cf8:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 188));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7248));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
+WRITE32(ADD32(GPR_U32(ctx, 5), 0), GPR_U32(ctx, 0));
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 176));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7216));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C30u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 6, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7232));
+WRITE32(ADD32(GPR_U32(ctx, 29), 176), GPR_U32(ctx, 6));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C40u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 7, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 180));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7200));
+{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C20u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 4, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16840 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ if (ctx->f[3] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[21], ctx->f[3]); }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+WRITE32(ADD32(GPR_U32(ctx, 29), 184), GPR_U32(ctx, 4));
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[2] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 140)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+{ if (ctx->f[3] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[20], ctx->f[3]); }
+ctx->f[0] = FPU_NEG_S(ctx->f[4]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[0], ctx->f[1]); }
+{
+const bool branch_taken_0x296df8 = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+if (branch_taken_0x296df8) {
+goto label_296e08;
+}
+}
+{
+const bool branch_taken_0x296e00 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+if (branch_taken_0x296e00) {
+goto label_296e2c;
+}
+}
+label_296e08:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49024 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296e18 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296e18) {
+ctx->f[5] = FPU_MOV_S(ctx->f[2]);
+goto label_296e28;
+}
+}
+{
+const bool branch_taken_0x296e20 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296e20) {
+goto label_296e28;
+}
+}
+label_296e28:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+label_296e2c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296e3c = ((ctx->fcr31 & 0x800000));
+{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+if (branch_taken_0x296e3c) {
+goto label_296e4c;
+}
+}
+{
+const bool branch_taken_0x296e44 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296e44) {
+goto label_296e6c;
+}
+}
+label_296e4c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49024 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296e5c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296e5c) {
+ctx->f[3] = FPU_MOV_S(ctx->f[0]);
+goto label_296e6c;
+}
+}
+{
+const bool branch_taken_0x296e64 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296e64) {
+goto label_296e6c;
+}
+}
+label_296e6c:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = FAST_READ32(0x5C13CCu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[2] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+ctx->f[0] = FPU_MUL_S(ctx->f[3], ctx->f[1]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+ctx->f[3] = FPU_ABS_S(ctx->f[2]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[1] = FPU_ABS_S(ctx->f[0]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296e98 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296e98) {
+goto label_296ea8;
+}
+}
+{
+const bool branch_taken_0x296ea0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[1] = FPU_ABS_S(ctx->f[2]);
+if (branch_taken_0x296ea0) {
+goto label_296eac;
+}
+}
+label_296ea8:
+ctx->f[1] = FPU_ABS_S(ctx->f[0]);
+label_296eac:
+ctx->f[0] = FPU_ADD_S(ctx->f[2], ctx->f[0]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296eb4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296eb4) {
+ctx->f[1] = FPU_NEG_S(ctx->f[1]);
+goto label_296ec4;
+}
+}
+{
+const bool branch_taken_0x296ebc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+if (branch_taken_0x296ebc) {
+goto label_296edc;
+}
+}
+label_296ec4:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296ec8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296ec8) {
+ctx->f[1] = FPU_MOV_S(ctx->f[0]);
+goto label_296ed8;
+}
+}
+{
+const bool branch_taken_0x296ed0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296ed0) {
+goto label_296ed8;
+}
+}
+label_296ed8:
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+label_296edc:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[3] = FPU_ABS_S(ctx->f[1]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[2] = FPU_ABS_S(ctx->f[0]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296ef0 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296ef0) {
+goto label_296f00;
+}
+}
+{
+const bool branch_taken_0x296ef8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[2] = FPU_ABS_S(ctx->f[1]);
+if (branch_taken_0x296ef8) {
+goto label_296f04;
+}
+}
+label_296f00:
+ctx->f[2] = FPU_ABS_S(ctx->f[0]);
+label_296f04:
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296f0c = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296f0c) {
+ctx->f[2] = FPU_NEG_S(ctx->f[2]);
+goto label_296f1c;
+}
+}
+{
+const bool branch_taken_0x296f14 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+if (branch_taken_0x296f14) {
+goto label_296f34;
+}
+}
+label_296f1c:
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296f20 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x296f20) {
+ctx->f[2] = FPU_MOV_S(ctx->f[0]);
+goto label_296f30;
+}
+}
+{
+const bool branch_taken_0x296f28 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0x296f28) {
+goto label_296f30;
+}
+}
+label_296f30:
+{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+label_296f34:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13D0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x296f48 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x296f48) {
+goto label_297048;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 180));
+SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 184));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 188));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7248));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 112));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 176), bits); }
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 7), 0), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 0), bits); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x5C1C50u));
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 176));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+{ __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = PS2_VBLEND(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[6]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7216));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C30u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 8, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7232));
+WRITE32(ADD32(GPR_U32(ctx, 29), 176), GPR_U32(ctx, 8));
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C40u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 8, _mm_castps_si128(ctx->vu0_vf[5]));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7200));
+{ uint32_t bits = GPR_U32(ctx, 8); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 7), 0), bits); }
+ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 4), 0)));
+ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5C1C20u));
+{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[5] = PS2_VBLEND(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+{ __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+SET_GPR_VEC(ctx, 3, _mm_castps_si128(ctx->vu0_vf[5]));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 124)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+WRITE32(ADD32(GPR_U32(ctx, 6), 0), GPR_U32(ctx, 3));
+ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
+ctx->f[0] = FPU_NEG_S(ctx->f[3]);
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 176)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+ctx->f[0] = FPU_ADD_S(ctx->f[2], ctx->f[1]);
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
+label_297048:
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934744)));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C1720u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[3])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29705c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29705c) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)15605 << 16));
+goto label_297080;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13D8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13D8u, _value); } while (0); }
+{
+const bool branch_taken_0x297078 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 5076), bits); }
+if (branch_taken_0x297078) {
+goto label_2970d4;
+}
+}
+label_297080:
+SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)49807);
+SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13D4u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+ctx->f[5] = FPU_MUL_S(ctx->f[2], ctx->f[3]);
+ctx->f[3] = FPU_SUB_S(ctx->f[0], ctx->f[4]);
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13D8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[2], ctx->f[4]));
+ctx->f[3] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[5], ctx->f[3]));
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[2], ctx->f[0]));
+ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
+ctx->f[0] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[5], ctx->f[0]));
+{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13D4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13D4u, _value); } while (0); }
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13D8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13D8u, _value); } while (0); }
+label_2970d4:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13D4u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[5], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2970e8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2970e8) {
+goto label_297204;
+}
+}
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2970f4 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2970f4) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49024 << 16));
+goto label_29714c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29710c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29710c) {
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
+goto label_297124;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{
+const bool branch_taken_0x29711c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x29711c) {
+goto label_297198;
+}
+}
+label_297124:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[3]);
+ctx->f[2] = FPU_SUB_S(ctx->f[2], ctx->f[0]);
+ctx->f[0] = FPU_NEG_S(ctx->f[3]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[5], ctx->f[0]));
+{
+const bool branch_taken_0x297144 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[1], ctx->f[2]));
+if (branch_taken_0x297144) {
+goto label_297198;
+}
+}
+label_29714c:
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297158 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x297158) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+goto label_29716c;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x297164 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x297164) {
+goto label_297198;
+}
+}
+label_29716c:
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[0], ctx->f[1]);
+ctx->f[0] = FPU_NEG_S(ctx->f[4]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[5], ctx->f[0]));
+ctx->f[0] = FPU_ADD_S(ctx->f[3], ctx->f[2]);
+ctx->f[0] = FPU_SUB_S(ctx->f[0], ctx->f[4]);
+ctx->f[3] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[1], ctx->f[0]));
+label_297198:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 20), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48768 << 16));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[1], ctx->f[2]));
+ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[21], ctx->f[3]));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 20), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 8), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2971d8 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x2971d8) {
+goto label_2971e4;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
+label_2971e4:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16000 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x2971f8 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x2971f8) {
+goto label_297204;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 8), bits); }
+label_297204:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
+{ uint32_t bits = FAST_READ32(0x5C13D8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_EQ_S(ctx->f[5], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297218 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x297218) {
+goto label_297334;
+}
+}
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[5])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297224 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x297224) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)49024 << 16));
+goto label_29727c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x29723c = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x29723c) {
+ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
+goto label_297254;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[0] = FPU_NEG_S(ctx->f[0]);
+{
+const bool branch_taken_0x29724c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x29724c) {
+goto label_2972c8;
+}
+}
+label_297254:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[3]);
+ctx->f[2] = FPU_SUB_S(ctx->f[2], ctx->f[0]);
+ctx->f[0] = FPU_NEG_S(ctx->f[3]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[5], ctx->f[0]));
+{
+const bool branch_taken_0x297274 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[1], ctx->f[2]));
+if (branch_taken_0x297274) {
+goto label_2972c8;
+}
+}
+label_29727c:
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297288 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x297288) {
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
+goto label_29729c;
+}
+}
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+{
+const bool branch_taken_0x297294 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
+if (branch_taken_0x297294) {
+goto label_2972c8;
+}
+}
+label_29729c:
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[0], ctx->f[1]);
+ctx->f[0] = FPU_NEG_S(ctx->f[4]);
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[5], ctx->f[0]));
+ctx->f[0] = FPU_ADD_S(ctx->f[2], ctx->f[3]);
+ctx->f[0] = FPU_SUB_S(ctx->f[0], ctx->f[4]);
+ctx->f[3] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[1], ctx->f[0]));
+label_2972c8:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 20), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48768 << 16));
+{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[1], ctx->f[2]));
+ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[20], ctx->f[3]));
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 20), 4), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 4), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[3]);
+{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 12), bits); }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297308 = ((ctx->fcr31 & 0x800000));
+if (branch_taken_0x297308) {
+goto label_297314;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 4), bits); }
+label_297314:
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16000 << 16));
+{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+{
+const bool branch_taken_0x297328 = (!(ctx->fcr31 & 0x800000));
+if (branch_taken_0x297328) {
+goto label_297334;
+}
+}
+{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 12), bits); }
+label_297334:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 96)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[22] = f; }
+SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 80)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[21] = f; }
+SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 64)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
+SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 48)));
+SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 32)));
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 16)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 192));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0x297360u;
+}
+void sub_00297360_0x297360(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x297360u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x297388u: goto label_297388;
 case 0x2973a4u: goto label_2973a4;
 case 0x2973fcu: goto label_2973fc;
@@ -395,8 +5059,8 @@ return;
 }
 ctx->pc = 0x2975c0u;
 }
-void sub_002975C0_0x2975c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x2975c0u, 0)) switch (ctx->pc) {
+void sub_002975C0_0x2975c0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x2975c0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x297660u: goto label_297660;
 case 0x2977ccu: goto label_2977cc;
 case 0x297814u: goto label_297814;
@@ -1901,8 +6565,8 @@ return;
 }
 ctx->pc = 0x298540u;
 }
-void sub_00298540_0x298540(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x298540u, 0)) switch (ctx->pc) {
+void sub_00298540_0x298540(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x298540u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x2985a0u: goto label_2985a0;
 case 0x2987dcu: goto label_2987dc;
 case 0x2988bcu: goto label_2988bc;
@@ -2188,7 +6852,7 @@ return;
 }
 ctx->pc = 0x298940u;
 }
-void sub_00298940_0x298940(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00298940_0x298940(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
 { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
 ctx->f[0] = FPU_ABS_S(ctx->f[0]);
@@ -2466,7 +7130,7 @@ return;
 }
 ctx->pc = 0x298c60u;
 }
-void sub_00298C60_0x298c60(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00298C60_0x298c60(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
 { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 44)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
 ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[12]);
@@ -2809,7 +7473,7 @@ return;
 }
 ctx->pc = 0x2990a0u;
 }
-void sub_002990A0_0x2990a0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_002990A0_0x2990a0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
 SET_GPR_VEC(ctx, 9, READ128(ADD32(GPR_U32(ctx, 5), 0)));
 SET_GPR_VEC(ctx, 8, READ128(ADD32(GPR_U32(ctx, 5), 16)));
@@ -2919,8 +7583,8 @@ return;
 }
 ctx->pc = 0x299200u;
 }
-void sub_00299200_0x299200(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x299200u, 0)) switch (ctx->pc) {
+void sub_00299200_0x299200(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x299200u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29926cu: goto label_29926c;
 case 0x2993ecu: goto label_2993ec;
 case 0x299404u: goto label_299404;
@@ -3429,7 +8093,7 @@ return;
 }
 ctx->pc = 0x299730u;
 }
-void sub_00299730_0x299730(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00299730_0x299730(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
 SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17579 << 16));
 SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 5040));
@@ -3479,8 +8143,8 @@ return;
 }
 ctx->pc = 0x2997C0u;
 }
-void sub_002997C0_0x2997c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x2997c0u, 0)) switch (ctx->pc) {
+void sub_002997C0_0x2997c0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x2997c0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x2997f8u: goto label_2997f8;
 case 0x299830u: goto label_299830;
 case 0x299884u: goto label_299884;
@@ -3671,8 +8335,8 @@ return;
 }
 ctx->pc = 0x299960u;
 }
-void sub_00299960_0x299960(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x299960u, 0)) switch (ctx->pc) {
+void sub_00299960_0x299960(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x299960u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x2999b0u: goto label_2999b0;
 case 0x2999ecu: goto label_2999ec;
 case 0x299a40u: goto label_299a40;
@@ -3897,8 +8561,8 @@ return;
 }
 ctx->pc = 0x299b50u;
 }
-void sub_00299B50_0x299b50(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x299b50u, 0)) switch (ctx->pc) {
+void sub_00299B50_0x299b50(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x299b50u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x299bf0u: goto label_299bf0;
 case 0x299c04u: goto label_299c04;
 case 0x299cb8u: goto label_299cb8;
@@ -4249,8 +8913,8 @@ return;
 }
 ctx->pc = 0x299ec0u;
 }
-void sub_00299EC0_0x299ec0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x299ec0u, 0)) switch (ctx->pc) {
+void sub_00299EC0_0x299ec0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x299ec0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x299f20u: goto label_299f20;
 case 0x29a02cu: goto label_29a02c;
 case 0x29a030u: goto label_29a030;
@@ -4530,8 +9194,8 @@ return;
 }
 ctx->pc = 0x29A0F0u;
 }
-void sub_0029A0F0_0x29a0f0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29a0f0u, 0)) switch (ctx->pc) {
+void sub_0029A0F0_0x29a0f0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29a0f0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29a134u: goto label_29a134;
 case 0x29a160u: goto label_29a160;
 case 0x29a178u: goto label_29a178;
@@ -4756,8 +9420,8 @@ return;
 }
 ctx->pc = 0x29a240u;
 }
-void sub_0029A240_0x29a240(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29a240u, 0)) switch (ctx->pc) {
+void sub_0029A240_0x29a240(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29a240u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29a290u: goto label_29a290;
 case 0x29a2a0u: goto label_29a2a0;
 case 0x29a3e4u: goto label_29a3e4;
@@ -5051,7 +9715,7 @@ return;
 }
 ctx->pc = 0x29A490u;
 }
-void sub_0029A490_0x29a490(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_0029A490_0x29a490(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 6), 1));
 SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
 SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
@@ -5076,7 +9740,7 @@ return;
 }
 ctx->pc = 0x29A4C0u;
 }
-void sub_0029A4C0_0x29a4c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_0029A4C0_0x29a4c0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 6), 1));
 SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
 SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
@@ -5101,8 +9765,8 @@ return;
 }
 ctx->pc = 0x29A4F0u;
 }
-void sub_0029A4F0_0x29a4f0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29a4f0u, 0)) switch (ctx->pc) {
+void sub_0029A4F0_0x29a4f0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29a4f0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29a880u: goto label_29a880;
 case 0x29a8d0u: goto label_29a8d0;
 case 0x29a95cu: goto label_29a95c;
@@ -6752,8 +11416,8 @@ return;
 }
 ctx->pc = 0x29b560u;
 }
-void sub_0029B560_0x29b560(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29b560u, 0)) switch (ctx->pc) {
+void sub_0029B560_0x29b560(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29b560u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29b5bcu: goto label_29b5bc;
 case 0x29b66cu: goto label_29b66c;
 case 0x29b674u: goto label_29b674;
@@ -6941,8 +11605,8 @@ return;
 }
 ctx->pc = 0x29B730u;
 }
-void sub_0029B730_0x29b730(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29b730u, 0)) switch (ctx->pc) {
+void sub_0029B730_0x29b730(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29b730u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29b750u: goto label_29b750;
 case 0x29b784u: goto label_29b784;
 case 0x29b7acu: goto label_29b7ac;
@@ -7153,7 +11817,7 @@ return;
 }
 ctx->pc = 0x29B950u;
 }
-void sub_0029B950_0x29b950(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_0029B950_0x29b950(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
 SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
 SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
@@ -7186,7 +11850,7 @@ return;
 }
 ctx->pc = 0x29b990u;
 }
-void sub_0029B990_0x29b990(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_0029B990_0x29b990(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
 SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
 SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
@@ -7200,8 +11864,8 @@ return;
 }
 ctx->pc = 0x29b9b0u;
 }
-void sub_0029B9B0_0x29b9b0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29b9b0u, 0)) switch (ctx->pc) {
+void sub_0029B9B0_0x29b9b0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29b9b0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29b9e4u: goto label_29b9e4;
 case 0x29b9f4u: goto label_29b9f4;
 case 0x29ba28u: goto label_29ba28;
@@ -7289,8 +11953,8 @@ return;
 }
 ctx->pc = 0x29ba50u;
 }
-void sub_0029BA50_0x29ba50(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ba50u, 0)) switch (ctx->pc) {
+void sub_0029BA50_0x29ba50(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29ba50u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29ba88u: goto label_29ba88;
 default: break;
 }
@@ -7333,8 +11997,8 @@ return;
 }
 ctx->pc = 0x29baa0u;
 }
-void sub_0029BAA0_0x29baa0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29baa0u, 0)) switch (ctx->pc) {
+void sub_0029BAA0_0x29baa0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29baa0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29bad0u: goto label_29bad0;
 case 0x29baf8u: goto label_29baf8;
 case 0x29bb08u: goto label_29bb08;
@@ -7599,8 +12263,8 @@ return;
 }
 ctx->pc = 0x29bc50u;
 }
-void sub_0029BC50_0x29bc50(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29bc50u, 0)) switch (ctx->pc) {
+void sub_0029BC50_0x29bc50(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29bc50u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29bd20u: goto label_29bd20;
 case 0x29bd70u: goto label_29bd70;
 case 0x29be5cu: goto label_29be5c;
@@ -8628,8 +13292,8 @@ return;
 }
 ctx->pc = 0x29C640u;
 }
-void sub_0029C640_0x29c640(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29c640u, 0)) switch (ctx->pc) {
+void sub_0029C640_0x29c640(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0x29c640u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0x29c678u: goto label_29c678;
 case 0x29c688u: goto label_29c688;
 case 0x29c694u: goto label_29c694;
@@ -8848,5951 +13512,5 @@ const uint32_t jumpTarget = GPR_U32(ctx, 2);
 PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 }
 ctx->pc = 0x29C834u;
-}
-void sub_0029C834_0x29c834(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c83c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5888), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29c83c) {
-PS2_LOMPAT(0x29c88cu, sub_0029C884_0x29c884);
-}
-}
-ctx->pc = 0x29C844u;
-}
-void sub_0029C844_0x29c844(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c84c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5888), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29c84c) {
-PS2_LOMPAT(0x29c88cu, sub_0029C884_0x29c884);
-}
-}
-ctx->pc = 0x29C854u;
-}
-void sub_0029C854_0x29c854(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c85c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5888), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29c85c) {
-PS2_LOMPAT(0x29c88cu, sub_0029C884_0x29c884);
-}
-}
-ctx->pc = 0x29C864u;
-}
-void sub_0029C864_0x29c864(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 32));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c86c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5888), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29c86c) {
-PS2_LOMPAT(0x29c88cu, sub_0029C884_0x29c884);
-}
-}
-ctx->pc = 0x29C874u;
-}
-void sub_0029C874_0x29c874(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 64));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c87c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5888), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29c87c) {
-PS2_LOMPAT(0x29c88cu, sub_0029C884_0x29c884);
-}
-}
-ctx->pc = 0x29C884u;
-}
-void sub_0029C884_0x29c884(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29c884u, 0)) switch (ctx->pc) {
-case 0x29c88cu: goto label_29c88c;
-case 0x29c8b8u: goto label_29c8b8;
-case 0x29c8c8u: goto label_29c8c8;
-case 0x29c8e8u: goto label_29c8e8;
-case 0x29c8f0u: goto label_29c8f0;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1700u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1700u, _value); } while (0);
-label_29c88c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294963199));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29c8a8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29c8a8) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29c8c0;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29C8B8u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29C8B8u);
-label_29c8b8:
-{
-const bool branch_taken_0x29c8b8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29c8b8) {
-goto label_29c8c8;
-}
-}
-label_29c8c0:
-SET_GPR_U32(ctx, 31, 0x29C8C8u);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29C8C8u);
-label_29c8c8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13A4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A4u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18042 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29C8E8u);
-PS2_PANGGIL(0x1A0A50u, sub_001A0A50_0x1a0a50, 0x29C8E8u);
-label_29c8e8:
-{
-const bool branch_taken_0x29c8e8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 32)));
-if (branch_taken_0x29c8e8) {
-goto label_29c900;
-}
-}
-label_29c8f0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29c8f8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 2), 6456), GPR_U32(ctx, 3));
-if (branch_taken_0x29c8f8) {
-PS2_LOMPAT(0x29c6b8u, sub_0029C640_0x29c640);
-}
-}
-label_29c900:
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29C910u;
-}
-void sub_0029C910_0x29c910(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29c910u, 0)) switch (ctx->pc) {
-case 0x29c980u: goto label_29c980;
-case 0x29c9a0u: goto label_29c9a0;
-case 0x29ca94u: goto label_29ca94;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967232));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5C1E68u));
-{
-const bool branch_taken_0x29c930 = (GPR_U64(ctx, 5) != GPR_U64(ctx, 0));
-if (branch_taken_0x29c930) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 0)));
-goto label_29c93c;
-}
-}
-SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-label_29c93c:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 18) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 1));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 2)));
-SET_GPR_ZE32(ctx, 16, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 4294967294)));
-{
-const bool branch_taken_0x29c950 = (GPR_U64(ctx, 5) != GPR_U64(ctx, 0));
-SET_GPR_ZE32(ctx, 17, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 4294967295)));
-if (branch_taken_0x29c950) {
-goto label_29c960;
-}
-}
-{
-const bool branch_taken_0x29c958 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29c958) {
-goto label_29c970;
-}
-}
-label_29c960:
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
-SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-label_29c970:
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U32(ctx, 31, 0x29C980u);
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x29CB40u, sub_0029CB40_0x29cb40, 0x29C980u);
-label_29c980:
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 18) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 17) < (int64_t)(int32_t)2) ? 1 : 0);
-{
-const bool branch_taken_0x29c98c = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5936), (uint16_t)GPR_U32(ctx, 4));
-if (branch_taken_0x29c98c) {
-goto label_29cb00;
-}
-}
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 17) < (int64_t)(int32_t)2) ? 1 : 0);
-{
-const bool branch_taken_0x29c998 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29c998) {
-goto label_29cb00;
-}
-}
-label_29c9a0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C1E68u));
-{
-const bool branch_taken_0x29c9a8 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
-if (branch_taken_0x29c9a8) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 16), GPR_U32(ctx, 18)));
-goto label_29c9b8;
-}
-}
-{
-const bool branch_taken_0x29c9b0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29c9b0) {
-goto label_29c9c8;
-}
-}
-label_29c9b8:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
-label_29c9c8:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C1964u));
-{
-const bool branch_taken_0x29c9d0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0x29c9d0) {
-goto label_29caf0;
-}
-}
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)5) ? 1 : 0);
-{
-const bool branch_taken_0x29c9dc = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-if (branch_taken_0x29c9dc) {
-goto label_29caf0;
-}
-}
-SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 7), 5024));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 7), GPR_U32(ctx, 3)));
-WRITE32(ADD32(GPR_U32(ctx, 3), 1436), GPR_U32(ctx, 4));
-SET_GPR_ZE32(ctx, 6, (uint8_t)FAST_READ8(0x5C1964u));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)SLL32(GPR_U32(ctx, 6), 2));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 7), GPR_U32(ctx, 6)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 1452)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 1456), bits); }
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 5938)));
-SET_GPR_U64(ctx, 6, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)15);
-{
-const bool branch_taken_0x29ca20 = (GPR_U64(ctx, 6) == GPR_U64(ctx, 5));
-if (branch_taken_0x29ca20) {
-goto label_29ca8c;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-{
-const bool branch_taken_0x29ca2c = (GPR_U64(ctx, 6) == GPR_U64(ctx, 3));
-if (branch_taken_0x29ca2c) {
-goto label_29ca5c;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-{
-const bool branch_taken_0x29ca38 = (GPR_U64(ctx, 6) == GPR_U64(ctx, 3));
-if (branch_taken_0x29ca38) {
-goto label_29ca5c;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-{
-const bool branch_taken_0x29ca44 = (GPR_U64(ctx, 6) == GPR_U64(ctx, 3));
-if (branch_taken_0x29ca44) {
-goto label_29ca5c;
-}
-}
-{
-const bool branch_taken_0x29ca4c = (GPR_U64(ctx, 6) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ca4c) {
-goto label_29ca5c;
-}
-}
-{
-const bool branch_taken_0x29ca54 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ca54) {
-goto label_29cab8;
-}
-}
-label_29ca5c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 5, (uint8_t)FAST_READ8(0x5C1964u));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 5024));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1938u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 5), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 3)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 1456)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
-{
-const bool branch_taken_0x29ca84 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 1456), bits); }
-if (branch_taken_0x29ca84) {
-goto label_29cab8;
-}
-}
-label_29ca8c:
-SET_GPR_U32(ctx, 31, 0x29CA94u);
-PS2_PANGGIL(0x19FB10u, sub_0019FB10_0x19fb10, 0x29CA94u);
-label_29ca94:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C1964u));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 5024));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 3)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 1456)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 1456), bits); }
-label_29cab8:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 7, (uint8_t)FAST_READ8(0x5C1964u));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 5024));
-SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 7), 1));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 7)); ps2TraceGuestWrite(rdram, 0x5C1964u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1964u, _value); } while (0);
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C1964u));
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 4)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 1452)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 6456), bits); }
-label_29caf0:
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 1));
-SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 18) < (int64_t)GPR_S64(ctx, 17)) ? 1 : 0);
-{
-const bool branch_taken_0x29caf8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
-if (branch_taken_0x29caf8) {
-ctx->pc = 0x29C9A0u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29c9a0;
-}
-}
-label_29cb00:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 48)));
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29cb20u;
-}
-void sub_0029CB20_0x29cb20(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-ctx->pc = 0x29CB40u;
-sub_0029CB40_0x29cb40(rdram, ctx, runtime); return;
-ctx->pc = 0x29CB40u;
-}
-void sub_0029CB40_0x29cb40(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29cb40u, 0)) switch (ctx->pc) {
-case 0x29cb98u: goto label_29cb98;
-case 0x29cba8u: goto label_29cba8;
-case 0x29cbb4u: goto label_29cbb4;
-case 0x29cbfcu: goto label_29cbfc;
-case 0x29cc08u: goto label_29cc08;
-case 0x29cc38u: goto label_29cc38;
-case 0x29cc4cu: goto label_29cc4c;
-case 0x29cc80u: goto label_29cc80;
-case 0x29cc90u: goto label_29cc90;
-case 0x29ccdcu: goto label_29ccdc;
-case 0x29cce4u: goto label_29cce4;
-case 0x29ccf0u: goto label_29ccf0;
-case 0x29cd08u: goto label_29cd08;
-case 0x29cd10u: goto label_29cd10;
-case 0x29cd6cu: goto label_29cd6c;
-case 0x29cd7cu: goto label_29cd7c;
-case 0x29cd9cu: goto label_29cd9c;
-case 0x29cdc0u: goto label_29cdc0;
-case 0x29cdd8u: goto label_29cdd8;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967200));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294966271));
-WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 20));
-WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 19));
-SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29cb88 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29cb88) {
-goto label_29cba0;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29CB98u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CB98u);
-label_29cb98:
-{
-const bool branch_taken_0x29cb98 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29cb98) {
-goto label_29cbac;
-}
-}
-label_29cba0:
-SET_GPR_U32(ctx, 31, 0x29CBA8u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CBA8u);
-label_29cba8:
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
-label_29cbac:
-SET_GPR_U32(ctx, 31, 0x29CBB4u);
-PS2_PANGGIL(0x29E130u, sub_0029E130_0x29e130, 0x29CBB4u);
-label_29cbb4:
-{
-const bool branch_taken_0x29cbb4 = (GPR_S64(ctx, 16) < 0);
-if (branch_taken_0x29cbb4) {
-SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 16), 1));
-goto label_29cbc8;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 16); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29cbc0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29cbc0) {
-goto label_29cbe0;
-}
-}
-label_29cbc8:
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[1]);
-label_29cbe0:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1934u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1934u, _value); } while (0);
-{
-const bool branch_taken_0x29cbf4 = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 6456), bits); }
-if (branch_taken_0x29cbf4) {
-goto label_29cda4;
-}
-}
-label_29cbfc:
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U32(ctx, 31, 0x29CC08u);
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x29CE00u, sub_0029CE00_0x29ce00, 0x29CC08u);
-label_29cc08:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 17)); ps2TraceGuestWrite(rdram, 0x5C1735u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1735u, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1733u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1733u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13DCu));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29cc30 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 3), 5940), (uint8_t)GPR_U32(ctx, 4));
-if (branch_taken_0x29cc30) {
-goto label_29cdb4;
-}
-}
-label_29cc38:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13DCu));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-{
-const bool branch_taken_0x29cc44 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cc44) {
-goto label_29cdcc;
-}
-}
-label_29cc4c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C17F4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C17F4u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967039));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29cc70 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cc70) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29cc88;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29CC80u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CC80u);
-label_29cc80:
-{
-const bool branch_taken_0x29cc80 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cc80) {
-goto label_29cc90;
-}
-}
-label_29cc88:
-SET_GPR_U32(ctx, 31, 0x29CC90u);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CC90u);
-label_29cc90:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1720u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1720u, _value); } while (0);
-SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)87 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B30u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B30u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B31u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B31u, _value); } while (0);
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B32u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B32u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B33u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B33u, _value); } while (0);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1BA0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA0u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1C08u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C08u, _value); } while (0);
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294959024));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13E0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13E0u, _value); } while (0);
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-label_29ccdc:
-SET_GPR_U32(ctx, 31, 0x29CCE4u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-PS2_PANGGIL(0x1FF0A0u, sub_001FF0A0_0x1ff0a0, 0x29CCE4u);
-label_29cce4:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_U32(ctx, 31, 0x29CCF0u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-PS2_PANGGIL(0x1AB0F0u, sub_001AB0F0_0x1ab0f0, 0x29CCF0u);
-label_29ccf0:
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 1));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 17) < (int64_t)(int32_t)23) ? 1 : 0);
-{
-const bool branch_taken_0x29ccf8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 576));
-if (branch_taken_0x29ccf8) {
-ctx->pc = 0x29CCDCu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29ccdc;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29CD08u);
-PS2_PANGGIL(0x2A69E0u, sub_002A69E0_0x2a69e0, 0x29CD08u);
-label_29cd08:
-SET_GPR_U32(ctx, 31, 0x29CD10u);
-PS2_PANGGIL(0x26F690u, sub_0026F690_0x26f690, 0x29CD10u);
-label_29cd10:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1700u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1700u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1702u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1702u, _value); } while (0);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1710u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1710u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1714u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1714u, _value); } while (0);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1718u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1718u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C171Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C171Cu, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294963199));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29cd5c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cd5c) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29cd74;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29CD6Cu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CD6Cu);
-label_29cd6c:
-{
-const bool branch_taken_0x29cd6c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cd6c) {
-goto label_29cd7c;
-}
-}
-label_29cd74:
-SET_GPR_U32(ctx, 31, 0x29CD7Cu);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29CD7Cu);
-label_29cd7c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13A4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A4u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18042 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29CD9Cu);
-PS2_PANGGIL(0x1A0A50u, sub_001A0A50_0x1a0a50, 0x29CD9Cu);
-label_29cd9c:
-{
-const bool branch_taken_0x29cd9c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 80)));
-if (branch_taken_0x29cd9c) {
-goto label_29cde0;
-}
-}
-label_29cda4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29cdac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 2), 6456), GPR_U32(ctx, 3));
-if (branch_taken_0x29cdac) {
-ctx->pc = 0x29CBFCu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29cbfc;
-}
-}
-label_29cdb4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29CDC0u);
-SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5042)));
-PS2_PANGGIL(0x295D20u, sub_00295D20_0x295d20, 0x29CDC0u);
-label_29cdc0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29cdc4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5168), (uint16_t)GPR_U32(ctx, 2));
-if (branch_taken_0x29cdc4) {
-ctx->pc = 0x29CC38u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29cc38;
-}
-}
-label_29cdcc:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29CDD8u);
-PS2_PANGGIL(0x29D810u, sub_0029D810_0x29d810, 0x29CDD8u);
-label_29cdd8:
-{
-const bool branch_taken_0x29cdd8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cdd8) {
-ctx->pc = 0x29CC4Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29cc4c;
-}
-}
-label_29cde0:
-SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 64)));
-SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 48)));
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 96));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29ce00u;
-}
-void sub_0029CE00_0x29ce00(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ce00u, 0)) switch (ctx->pc) {
-case 0x29ce28u: goto label_29ce28;
-case 0x29ce44u: goto label_29ce44;
-case 0x29ce64u: goto label_29ce64;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C193Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C193Cu, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x5C1964u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1964u, _value); } while (0);
-SET_GPR_U32(ctx, 31, 0x29CE28u);
-WRITE8(ADD32(GPR_U32(ctx, 2), 6501), (uint8_t)GPR_U32(ctx, 0));
-PS2_PANGGIL(0x29CEC0u, sub_0029CEC0_0x29cec0, 0x29CE28u);
-label_29ce28:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1934u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1934u, _value); } while (0);
-{
-const bool branch_taken_0x29ce3c = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 6456), bits); }
-if (branch_taken_0x29ce3c) {
-goto label_29cea4;
-}
-}
-label_29ce44:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1938u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4288));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1950u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1950u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
-label_29ce64:
-WRITE8(ADD32(GPR_U32(ctx, 5), 688), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 7));
-WRITE8(ADD32(GPR_U32(ctx, 5), 689), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 6) < (int64_t)(int32_t)36) ? 1 : 0);
-WRITE8(ADD32(GPR_U32(ctx, 5), 690), (uint8_t)GPR_U32(ctx, 4));
-WRITE8(ADD32(GPR_U32(ctx, 5), 691), (uint8_t)GPR_U32(ctx, 4));
-WRITE8(ADD32(GPR_U32(ctx, 5), 692), (uint8_t)GPR_U32(ctx, 4));
-WRITE8(ADD32(GPR_U32(ctx, 5), 693), (uint8_t)GPR_U32(ctx, 4));
-WRITE8(ADD32(GPR_U32(ctx, 5), 694), (uint8_t)GPR_U32(ctx, 4));
-{
-const bool branch_taken_0x29ce88 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 7));
-if (branch_taken_0x29ce88) {
-ctx->pc = 0x29CE64u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29ce64;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4976));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 6)));
-{
-const bool branch_taken_0x29ce9c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 3), 0), (uint8_t)GPR_U32(ctx, 4));
-if (branch_taken_0x29ce9c) {
-goto label_29ceb4;
-}
-}
-label_29cea4:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29ceac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 6456), GPR_U32(ctx, 4));
-if (branch_taken_0x29ceac) {
-ctx->pc = 0x29CE44u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29ce44;
-}
-}
-label_29ceb4:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29CEC0u;
-}
-void sub_0029CEC0_0x29cec0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-label_29cec0:
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967232));
-WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
-{
-const bool branch_taken_0x29ced8 = (GPR_U64(ctx, 16) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ced8) {
-PS2_LOMPAT(0x29d0a4u, sub_0029CF44_0x29cf44);
-}
-}
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)15);
-SET_GPR_U64(ctx, 1, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)(int64_t)(int32_t)6) ? 1 : 0);
-{
-const bool branch_taken_0x29ceec = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ceec) {
-PS2_LOMPAT(0x29d098u, sub_0029CF44_0x29cf44);
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294946496));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 2);
-PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
-}
-ctx->pc = 0x29CF10u;
-}
-void sub_0029CF10_0x29cf10(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29cf10u, 0)) switch (ctx->pc) {
-case 0x29cf18u: goto label_29cf18;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29CF18u);
-PS2_PANGGIL(0x29D0D0u, sub_0029D0D0_0x29d0d0, 0x29CF18u);
-label_29cf18:
-{
-const bool branch_taken_0x29cf18 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 48)));
-if (branch_taken_0x29cf18) {
-PS2_LOMPAT(0x29d0b8u, sub_0029CF44_0x29cf44);
-}
-}
-ctx->pc = 0x29CF20u;
-}
-void sub_0029CF20_0x29cf20(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29cf20u, 0)) switch (ctx->pc) {
-case 0x29cf34u: goto label_29cf34;
-case 0x29cf3cu: goto label_29cf3c;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C1732u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1732u, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29CF34u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 6144));
-PS2_PANGGIL(0x19FAC0u, sub_0019FAC0_0x19fac0, 0x29CF34u);
-label_29cf34:
-SET_GPR_U32(ctx, 31, 0x29CF3Cu);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x19FB10u, sub_0019FB10_0x19fb10, 0x29CF3Cu);
-label_29cf3c:
-{
-const bool branch_taken_0x29cf3c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cf3c) {
-PS2_LOMPAT(0x29d0b4u, sub_0029CF44_0x29cf44);
-}
-}
-ctx->pc = 0x29CF44u;
-}
-void sub_0029CF44_0x29cf44(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29cf44u, 0)) switch (ctx->pc) {
-case 0x29cfd4u: goto label_29cfd4;
-case 0x29d030u: goto label_29d030;
-case 0x29d098u: goto label_29d098;
-case 0x29d0a4u: goto label_29d0a4;
-case 0x29d0b4u: goto label_29d0b4;
-case 0x29d0b8u: goto label_29d0b8;
-default: break;
-}
-label_29cf44:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 18, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5040)));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 7, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 4976));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5936), (uint16_t)GPR_U32(ctx, 7));
-SET_GPR_ZE32(ctx, 17, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 5936)));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 17)));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
-{
-const bool branch_taken_0x29cf74 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 18));
-WRITE8(ADD32(GPR_U32(ctx, 5), 5938), (uint8_t)GPR_U32(ctx, 4));
-if (branch_taken_0x29cf74) {
-goto label_29cfdc;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 2));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 17)));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294960768));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 9, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-{
-const bool branch_taken_0x29cf98 = (GPR_U64(ctx, 9) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cf98) {
-goto label_29d030;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4288));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49152 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 6032));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 6048));
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 9);
-SET_GPR_U32(ctx, 31, 0x29CFD4u);
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(jumpTarget, PS2_TABEL(jumpTarget), 0x29CFD4u);
-}
-label_29cfd4:
-{
-const bool branch_taken_0x29cfd4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cfd4) {
-goto label_29d030;
-}
-}
-label_29cfdc:
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 2));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 17)));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294960768));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 9, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-{
-const bool branch_taken_0x29cff8 = (GPR_U64(ctx, 9) == GPR_U64(ctx, 0));
-if (branch_taken_0x29cff8) {
-goto label_29d030;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4288));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 6032));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 6048));
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 9);
-SET_GPR_U32(ctx, 31, 0x29D030u);
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(jumpTarget, PS2_TABEL(jumpTarget), 0x29D030u);
-}
-label_29d030:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 17), 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4288));
-WRITE8(ADD32(GPR_U32(ctx, 16), 0), (uint8_t)GPR_U32(ctx, 18));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_VEC(ctx, 5, READ128(ADD32(GPR_U32(ctx, 5), 0)));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5952), GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5956), GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5960), GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5964), GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17579 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)57344);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE32(ADD32(GPR_U32(ctx, 2), 6080), GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE32(ADD32(GPR_U32(ctx, 2), 6132), GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17761 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29d090 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 3), 6016), GPR_VEC(ctx, 5));
-if (branch_taken_0x29d090) {
-goto label_29d0b4;
-}
-}
-label_29d098:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29d09c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 6456)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-if (branch_taken_0x29d09c) {
-goto label_29d0b4;
-}
-}
-label_29d0a4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 6456)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-WRITE8(ADD32(GPR_U32(ctx, 3), 5938), (uint8_t)GPR_U32(ctx, 4));
-label_29d0b4:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 48)));
-label_29d0b8:
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d0d0u;
-}
-void sub_0029D0D0_0x29d0d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d0d0u, 0)) switch (ctx->pc) {
-case 0x29d114u: goto label_29d114;
-case 0x29d1c8u: goto label_29d1c8;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 16)); ps2TraceGuestWrite(rdram, 0x5C1732u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1732u, _value); } while (0);
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C1732u));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)15);
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 11, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 11)) ? 1 : 0);
-{
-const bool branch_taken_0x29d100 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 12, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29d100) {
-goto label_29d1c0;
-}
-}
-SET_GPR_S32(ctx, 10, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 10), 5024));
-label_29d114:
-SET_GPR_S32(ctx, 7, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 4)));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 12) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 6, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 2)));
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 3), 4));
-SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 10), GPR_U32(ctx, 2)));
-SET_GPR_S32(ctx, 4, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 0)));
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 10), GPR_U32(ctx, 2)));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 12), 1));
-{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_U64(ctx, 12, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
-{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 12) < (int64_t)GPR_S64(ctx, 11)) ? 1 : 0);
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 992), bits); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 996), bits); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 1000), bits); }
-WRITE32(ADD32(GPR_U32(ctx, 9), 1004), GPR_U32(ctx, 8));
-SET_GPR_S32(ctx, 7, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 10)));
-SET_GPR_S32(ctx, 6, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 8)));
-SET_GPR_S32(ctx, 4, (int16_t)READ16(ADD32(GPR_U32(ctx, 5), 6)));
-{ uint32_t bits = GPR_U32(ctx, 7); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 6); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 928), bits); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 932), bits); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 936), bits); }
-WRITE32(ADD32(GPR_U32(ctx, 9), 940), GPR_U32(ctx, 8));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 1056), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 1072), bits); }
-{
-const bool branch_taken_0x29d1b8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 20));
-if (branch_taken_0x29d1b8) {
-ctx->pc = 0x29D114u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d114;
-}
-}
-label_29d1c0:
-SET_GPR_U32(ctx, 31, 0x29D1C8u);
-PS2_PANGGIL(0x29D210u, sub_0029D210_0x29d210, 0x29D1C8u);
-label_29d1c8:
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)240);
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 4), 4294967295));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C17F4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C17F4u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1732u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1732u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{ uint32_t bits = FAST_READ32(0x5C1938u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d210u;
-}
-void sub_0029D210_0x29d210(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d210u, 0)) switch (ctx->pc) {
-case 0x29d244u: goto label_29d244;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C1732u));
-SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 8), 5936));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)15);
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29d230 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29d230) {
-goto label_29d350;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-label_29d244:
-SET_GPR_U64(ctx, 7, GPR_U64(ctx, 9) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 6, (int32_t)SLL32(GPR_U32(ctx, 7), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 8), GPR_U32(ctx, 6)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 160)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d258 = (!(ctx->fcr31 & 0x800000));
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29d258) {
-goto label_29d264;
-}
-}
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-label_29d264:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 5) ^ (uint64_t)(uint16_t)1);
-{
-const bool branch_taken_0x29d268 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
-if (branch_taken_0x29d268) {
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 9), 1));
-goto label_29d330;
-}
-}
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 9) & (uint64_t)(uint16_t)255);
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-{
-const bool branch_taken_0x29d278 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
-if (branch_taken_0x29d278) {
-goto label_29d348;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 7), 4));
-SET_GPR_S32(ctx, 5, (int32_t)SLL32(GPR_U32(ctx, 2), 4));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 8)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 8)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 80)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 64)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d29c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d29c) {
-goto label_29d348;
-}
-}
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 84)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 68)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d2b0 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d2b0) {
-goto label_29d348;
-}
-}
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 88)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 72)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d2c4 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d2c4) {
-goto label_29d348;
-}
-}
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d2d8 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d2d8) {
-goto label_29d348;
-}
-}
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d2ec = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d2ec) {
-goto label_29d348;
-}
-}
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d300 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d300) {
-goto label_29d348;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 8)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 8)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 144)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 140)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d320 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d320) {
-goto label_29d348;
-}
-}
-{
-const bool branch_taken_0x29d328 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d328) {
-goto label_29d350;
-}
-}
-label_29d330:
-SET_GPR_U64(ctx, 9, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 9) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29d338 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
-if (branch_taken_0x29d338) {
-ctx->pc = 0x29D244u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d244;
-}
-}
-{
-const bool branch_taken_0x29d340 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d340) {
-goto label_29d350;
-}
-}
-label_29d348:
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
-label_29d350:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d360u;
-}
-void sub_0029D360_0x29d360(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C1732u));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
-{
-const bool branch_taken_0x29d36c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
-if (branch_taken_0x29d36c) {
-SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29d37c;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x5C1730u));
-label_29d37c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d390u;
-}
-void sub_0029D390_0x29d390(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5C1732u));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-{
-const bool branch_taken_0x29d39c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
-if (branch_taken_0x29d39c) {
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 43));
-goto label_29d3ac;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x5C1730u));
-label_29d3ac:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d3c0u;
-}
-void sub_0029D3C0_0x29d3c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE32(ADD32(GPR_U32(ctx, 3), 5028), GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d3d0u;
-}
-void sub_0029D3D0_0x29d3d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 5024)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d3e0u;
-}
-void sub_0029D3E0_0x29d3e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d3e0u, 0)) switch (ctx->pc) {
-case 0x29d418u: goto label_29d418;
-case 0x29d428u: goto label_29d428;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 4, ~(GPR_U64(ctx, 2) | GPR_U64(ctx, 0)));
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29d408 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d408) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29d420;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29D418u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D418u);
-label_29d418:
-{
-const bool branch_taken_0x29d418 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-if (branch_taken_0x29d418) {
-goto label_29d42c;
-}
-}
-label_29d420:
-SET_GPR_U32(ctx, 31, 0x29D428u);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D428u);
-label_29d428:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-label_29d42c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d440u;
-}
-void sub_0029D440_0x29d440(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d440u, 0)) switch (ctx->pc) {
-case 0x29d47cu: goto label_29d47c;
-case 0x29d48cu: goto label_29d48c;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967040));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 5) & GPR_U64(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) | GPR_U64(ctx, 3));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C13A0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A0u, _value); } while (0);
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29d46c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d46c) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29d484;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29D47Cu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D47Cu);
-label_29d47c:
-{
-const bool branch_taken_0x29d47c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-if (branch_taken_0x29d47c) {
-goto label_29d490;
-}
-}
-label_29d484:
-SET_GPR_U32(ctx, 31, 0x29D48Cu);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D48Cu);
-label_29d48c:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-label_29d490:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d4a0u;
-}
-void sub_0029D4A0_0x29d4a0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d4a0u, 0)) switch (ctx->pc) {
-case 0x29d4d4u: goto label_29d4d4;
-case 0x29d4e4u: goto label_29d4e4;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_U64(ctx, 4, ~(GPR_U64(ctx, 4) | GPR_U64(ctx, 0)));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 5024)));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29d4c4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d4c4) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29d4dc;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29D4D4u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D4D4u);
-label_29d4d4:
-{
-const bool branch_taken_0x29d4d4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-if (branch_taken_0x29d4d4) {
-goto label_29d4e8;
-}
-}
-label_29d4dc:
-SET_GPR_U32(ctx, 31, 0x29D4E4u);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D4E4u);
-label_29d4e4:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-label_29d4e8:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29D4F0u;
-}
-void sub_0029D4F0_0x29d4f0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C08u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d504 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d504) {
-goto label_29d514;
-}
-}
-{
-const bool branch_taken_0x29d50c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d50c) {
-goto label_29d52c;
-}
-}
-label_29d514:
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d518 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d518) {
-ctx->f[0] = FPU_NEG_S(ctx->f[0]);
-goto label_29d52c;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29d524 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 7168)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-if (branch_taken_0x29d524) {
-goto label_29d52c;
-}
-}
-label_29d52c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d540u;
-}
-void sub_0029D540_0x29d540(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 7168)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d550u;
-}
-void sub_0029D550_0x29d550(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d550u, 0)) switch (ctx->pc) {
-case 0x29d5e4u: goto label_29d5e4;
-case 0x29d5f4u: goto label_29d5f4;
-case 0x29d658u: goto label_29d658;
-case 0x29d68cu: goto label_29d68c;
-case 0x29d69cu: goto label_29d69c;
-case 0x29d6d0u: goto label_29d6d0;
-case 0x29d704u: goto label_29d704;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
-WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
-ctx->f[20] = FPU_MOV_S(ctx->f[12]);
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d568 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d568) {
-goto label_29d600;
-}
-}
-ctx->f[20] = FPU_NEG_S(ctx->f[20]);
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d578 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d578) {
-goto label_29d6a4;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18204 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)16384);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d594 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d594) {
-goto label_29d5bc;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C04u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d5a8 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d5a8) {
-goto label_29d5b8;
-}
-}
-{
-const bool branch_taken_0x29d5b0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d5b0) {
-goto label_29d5bc;
-}
-}
-label_29d5b8:
-ctx->f[0] = FPU_MOV_S(ctx->f[20]);
-label_29d5bc:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)512);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C13A0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A0u, _value); } while (0);
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29d5d4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-if (branch_taken_0x29d5d4) {
-goto label_29d5ec;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29D5E4u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D5E4u);
-label_29d5e4:
-{
-const bool branch_taken_0x29d5e4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d5e4) {
-goto label_29d5f4;
-}
-}
-label_29d5ec:
-SET_GPR_U32(ctx, 31, 0x29D5F4u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D5F4u);
-label_29d5f4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29d5f8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7168), bits); }
-if (branch_taken_0x29d5f8) {
-goto label_29d70c;
-}
-}
-label_29d600:
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d604 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d604) {
-goto label_29d6d8;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d620 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d620) {
-goto label_29d630;
-}
-}
-{
-const bool branch_taken_0x29d628 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-if (branch_taken_0x29d628) {
-goto label_29d658;
-}
-}
-label_29d630:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d640 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d640) {
-goto label_29d650;
-}
-}
-{
-const bool branch_taken_0x29d648 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d648) {
-goto label_29d654;
-}
-}
-label_29d650:
-ctx->f[0] = FPU_MOV_S(ctx->f[20]);
-label_29d654:
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-label_29d658:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1C00u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C00u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294966783));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29d67c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d67c) {
-goto label_29d694;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29D68Cu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D68Cu);
-label_29d68c:
-{
-const bool branch_taken_0x29d68c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d68c) {
-goto label_29d69c;
-}
-}
-label_29d694:
-SET_GPR_U32(ctx, 31, 0x29D69Cu);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29D69Cu);
-label_29d69c:
-{
-const bool branch_taken_0x29d69c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-if (branch_taken_0x29d69c) {
-goto label_29d710;
-}
-}
-label_29d6a4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d6b0 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d6b0) {
-ctx->pc = 0x29D5F4u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d5f4;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18042 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29D6D0u);
-PS2_PANGGIL(0x1A0A50u, sub_001A0A50_0x1a0a50, 0x29D6D0u);
-label_29d6d0:
-{
-const bool branch_taken_0x29d6d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d6d0) {
-ctx->pc = 0x29D5F4u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d5f4;
-}
-}
-label_29d6d8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d6e4 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d6e4) {
-ctx->pc = 0x29D658u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d658;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18042 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29D704u);
-PS2_PANGGIL(0x1A0A50u, sub_001A0A50_0x1a0a50, 0x29D704u);
-label_29d704:
-{
-const bool branch_taken_0x29d704 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d704) {
-ctx->pc = 0x29D658u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d658;
-}
-}
-label_29d70c:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-label_29d710:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d720u;
-}
-void sub_0029D720_0x29d720(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d72c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d72c) {
-goto label_29d738;
-}
-}
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29d738:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17786 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d748 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d748) {
-goto label_29d754;
-}
-}
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29d754:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[13], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d760 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d760) {
-goto label_29d774;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16030 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)47186);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-label_29d774:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1BA4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA4u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1BA8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA8u, _value); } while (0); }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE8(ADD32(GPR_U32(ctx, 3), 7084), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29D790u;
-}
-void sub_0029D790_0x29d790(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1B8Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d79c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d79c) {
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-goto label_29d7a4;
-}
-}
-label_29d7a4:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B7Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B7Cu, _value); } while (0); }
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C1B33u));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)11);
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE8(ADD32(GPR_U32(ctx, 3), 6963), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d7d0u;
-}
-void sub_0029D7D0_0x29d7d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B70u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B70u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B78u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B78u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B74u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B74u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C1B32u));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)11);
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE8(ADD32(GPR_U32(ctx, 3), 6962), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29D800u;
-}
-void sub_0029D800_0x29d800(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 6976)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29d810u;
-}
-void sub_0029D810_0x29d810(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29d810u, 0)) switch (ctx->pc) {
-case 0x29d970u: goto label_29d970;
-case 0x29d98cu: goto label_29d98c;
-case 0x29da3cu: goto label_29da3c;
-case 0x29db20u: goto label_29db20;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17136 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d820 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d820) {
-goto label_29d830;
-}
-}
-{
-const bool branch_taken_0x29d828 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)15948 << 16));
-if (branch_taken_0x29d828) {
-goto label_29d850;
-}
-}
-label_29d830:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[4], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[4])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d83c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d83c) {
-ctx->f[4] = FPU_MOV_S(ctx->f[12]);
-goto label_29d84c;
-}
-}
-{
-const bool branch_taken_0x29d844 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d844) {
-goto label_29d84c;
-}
-}
-label_29d84c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)15948 << 16));
-label_29d850:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[4], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d860 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d860) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-goto label_29d878;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16544 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29d870 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-ctx->f[5] = FPU_MUL_S(ctx->f[0], ctx->f[4]);
-if (branch_taken_0x29d870) {
-goto label_29d87c;
-}
-}
-label_29d878:
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
-label_29d87c:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16358 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)26214);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
-ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[4]);
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[3], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d898 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d898) {
-ctx->f[3] = FPU_MOV_S(ctx->f[0]);
-goto label_29d8a0;
-}
-}
-label_29d8a0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17136 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[4], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d8b0 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d8b0) {
-goto label_29d8c0;
-}
-}
-{
-const bool branch_taken_0x29d8b8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-if (branch_taken_0x29d8b8) {
-goto label_29d8e0;
-}
-}
-label_29d8c0:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[4], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d8cc = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d8cc) {
-ctx->f[2] = FPU_MOV_S(ctx->f[4]);
-goto label_29d8dc;
-}
-}
-{
-const bool branch_taken_0x29d8d4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d8d4) {
-goto label_29d8dc;
-}
-}
-label_29d8dc:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-label_29d8e0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[5], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d8f4 = ((ctx->fcr31 & 0x800000));
-ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
-if (branch_taken_0x29d8f4) {
-goto label_29d904;
-}
-}
-{
-const bool branch_taken_0x29d8fc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d8fc) {
-goto label_29d920;
-}
-}
-label_29d904:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[5], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d910 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d910) {
-ctx->f[0] = FPU_MOV_S(ctx->f[5]);
-goto label_29d920;
-}
-}
-{
-const bool branch_taken_0x29d918 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d918) {
-goto label_29d920;
-}
-}
-label_29d920:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B44u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B44u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B54u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B54u, _value); } while (0); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B40u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B40u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B64u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B64u, _value); } while (0); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B50u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B50u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B74u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B74u, _value); } while (0); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B60u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B60u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1B80u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d968 = (!(ctx->fcr31 & 0x800000));
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 7024), bits); }
-if (branch_taken_0x29d968) {
-goto label_29db28;
-}
-}
-label_29d970:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1B44u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = FAST_READ32(0x5C1B84u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d984 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d984) {
-goto label_29db34;
-}
-}
-label_29d98c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17136 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[4], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d99c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d99c) {
-goto label_29d9ac;
-}
-}
-{
-const bool branch_taken_0x29d9a4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-if (branch_taken_0x29d9a4) {
-goto label_29d9cc;
-}
-}
-label_29d9ac:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[4], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d9b8 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d9b8) {
-ctx->f[2] = FPU_MOV_S(ctx->f[4]);
-goto label_29d9c8;
-}
-}
-{
-const bool branch_taken_0x29d9c0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d9c0) {
-goto label_29d9c8;
-}
-}
-label_29d9c8:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-label_29d9cc:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[5], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d9e0 = ((ctx->fcr31 & 0x800000));
-ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
-if (branch_taken_0x29d9e0) {
-goto label_29d9f0;
-}
-}
-{
-const bool branch_taken_0x29d9e8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29d9e8) {
-goto label_29da0c;
-}
-}
-label_29d9f0:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[5], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29d9fc = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29d9fc) {
-ctx->f[0] = FPU_MOV_S(ctx->f[5]);
-goto label_29da0c;
-}
-}
-{
-const bool branch_taken_0x29da04 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29da04) {
-goto label_29da0c;
-}
-}
-label_29da0c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B58u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B58u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B68u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B68u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1B88u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B48u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B48u, _value); } while (0); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29da34 = (!(ctx->fcr31 & 0x800000));
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 7032), bits); }
-if (branch_taken_0x29da34) {
-goto label_29db40;
-}
-}
-label_29da3c:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16320 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17008 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[4]);
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29da58 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29da58) {
-goto label_29da68;
-}
-}
-{
-const bool branch_taken_0x29da60 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-if (branch_taken_0x29da60) {
-goto label_29da88;
-}
-}
-label_29da68:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29da74 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29da74) {
-ctx->f[1] = FPU_MOV_S(ctx->f[0]);
-goto label_29da84;
-}
-}
-{
-const bool branch_taken_0x29da7c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29da7c) {
-goto label_29da84;
-}
-}
-label_29da84:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16544 << 16));
-label_29da88:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B4Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B4Cu, _value); } while (0); }
-ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16204 << 16));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)52429);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)17530 << 16));
-{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B5Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B5Cu, _value); } while (0); }
-ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[5]);
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29dac8 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29dac8) {
-goto label_29dad8;
-}
-}
-{
-const bool branch_taken_0x29dad0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29dad0) {
-goto label_29daf4;
-}
-}
-label_29dad8:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29dae4 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29dae4) {
-ctx->f[0] = FPU_MOV_S(ctx->f[1]);
-goto label_29daf4;
-}
-}
-{
-const bool branch_taken_0x29daec = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29daec) {
-goto label_29daf4;
-}
-}
-label_29daf4:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B6Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B6Cu, _value); } while (0); }
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1B7Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1B7Cu, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1B4Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = FAST_READ32(0x5C1B8Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29db18 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29db18) {
-goto label_29db4c;
-}
-}
-label_29db20:
-{
-const bool branch_taken_0x29db20 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29db20) {
-goto label_29db58;
-}
-}
-label_29db28:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29db2c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7040), bits); }
-if (branch_taken_0x29db2c) {
-ctx->pc = 0x29D970u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d970;
-}
-}
-label_29db34:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29db38 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7044), bits); }
-if (branch_taken_0x29db38) {
-ctx->pc = 0x29D98Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29d98c;
-}
-}
-label_29db40:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29db44 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7048), bits); }
-if (branch_taken_0x29db44) {
-ctx->pc = 0x29DA3Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29da3c;
-}
-}
-label_29db4c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29db50 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7052), bits); }
-if (branch_taken_0x29db50) {
-ctx->pc = 0x29DB20u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29db20;
-}
-}
-label_29db58:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29DB60u;
-}
-void sub_0029DB60_0x29db60(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1710u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1710u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1714u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1714u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1718u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1718u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE32(ADD32(GPR_U32(ctx, 3), 5916), GPR_U32(ctx, 0));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29db90u;
-}
-void sub_0029DB90_0x29db90(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29db90u, 0)) switch (ctx->pc) {
-case 0x29dbccu: goto label_29dbcc;
-case 0x29dcd0u: goto label_29dcd0;
-case 0x29dd00u: goto label_29dd00;
-case 0x29ddc0u: goto label_29ddc0;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967168));
-WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
-WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 20));
-WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 19));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 16, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)4);
-{
-const bool branch_taken_0x29dbb4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0x29dbb4) {
-goto label_29dc94;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
-SET_GPR_U32(ctx, 31, 0x29DBCCu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 112));
-PS2_PANGGIL(0x29A4F0u, sub_0029A4F0_0x29a4f0, 0x29DBCCu);
-label_29dbcc:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 116)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 112)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29dbdc = ((ctx->fcr31 & 0x800000));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 120)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-if (branch_taken_0x29dbdc) {
-goto label_29dbe8;
-}
-}
-ctx->f[2] = FPU_MOV_S(ctx->f[0]);
-label_29dbe8:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)17302 << 16));
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1400u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1400u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1408u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1408u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C140Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C140Cu, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13F0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13F0u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->f[0] = FPU_NEG_S(ctx->f[0]);
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1404u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1404u, _value); } while (0); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13F8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13F8u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C13FCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13FCu, _value); } while (0);
-{
-const bool branch_taken_0x29dc34 = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 5108), bits); }
-if (branch_taken_0x29dc34) {
-goto label_29dc48;
-}
-}
-ctx->f[0] = FPU_NEG_S(ctx->f[2]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13FCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13FCu, _value); } while (0); }
-label_29dc48:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)17302 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C1410u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1410u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C13B0u));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
-{
-const bool branch_taken_0x29dc60 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
-if (branch_taken_0x29dc60) {
-goto label_29dc7c;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x5C13B6u));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65279);
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B6u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C13B6u, _value); } while (0);
-label_29dc7c:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B0u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B0u, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B4u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B4u, _value); } while (0);
-label_29dc94:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)8);
-{
-const bool branch_taken_0x29dc98 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0x29dc98) {
-goto label_29dde0;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 29), 120));
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C13B5u));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 29), 116));
-WRITE32(ADD32(GPR_U32(ctx, 29), 112), GPR_U32(ctx, 0));
-SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 19), 0), GPR_U32(ctx, 0));
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 4)) ? 1 : 0);
-{
-const bool branch_taken_0x29dcc0 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 18), 0), GPR_U32(ctx, 0));
-if (branch_taken_0x29dcc0) {
-goto label_29dd44;
-}
-}
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 29), 100));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 104));
-label_29dcd0:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 20) & (uint64_t)(uint16_t)255);
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 3) < (int64_t)GPR_S64(ctx, 4)) ? 1 : 0);
-{
-const bool branch_taken_0x29dcd8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-if (branch_taken_0x29dcd8) {
-goto label_29dce8;
-}
-}
-{
-const bool branch_taken_0x29dce0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-if (branch_taken_0x29dce0) {
-goto label_29dcf8;
-}
-}
-label_29dce8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 5024));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_ZE32(ctx, 5, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 18)));
-label_29dcf8:
-SET_GPR_U32(ctx, 31, 0x29DD00u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 96));
-PS2_PANGGIL(0x295DC0u, sub_00295DC0_0x295dc0, 0x29DD00u);
-label_29dd00:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 112)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 96)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C13B5u));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 1));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->f[4] = FPU_ADD_S(ctx->f[5], ctx->f[4]);
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 20) < (int64_t)GPR_S64(ctx, 4)) ? 1 : 0);
-ctx->f[2] = FPU_ADD_S(ctx->f[3], ctx->f[2]);
-ctx->f[0] = FPU_ADD_S(ctx->f[1], ctx->f[0]);
-{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 112), bits); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 18), 0), bits); }
-{
-const bool branch_taken_0x29dd3c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 0), bits); }
-if (branch_taken_0x29dd3c) {
-ctx->pc = 0x29DCD0u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29dcd0;
-}
-}
-label_29dd44:
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 20) < (int64_t)(int32_t)2) ? 1 : 0);
-{
-const bool branch_taken_0x29dd48 = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
-if (branch_taken_0x29dd48) {
-goto label_29dd84;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 20); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 29), 112));
-{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
-ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 0)));
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
-ctx->vu0_vf[5] = _mm_castsi128_ps(GPR_VEC(ctx, 3));
-{ __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
-WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[6]));
-label_29dd84:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C142Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C142Cu, _value); } while (0);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 112)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C13B2u));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1424u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1424u, _value); } while (0); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1420u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1420u, _value); } while (0); }
-SET_GPR_U32(ctx, 31, 0x29DDC0u);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5160), bits); }
-PS2_PANGGIL(0x295D20u, sub_00295D20_0x295d20, 0x29DDC0u);
-label_29ddc0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 28));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 2)); ps2TraceGuestWrite(rdram, 0x5C1430u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1430u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B2u, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B5u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B5u, _value); } while (0);
-label_29dde0:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 80)));
-SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 64)));
-SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 48)));
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29DE00u;
-}
-void sub_0029DE00_0x29de00(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5072), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29de10u;
-}
-void sub_0029DE10_0x29de10(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5068), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29de20u;
-}
-void sub_0029DE20_0x29de20(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5064), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29de30u;
-}
-void sub_0029DE30_0x29de30(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)18176 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)18240 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->f[2] = FPU_MUL_S(ctx->f[0], ctx->f[12]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16457 << 16));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)4059);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)20224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ if (ctx->f[1] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[2], ctx->f[1]); }
-ctx->f[1] = FPU_SUB_S(ctx->f[0], ctx->f[1]);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29de70 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29de70) {
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-goto label_29de88;
-}
-}
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[1]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-{
-const bool branch_taken_0x29de80 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-if (branch_taken_0x29de80) {
-goto label_29dea0;
-}
-}
-label_29de88:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)32768 << 16));
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 3));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-label_29dea0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE16(ADD32(GPR_U32(ctx, 3), 5168), (uint16_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29deb0u;
-}
-void sub_0029DEB0_0x29deb0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29deb0u, 0)) switch (ctx->pc) {
-case 0x29df1cu: goto label_29df1c;
-default: break;
-}
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[13], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29debc = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29debc) {
-goto label_29dec8;
-}
-}
-ctx->f[13] = FPU_MOV_S(ctx->f[0]);
-label_29dec8:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)17302 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1400u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1400u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1408u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1408u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C140Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C140Cu, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13F0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13F0u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->f[0] = FPU_NEG_S(ctx->f[0]);
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1404u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1404u, _value); } while (0); }
-{ float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13F8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13F8u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[13], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C13FCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13FCu, _value); } while (0);
-{
-const bool branch_taken_0x29df14 = (!(ctx->fcr31 & 0x800000));
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 5108), bits); }
-if (branch_taken_0x29df14) {
-goto label_29df2c;
-}
-}
-label_29df1c:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)17302 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29df24 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 5136), GPR_U32(ctx, 4));
-if (branch_taken_0x29df24) {
-goto label_29df3c;
-}
-}
-label_29df2c:
-ctx->f[0] = FPU_NEG_S(ctx->f[13]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29df34 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5116), bits); }
-if (branch_taken_0x29df34) {
-ctx->pc = 0x29DF1Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29df1c;
-}
-}
-label_29df3c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29df50u;
-}
-void sub_0029DF50_0x29df50(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16544 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-ctx->f[0] = FPU_NEG_S(ctx->f[12]);
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 7)); ps2TraceGuestWrite(rdram, 0x5C142Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C142Cu, _value); } while (0);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1420u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1420u, _value); } while (0); }
-ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[13]);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1424u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1424u, _value); } while (0); }
-ctx->f[0] = FPU_MUL_S(ctx->f[1], ctx->f[14]);
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 5160), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29DF90u;
-}
-void sub_0029DF90_0x29df90(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1420u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1420u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1424u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1424u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C1428u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1428u, _value); } while (0); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE32(ADD32(GPR_U32(ctx, 3), 5164), GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29dfc0u;
-}
-void sub_0029DFC0_0x29dfc0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 5056)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29dfd0u;
-}
-void sub_0029DFD0_0x29dfd0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 5052)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29dfe0u;
-}
-void sub_0029DFE0_0x29dfe0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29dfe0u, 0)) switch (ctx->pc) {
-case 0x29e028u: goto label_29e028;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 7, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-{ float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13C0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13C0u, _value); } while (0); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967264));
-SET_GPR_ZE32(ctx, 6, (uint16_t)FAST_READ16(0x5C13B6u));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x5C13BCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13BCu, _value); } while (0); }
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 7) & (uint64_t)(uint16_t)31);
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 6) & GPR_U64(ctx, 5));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 5) | GPR_U64(ctx, 4));
-{
-const bool branch_taken_0x29e018 = ((ctx->fcr31 & 0x800000));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5046), (uint16_t)GPR_U32(ctx, 4));
-if (branch_taken_0x29e018) {
-goto label_29e030;
-}
-}
-{
-const bool branch_taken_0x29e020 = (GPR_U64(ctx, 7) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e020) {
-goto label_29e030;
-}
-}
-label_29e028:
-{
-const bool branch_taken_0x29e028 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e028) {
-goto label_29e03c;
-}
-}
-label_29e030:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29e034 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 5048), GPR_U32(ctx, 0));
-if (branch_taken_0x29e034) {
-ctx->pc = 0x29E028u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e028;
-}
-}
-label_29e03c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e050u;
-}
-void sub_0029E050_0x29e050(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 5060)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e060u;
-}
-void sub_0029E060_0x29e060(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 5060), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e070u;
-}
-void sub_0029E070_0x29e070(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5040)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e080u;
-}
-void sub_0029E080_0x29e080(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29e080u, 0)) switch (ctx->pc) {
-case 0x29e094u: goto label_29e094;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 5, (uint8_t)FAST_READ8(0x5C13B0u));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)255);
-{
-const bool branch_taken_0x29e08c = (GPR_U64(ctx, 5) != GPR_U64(ctx, 3));
-if (branch_taken_0x29e08c) {
-goto label_29e0bc;
-}
-}
-label_29e094:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B0u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B0u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C13B4u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B4u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B2u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29e0b4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 3), 5045), (uint8_t)GPR_U32(ctx, 5));
-if (branch_taken_0x29e0b4) {
-goto label_29e0d4;
-}
-}
-label_29e0bc:
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 5, (uint16_t)FAST_READ16(0x5C13B6u));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)65279);
-{
-const bool branch_taken_0x29e0cc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5046), (uint16_t)GPR_U32(ctx, 5));
-if (branch_taken_0x29e0cc) {
-ctx->pc = 0x29E094u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e094;
-}
-}
-label_29e0d4:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e0e0u;
-}
-void sub_0029E0E0_0x29e0e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B2u, _value); } while (0);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE8(ADD32(GPR_U32(ctx, 3), 5045), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e100u;
-}
-void sub_0029E100_0x29e100(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 5, (uint16_t)FAST_READ16(0x5C13B6u));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 5) | GPR_U64(ctx, 4));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE16(ADD32(GPR_U32(ctx, 3), 5046), (uint16_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e120u;
-}
-void sub_0029E120_0x29e120(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5084)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e130u;
-}
-void sub_0029E130_0x29e130(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE8(ADD32(GPR_U32(ctx, 2), 5084), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = 0x29DB90u;
-sub_0029DB90_0x29db90(rdram, ctx, runtime); return;
-ctx->pc = 0x29e140u;
-}
-void sub_0029E140_0x29e140(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C50u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C54u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 4), bits); }
-{ uint32_t bits = FAST_READ32(0x5C1C58u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 8), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e170u;
-}
-void sub_0029E170_0x29e170(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 5941)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e180u;
-}
-void sub_0029E180_0x29e180(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-WRITE8(ADD32(GPR_U32(ctx, 3), 5941), (uint8_t)GPR_U32(ctx, 4));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e190u;
-}
-void sub_0029E190_0x29e190(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 6448), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e1a0u;
-}
-void sub_0029E1A0_0x29e1a0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 6452)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e1b0u;
-}
-void sub_0029E1B0_0x29e1b0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 6456)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e1c0u;
-}
-void sub_0029E1C0_0x29e1c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1938u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->f[0] = FPU_MUL_S(ctx->f[12], ctx->f[0]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 6452), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e1e0u;
-}
-void sub_0029E1E0_0x29e1e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 6132), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e1f0u;
-}
-void sub_0029E1F0_0x29e1f0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 7184), bits); }
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e200u;
-}
-void sub_0029E200_0x29e200(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29e200u, 0)) switch (ctx->pc) {
-case 0x29e288u: goto label_29e288;
-default: break;
-}
-label_29e200:
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967216));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4976));
-WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 19));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 18)));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
-{
-const bool branch_taken_0x29e230 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 17));
-SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29e230) {
-goto label_29e28c;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 18), 2));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 18)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294960768));
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
-SET_GPR_S32(ctx, 9, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
-{
-const bool branch_taken_0x29e254 = (GPR_U64(ctx, 9) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e254) {
-goto label_29e288;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 18), 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4288));
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)49152 << 16));
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 9);
-SET_GPR_U32(ctx, 31, 0x29E288u);
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(jumpTarget, PS2_TABEL(jumpTarget), 0x29E288u);
-}
-label_29e288:
-WRITE8(ADD32(GPR_U32(ctx, 16), 0), (uint8_t)GPR_U32(ctx, 17));
-label_29e28c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 18), 4));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4288));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
-SET_GPR_VEC(ctx, 3, READ128(ADD32(GPR_U32(ctx, 3), 0)));
-WRITE128(ADD32(GPR_U32(ctx, 19), 0), GPR_VEC(ctx, 3));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 64)));
-SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 48)));
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 80));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29E2C0u;
-}
-void sub_0029E2C0_0x29e2c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294960752));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e2e0u;
-}
-void sub_0029E2E0_0x29e2e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29e2e0u, 0)) switch (ctx->pc) {
-case 0x29e314u: goto label_29e314;
-case 0x29e32cu: goto label_29e32c;
-case 0x29e340u: goto label_29e340;
-case 0x29e430u: goto label_29e430;
-case 0x29e438u: goto label_29e438;
-case 0x29e444u: goto label_29e444;
-case 0x29e45cu: goto label_29e45c;
-case 0x29e464u: goto label_29e464;
-case 0x29e470u: goto label_29e470;
-case 0x29e4a8u: goto label_29e4a8;
-case 0x29e4dcu: goto label_29e4dc;
-case 0x29e4ecu: goto label_29e4ec;
-case 0x29e524u: goto label_29e524;
-case 0x29e534u: goto label_29e534;
-case 0x29e570u: goto label_29e570;
-case 0x29e588u: goto label_29e588;
-case 0x29e590u: goto label_29e590;
-case 0x29e5c4u: goto label_29e5c4;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 5024));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 17, (int32_t)FAST_READ32(0x5C1E64u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 16, (int32_t)FAST_READ32(0x5C1E68u));
-SET_GPR_U32(ctx, 31, 0x29E314u);
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2832));
-PS2_PANGGIL(0x1BEF00u, sub_001BEF00_0x1bef00, 0x29E314u);
-label_29e314:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 17)); ps2TraceGuestWrite(rdram, 0x5C1E64u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1E64u, _value); } while (0);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U32(ctx, 31, 0x29E32Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 7784), GPR_U32(ctx, 16));
-PS2_PANGGIL(0x29E130u, sub_0029E130_0x29e130, 0x29E32Cu);
-label_29e32c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C13B0u));
-{
-const bool branch_taken_0x29e338 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
-if (branch_taken_0x29e338) {
-goto label_29e598;
-}
-}
-label_29e340:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B0u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B0u, _value); } while (0);
-SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)87 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C13B2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B2u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x5C13B4u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B4u, _value); } while (0);
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x5C13B5u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C13B5u, _value); } while (0);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)49152);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967264));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1430u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1430u, _value); } while (0);
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294959024));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13BCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13BCu, _value); } while (0);
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13C0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13C0u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 5, (uint16_t)FAST_READ16(0x5C13B6u));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13B8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13B8u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13C8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13C8u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13CCu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13CCu, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13D0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13D0u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x5C1702u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1702u, _value); } while (0);
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 5) & GPR_U64(ctx, 4));
-WRITE16(ADD32(GPR_U32(ctx, 3), 5046), (uint16_t)GPR_U32(ctx, 2));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1710u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1710u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1714u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1714u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1718u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1718u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C171Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C171Cu, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1720u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1720u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B30u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B30u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B31u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B31u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B32u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B32u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1B33u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1B33u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1BA0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA0u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1C08u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C08u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13E0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13E0u, _value); } while (0);
-label_29e430:
-SET_GPR_U32(ctx, 31, 0x29E438u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-PS2_PANGGIL(0x1FF0A0u, sub_001FF0A0_0x1ff0a0, 0x29E438u);
-label_29e438:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_U32(ctx, 31, 0x29E444u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-PS2_PANGGIL(0x1AB0F0u, sub_001AB0F0_0x1ab0f0, 0x29E444u);
-label_29e444:
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 1));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 17) < (int64_t)(int32_t)23) ? 1 : 0);
-{
-const bool branch_taken_0x29e44c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 576));
-if (branch_taken_0x29e44c) {
-ctx->pc = 0x29E430u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e430;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29E45Cu);
-PS2_PANGGIL(0x2A69E0u, sub_002A69E0_0x2a69e0, 0x29E45Cu);
-label_29e45c:
-SET_GPR_U32(ctx, 31, 0x29E464u);
-PS2_PANGGIL(0x26F690u, sub_0026F690_0x26f690, 0x29E464u);
-label_29e464:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29E470u);
-PS2_PANGGIL(0x29D810u, sub_0029D810_0x29d810, 0x29E470u);
-label_29e470:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1BA4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA4u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16030 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)47186);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1BA8u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1BA8u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1BACu, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1BACu, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1C00u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29e4a0 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29e4a0) {
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16968 << 16));
-goto label_29e5b0;
-}
-}
-label_29e4a8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5C13A0u));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1C00u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C00u, _value); } while (0);
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294966783));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 4) & GPR_U64(ctx, 3));
-WRITE32(ADD32(GPR_U32(ctx, 2), 5024), GPR_U32(ctx, 3));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29e4cc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e4cc) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29e4e4;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29E4DCu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29E4DCu);
-label_29e4dc:
-{
-const bool branch_taken_0x29e4dc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e4dc) {
-goto label_29e4ec;
-}
-}
-label_29e4e4:
-SET_GPR_U32(ctx, 31, 0x29E4ECu);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29E4ECu);
-label_29e4ec:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17374 << 16));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1700u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0x5C1700u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1C04u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1C04u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13A0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A0u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5C13A0u));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29e514 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e514) {
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-goto label_29e52c;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29E524u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29E524u);
-label_29e524:
-{
-const bool branch_taken_0x29e524 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e524) {
-goto label_29e534;
-}
-}
-label_29e52c:
-SET_GPR_U32(ctx, 31, 0x29E534u);
-PS2_PANGGIL(0x19FC00u, sub_0019FC00_0x19fc00, 0x29E534u);
-label_29e534:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C13A4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C13A4u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C1930u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C1930u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1732u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1732u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1733u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1733u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1734u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1734u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29E570u);
-WRITE8(ADD32(GPR_U32(ctx, 2), 5941), (uint8_t)GPR_U32(ctx, 0));
-PS2_PANGGIL(0x19FC20u, sub_0019FC20_0x19fc20, 0x29E570u);
-label_29e570:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16384 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C17F4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C17F4u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29E588u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 7184), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x1A0AD0u, sub_001A0AD0_0x1a0ad0, 0x29E588u);
-label_29e588:
-SET_GPR_U32(ctx, 31, 0x29E590u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x19FB80u, sub_0019FB80_0x19fb80, 0x29E590u);
-label_29e590:
-{
-const bool branch_taken_0x29e590 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 32)));
-if (branch_taken_0x29e590) {
-goto label_29e5cc;
-}
-}
-label_29e598:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x5C13B6u));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)65279);
-{
-const bool branch_taken_0x29e5a8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 5046), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0x29e5a8) {
-ctx->pc = 0x29E340u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e340;
-}
-}
-label_29e5b0:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18042 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29E5C4u);
-PS2_PANGGIL(0x1A0A50u, sub_001A0A50_0x1a0a50, 0x29E5C4u);
-label_29e5c4:
-{
-const bool branch_taken_0x29e5c4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e5c4) {
-ctx->pc = 0x29E4A8u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e4a8;
-}
-}
-label_29e5cc:
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29e5e0u;
-}
-void sub_0029E5E0_0x29e5e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29e5e0u, 0)) switch (ctx->pc) {
-case 0x29e600u: goto label_29e600;
-default: break;
-}
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 4288));
-SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294960752));
-SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[5], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
-label_29e600:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
-WRITE8(ADD32(GPR_U32(ctx, 6), 688), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 8), 7));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 8) < (int64_t)(int32_t)36) ? 1 : 0);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 28)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[6]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 4), bits); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8), bits); }
-WRITE32(ADD32(GPR_U32(ctx, 3), 12), GPR_U32(ctx, 0));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 40)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-WRITE8(ADD32(GPR_U32(ctx, 6), 689), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 44)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 16), bits); }
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 20), bits); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 24), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 48)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-WRITE32(ADD32(GPR_U32(ctx, 3), 28), GPR_U32(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 6), 690), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 60)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 32), bits); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 36), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 64)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 68)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 40), bits); }
-WRITE32(ADD32(GPR_U32(ctx, 3), 44), GPR_U32(ctx, 0));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 80)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-WRITE8(ADD32(GPR_U32(ctx, 6), 691), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 84)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 48), bits); }
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 52), bits); }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 56), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 88)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-WRITE32(ADD32(GPR_U32(ctx, 3), 60), GPR_U32(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 6), 692), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 100)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 64), bits); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 68), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 104)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 108)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 72), bits); }
-WRITE32(ADD32(GPR_U32(ctx, 3), 76), GPR_U32(ctx, 0));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 120)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-WRITE8(ADD32(GPR_U32(ctx, 6), 693), (uint8_t)GPR_U32(ctx, 4));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 124)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 80), bits); }
-{ float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 84), bits); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 88), bits); }
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 128)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-WRITE32(ADD32(GPR_U32(ctx, 3), 92), GPR_U32(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 6), 694), (uint8_t)GPR_U32(ctx, 4));
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 96), bits); }
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 7));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 100), bits); }
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 104), bits); }
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 140));
-WRITE32(ADD32(GPR_U32(ctx, 3), 108), GPR_U32(ctx, 0));
-{
-const bool branch_taken_0x29e6f0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 112));
-if (branch_taken_0x29e6f0) {
-ctx->pc = 0x29E600u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e600;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 8), 2));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 8)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4976));
-SET_GPR_S32(ctx, 7, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 8)));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)57 << 16));
-WRITE8(ADD32(GPR_U32(ctx, 3), 0), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294960752));
-SET_GPR_S32(ctx, 6, (int32_t)SLL32(GPR_U32(ctx, 8), 4));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 7)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4288));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4292));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)57 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294960756));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294960760));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 7)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-{ float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 7)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 3), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4296));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4300));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 6)));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-{ float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 0), bits); }
-ctx->pc = 0x29E2E0u;
-sub_0029E2E0_0x29e2e0(rdram, ctx, runtime); return;
-ctx->pc = 0x29e790u;
-}
-void sub_0029E790_0x29e790(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29e790u, 0)) switch (ctx->pc) {
-case 0x29e83cu: goto label_29e83c;
-case 0x29e858u: goto label_29e858;
-case 0x29e878u: goto label_29e878;
-case 0x29e8a8u: goto label_29e8a8;
-case 0x29e8c8u: goto label_29e8c8;
-case 0x29e8d0u: goto label_29e8d0;
-case 0x29e904u: goto label_29e904;
-case 0x29e92cu: goto label_29e92c;
-case 0x29e93cu: goto label_29e93c;
-case 0x29e954u: goto label_29e954;
-case 0x29e95cu: goto label_29e95c;
-case 0x29e964u: goto label_29e964;
-case 0x29e96cu: goto label_29e96c;
-case 0x29e988u: goto label_29e988;
-case 0x29e990u: goto label_29e990;
-case 0x29e9e0u: goto label_29e9e0;
-case 0x29e9ecu: goto label_29e9ec;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967168));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)20224 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 112), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-WRITE128(ADD32(GPR_U32(ctx, 29), 96), GPR_VEC(ctx, 22));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-WRITE128(ADD32(GPR_U32(ctx, 29), 80), GPR_VEC(ctx, 21));
-WRITE128(ADD32(GPR_U32(ctx, 29), 64), GPR_VEC(ctx, 20));
-WRITE128(ADD32(GPR_U32(ctx, 29), 48), GPR_VEC(ctx, 19));
-WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-{ uint32_t bits = FAST_READ32(0x5C1720u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29e7c8 = ((ctx->fcr31 & 0x800000));
-SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-if (branch_taken_0x29e7c8) {
-goto label_29e7e0;
-}
-}
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[1]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 22, bits); }
-{
-const bool branch_taken_0x29e7d8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e7d8) {
-goto label_29e7f8;
-}
-}
-label_29e7e0:
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32768 << 16));
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 22, bits); }
-SET_GPR_U64(ctx, 22, GPR_U64(ctx, 22) | GPR_U64(ctx, 2));
-label_29e7f8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5C2028u));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)92 << 16));
-do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C1F20u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x5C1F20u, _value); } while (0);
-SET_GPR_U64(ctx, 21, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x5C202Cu, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C202Cu, _value); } while (0);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C2024u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2024u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5C1F6Cu));
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 2) < (int64_t)GPR_S64(ctx, 0)) ? 1 : 0);
-{
-const bool branch_taken_0x29e82c = (GPR_U64(ctx, 1) != GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 8232), GPR_U32(ctx, 0));
-if (branch_taken_0x29e82c) {
-goto label_29e8c0;
-}
-}
-SET_GPR_S32(ctx, 20, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 7968));
-label_29e83c:
-SET_GPR_ZE32(ctx, 18, (uint8_t)READ8(ADD32(GPR_U32(ctx, 20), 4)));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 20), 5)));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 18), GPR_U32(ctx, 2)));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 18) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29e84c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 20), 4));
-if (branch_taken_0x29e84c) {
-goto label_29e974;
-}
-}
-label_29e858:
-{
-const bool branch_taken_0x29e858 = (GPR_S64(ctx, 18) < 0);
-if (branch_taken_0x29e858) {
-goto label_29e880;
-}
-}
-SET_GPR_ZE32(ctx, 17, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 2)));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 3)));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 17), GPR_U32(ctx, 2)));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 17) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29e870 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-if (branch_taken_0x29e870) {
-goto label_29e9c8;
-}
-}
-label_29e878:
-SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29e880:
-SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 7968));
-SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 80)));
-{
-const bool branch_taken_0x29e89c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
-if (branch_taken_0x29e89c) {
-goto label_29ea18;
-}
-}
-label_29e8a8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5C1F6Cu));
-SET_GPR_S32(ctx, 21, (int32_t)ADD32(GPR_U32(ctx, 21), 1));
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 2) < (int64_t)GPR_S64(ctx, 21)) ? 1 : 0);
-{
-const bool branch_taken_0x29e8b8 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 4));
-if (branch_taken_0x29e8b8) {
-ctx->pc = 0x29E83Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e83c;
-}
-}
-label_29e8c0:
-SET_GPR_U32(ctx, 31, 0x29E8C8u);
-PS2_PANGGIL(0x29EA70u, sub_0029EA70_0x29ea70, 0x29E8C8u);
-label_29e8c8:
-SET_GPR_U32(ctx, 31, 0x29E8D0u);
-PS2_PANGGIL(0x29E050u, sub_0029E050_0x29e050, 0x29E8D0u);
-label_29e8d0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2090u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[2])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29e8e4 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29e8e4) {
-goto label_29e93c;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 28), 4294934744)));
-FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[1], ctx->f[0]));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{
-const bool branch_taken_0x29e8fc = ((ctx->fcr31 & 0x800000));
-ctx->f[12] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[2], ctx->f[0]));
-if (branch_taken_0x29e8fc) {
-goto label_29ea28;
-}
-}
-label_29e904:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[2], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29e910 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29e910) {
-goto label_29e934;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C208Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29e924 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29e924) {
-goto label_29e934;
-}
-}
-label_29e92c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C2090u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2090u, _value); } while (0);
-label_29e934:
-SET_GPR_U32(ctx, 31, 0x29E93Cu);
-PS2_PANGGIL(0x29E060u, sub_0029E060_0x29e060, 0x29E93Cu);
-label_29e93c:
-{
-const bool branch_taken_0x29e93c = (GPR_U64(ctx, 22) != GPR_U64(ctx, 0));
-if (branch_taken_0x29e93c) {
-goto label_29ea44;
-}
-}
-{
-const bool branch_taken_0x29e944 = (GPR_U64(ctx, 19) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e944) {
-goto label_29ea44;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29E954u);
-PS2_PANGGIL(0x2935C0u, sub_002935C0_0x2935c0, 0x29E954u);
-label_29e954:
-SET_GPR_U32(ctx, 31, 0x29E95Cu);
-PS2_PANGGIL(0x29BAA0u, sub_0029BAA0_0x29baa0, 0x29E95Cu);
-label_29e95c:
-SET_GPR_U32(ctx, 31, 0x29E964u);
-PS2_PANGGIL(0x295300u, sub_00295300_0x295300, 0x29E964u);
-label_29e964:
-SET_GPR_U32(ctx, 31, 0x29E96Cu);
-PS2_PANGGIL(0x2952D0u, sub_002952D0_0x2952d0, 0x29E96Cu);
-label_29e96c:
-{
-const bool branch_taken_0x29e96c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 112)));
-if (branch_taken_0x29e96c) {
-goto label_29ea48;
-}
-}
-label_29e974:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 18), 2));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7968));
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-label_29e988:
-SET_GPR_U32(ctx, 31, 0x29E990u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 80)));
-PS2_PANGGIL(0x29F960u, sub_0029F960_0x29f960, 0x29E990u);
-label_29e990:
-{
-const bool branch_taken_0x29e990 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-if (branch_taken_0x29e990) {
-goto label_29e9a0;
-}
-}
-{
-const bool branch_taken_0x29e998 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
-if (branch_taken_0x29e998) {
-ctx->pc = 0x29E858u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e858;
-}
-}
-label_29e9a0:
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 1)));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 1));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 2)));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 18) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29e9b4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4));
-if (branch_taken_0x29e9b4) {
-ctx->pc = 0x29E988u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e988;
-}
-}
-{
-const bool branch_taken_0x29e9bc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29e9bc) {
-ctx->pc = 0x29E858u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e858;
-}
-}
-label_29e9c8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 7968));
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 2));
-SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 17)));
-label_29e9e0:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 180)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
-SET_GPR_U32(ctx, 31, 0x29E9ECu);
-SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 18), 160)));
-PS2_PANGGIL(0x29ED40u, sub_0029ED40_0x29ed40, 0x29E9ECu);
-label_29e9ec:
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 2)));
-SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 1));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 3)));
-SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 19), 4));
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 2)));
-SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 17) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
-{
-const bool branch_taken_0x29ea04 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 1));
-if (branch_taken_0x29ea04) {
-ctx->pc = 0x29E9E0u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e9e0;
-}
-}
-{
-const bool branch_taken_0x29ea0c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ea0c) {
-ctx->pc = 0x29E878u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e878;
-}
-}
-label_29ea18:
-WRITE8(ADD32(GPR_U32(ctx, 16), 3), (uint8_t)GPR_U32(ctx, 0));
-{
-const bool branch_taken_0x29ea1c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 16), 1), (uint8_t)GPR_U32(ctx, 0));
-if (branch_taken_0x29ea1c) {
-ctx->pc = 0x29E8A8u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e8a8;
-}
-}
-label_29ea28:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C208Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ea34 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ea34) {
-ctx->pc = 0x29E92Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e92c;
-}
-}
-{
-const bool branch_taken_0x29ea3c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ea3c) {
-ctx->pc = 0x29E904u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29e904;
-}
-}
-label_29ea44:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 112)));
-label_29ea48:
-SET_GPR_VEC(ctx, 22, READ128(ADD32(GPR_U32(ctx, 29), 96)));
-SET_GPR_VEC(ctx, 21, READ128(ADD32(GPR_U32(ctx, 29), 80)));
-SET_GPR_VEC(ctx, 20, READ128(ADD32(GPR_U32(ctx, 29), 64)));
-SET_GPR_VEC(ctx, 19, READ128(ADD32(GPR_U32(ctx, 29), 48)));
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 128));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29ea70u;
-}
-void sub_0029EA70_0x29ea70(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ea70u, 0)) switch (ctx->pc) {
-case 0x29ea80u: goto label_29ea80;
-case 0x29eab4u: goto label_29eab4;
-case 0x29eae4u: goto label_29eae4;
-case 0x29eb3cu: goto label_29eb3c;
-case 0x29eb4cu: goto label_29eb4c;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_U32(ctx, 31, 0x29EA80u);
-PS2_PANGGIL(0x29D540u, sub_0029D540_0x29d540, 0x29EA80u);
-label_29ea80:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C2074u));
-{
-const bool branch_taken_0x29ea88 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ea88) {
-goto label_29eb68;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ea9c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ea9c) {
-goto label_29eaac;
-}
-}
-{
-const bool branch_taken_0x29eaa4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-if (branch_taken_0x29eaa4) {
-goto label_29eb6c;
-}
-}
-label_29eaac:
-SET_GPR_U32(ctx, 31, 0x29EAB4u);
-PS2_PANGGIL(0x2A0370u, sub_002A0370_0x2a0370, 0x29EAB4u);
-label_29eab4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5C2074u));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)2);
-{
-const bool branch_taken_0x29eac0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0x29eac0) {
-goto label_29eb68;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2080u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29eadc = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29eadc) {
-goto label_29eb54;
-}
-}
-label_29eae4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2088u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
-{ uint32_t bits = FAST_READ32(0x5C2084u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2030u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->f[2] = FPU_SUB_S(ctx->f[12], ctx->f[3]);
-{ uint32_t bits = FAST_READ32(0x5C2080u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->f[1] = FPU_MUL_S(ctx->f[1], ctx->f[2]);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[0] = FPU_DIV_S(ctx->f[1], ctx->f[0]); }
-ctx->f[0] = FPU_ADD_S(ctx->f[3], ctx->f[0]);
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29eb1c = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8312), bits); }
-if (branch_taken_0x29eb1c) {
-goto label_29eb2c;
-}
-}
-{
-const bool branch_taken_0x29eb24 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29eb24) {
-goto label_29eb30;
-}
-}
-label_29eb2c:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29eb30:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29EB3Cu);
-{ float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8312), bits); }
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EB3Cu);
-label_29eb3c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16128 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EB4Cu);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EB4Cu);
-label_29eb4c:
-{
-const bool branch_taken_0x29eb4c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29eb4c) {
-goto label_29eb68;
-}
-}
-label_29eb54:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2030u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-{
-const bool branch_taken_0x29eb60 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8320), bits); }
-if (branch_taken_0x29eb60) {
-ctx->pc = 0x29EAE4u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29eae4;
-}
-}
-label_29eb68:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-label_29eb6c:
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29eb80u;
-}
-void sub_0029EB80_0x29eb80(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 8308)));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29eb90u;
-}
-void sub_0029EB90_0x29eb90(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29eb90u, 0)) switch (ctx->pc) {
-case 0x29ebf0u: goto label_29ebf0;
-case 0x29ec04u: goto label_29ec04;
-case 0x29ec6cu: goto label_29ec6c;
-case 0x29ec7cu: goto label_29ec7c;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17723 << 16));
-WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)17455 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)32768);
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C2088u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2088u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C2084u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2084u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1720u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ebcc = (!(ctx->fcr31 & 0x800000));
-WRITE32(ADD32(GPR_U32(ctx, 3), 8320), GPR_U32(ctx, 0));
-if (branch_taken_0x29ebcc) {
-goto label_29ec14;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C1F20u));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-{
-const bool branch_taken_0x29ebe0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-if (branch_taken_0x29ebe0) {
-goto label_29ec14;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29EBF0u);
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EBF0u);
-label_29ebf0:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)15948 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EC04u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EC04u);
-label_29ec04:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29ec0c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 8308), GPR_U32(ctx, 4));
-if (branch_taken_0x29ec0c) {
-goto label_29ec88;
-}
-}
-label_29ec14:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)18154 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2084u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ec30 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ec30) {
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-goto label_29ec40;
-}
-}
-{
-const bool branch_taken_0x29ec38 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29ec38) {
-goto label_29ec60;
-}
-}
-label_29ec40:
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ec4c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ec4c) {
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-goto label_29ec5c;
-}
-}
-{
-const bool branch_taken_0x29ec54 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ec54) {
-goto label_29ec5c;
-}
-}
-label_29ec5c:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29ec60:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29EC6Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EC6Cu);
-label_29ec6c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EC7Cu);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EC7Cu);
-label_29ec7c:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x5C2074u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2074u, _value); } while (0);
-label_29ec88:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29eca0u;
-}
-void sub_0029ECA0_0x29eca0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29eca0u, 0)) switch (ctx->pc) {
-case 0x29ed1cu: goto label_29ed1c;
-case 0x29ed24u: goto label_29ed24;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ecbc = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
-if (branch_taken_0x29ecbc) {
-goto label_29eccc;
-}
-}
-{
-const bool branch_taken_0x29ecc4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-if (branch_taken_0x29ecc4) {
-goto label_29ecf0;
-}
-}
-label_29eccc:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ecdc = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ecdc) {
-ctx->f[0] = FPU_MOV_S(ctx->f[12]);
-goto label_29ecec;
-}
-}
-{
-const bool branch_taken_0x29ece4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ece4) {
-goto label_29ecec;
-}
-}
-label_29ecec:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-label_29ecf0:
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[13], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ecfc = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ecfc) {
-goto label_29ed08;
-}
-}
-ctx->f[20] = FPU_MOV_S(ctx->f[13]);
-label_29ed08:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-SET_GPR_U32(ctx, 31, 0x29ED1Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29ED1Cu);
-label_29ed1c:
-SET_GPR_U32(ctx, 31, 0x29ED24u);
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29ED24u);
-label_29ed24:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29ed40u;
-}
-void sub_0029ED40_0x29ed40(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-label_29ed40:
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
-SET_GPR_U64(ctx, 1, ((uint64_t)GPR_U64(ctx, 4) < (uint64_t)(int64_t)(int32_t)26) ? 1 : 0);
-WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
-WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
-{ float f = ctx->f[21]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
-{ float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 0), bits); }
-{
-const bool branch_taken_0x29ed58 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-ctx->f[20] = FPU_MOV_S(ctx->f[12]);
-if (branch_taken_0x29ed58) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)60 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946528));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 3);
-PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
-}
-ctx->pc = 0x29ED7Cu;
-}
-void sub_0029ED7C_0x29ed7c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ed7cu, 0)) switch (ctx->pc) {
-case 0x29ed84u: goto label_29ed84;
-case 0x29ed94u: goto label_29ed94;
-case 0x29ed9cu: goto label_29ed9c;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29ED84u);
-PS2_PANGGIL(0x29DFC0u, sub_0029DFC0_0x29dfc0, 0x29ED84u);
-label_29ed84:
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-SET_GPR_U32(ctx, 31, 0x29ED94u);
-ctx->f[13] = FPU_MOV_S(ctx->f[0]);
-PS2_PANGGIL(0x29DFE0u, sub_0029DFE0_0x29dfe0, 0x29ED94u);
-label_29ed94:
-SET_GPR_U32(ctx, 31, 0x29ED9Cu);
-PS2_PANGGIL(0x299960u, sub_00299960_0x299960, 0x29ED9Cu);
-label_29ed9c:
-{
-const bool branch_taken_0x29ed9c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ed9c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EDA4u;
-}
-void sub_0029EDA4_0x29eda4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29eda4u, 0)) switch (ctx->pc) {
-case 0x29edacu: goto label_29edac;
-case 0x29edbcu: goto label_29edbc;
-case 0x29edc4u: goto label_29edc4;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EDACu);
-PS2_PANGGIL(0x29DFD0u, sub_0029DFD0_0x29dfd0, 0x29EDACu);
-label_29edac:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-SET_GPR_U32(ctx, 31, 0x29EDBCu);
-ctx->f[13] = FPU_MOV_S(ctx->f[20]);
-PS2_PANGGIL(0x29DFE0u, sub_0029DFE0_0x29dfe0, 0x29EDBCu);
-label_29edbc:
-SET_GPR_U32(ctx, 31, 0x29EDC4u);
-PS2_PANGGIL(0x299960u, sub_00299960_0x299960, 0x29EDC4u);
-label_29edc4:
-{
-const bool branch_taken_0x29edc4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29edc4) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EDCCu;
-}
-void sub_0029EDCC_0x29edcc(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29edccu, 0)) switch (ctx->pc) {
-case 0x29edd4u: goto label_29edd4;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EDD4u);
-PS2_PANGGIL(0x29E060u, sub_0029E060_0x29e060, 0x29EDD4u);
-label_29edd4:
-{
-const bool branch_taken_0x29edd4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29edd4) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EDDCu;
-}
-void sub_0029EDDC_0x29eddc(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29eddcu, 0)) switch (ctx->pc) {
-case 0x29ede4u: goto label_29ede4;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EDE4u);
-PS2_PANGGIL(0x29DE20u, sub_0029DE20_0x29de20, 0x29EDE4u);
-label_29ede4:
-{
-const bool branch_taken_0x29ede4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ede4) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EDECu;
-}
-void sub_0029EDEC_0x29edec(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29edecu, 0)) switch (ctx->pc) {
-case 0x29edf4u: goto label_29edf4;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EDF4u);
-PS2_PANGGIL(0x29DE10u, sub_0029DE10_0x29de10, 0x29EDF4u);
-label_29edf4:
-{
-const bool branch_taken_0x29edf4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29edf4) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EDFCu;
-}
-void sub_0029EDFC_0x29edfc(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29edfcu, 0)) switch (ctx->pc) {
-case 0x29ee04u: goto label_29ee04;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EE04u);
-PS2_PANGGIL(0x29DE00u, sub_0029DE00_0x29de00, 0x29EE04u);
-label_29ee04:
-{
-const bool branch_taken_0x29ee04 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ee04) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EE0Cu;
-}
-void sub_0029EE0C_0x29ee0c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ee0cu, 0)) switch (ctx->pc) {
-case 0x29ee1cu: goto label_29ee1c;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EE1Cu);
-PS2_PANGGIL(0x29D7D0u, sub_0029D7D0_0x29d7d0, 0x29EE1Cu);
-label_29ee1c:
-{
-const bool branch_taken_0x29ee1c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ee1c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EE24u;
-}
-void sub_0029EE24_0x29ee24(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ee24u, 0)) switch (ctx->pc) {
-case 0x29ee7cu: goto label_29ee7c;
-case 0x29ee8cu: goto label_29ee8c;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ee38 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ee38) {
-goto label_29ee48;
-}
-}
-{
-const bool branch_taken_0x29ee40 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29ee40) {
-goto label_29ee70;
-}
-}
-label_29ee48:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ee58 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ee58) {
-goto label_29ee68;
-}
-}
-{
-const bool branch_taken_0x29ee60 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ee60) {
-goto label_29ee6c;
-}
-}
-label_29ee68:
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-label_29ee6c:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29ee70:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29EE7Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EE7Cu);
-label_29ee7c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EE8Cu);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EE8Cu);
-label_29ee8c:
-{
-const bool branch_taken_0x29ee8c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ee8c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EE94u;
-}
-void sub_0029EE94_0x29ee94(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ee94u, 0)) switch (ctx->pc) {
-case 0x29ee9cu: goto label_29ee9c;
-case 0x29eef8u: goto label_29eef8;
-case 0x29ef08u: goto label_29ef08;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EE9Cu);
-PS2_PANGGIL(0x29D4F0u, sub_0029D4F0_0x29d4f0, 0x29EE9Cu);
-label_29ee9c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-ctx->f[0] = FPU_ADD_S(ctx->f[20], ctx->f[0]);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29eeb4 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29eeb4) {
-goto label_29eec4;
-}
-}
-{
-const bool branch_taken_0x29eebc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29eebc) {
-goto label_29eeec;
-}
-}
-label_29eec4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29eed4 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29eed4) {
-goto label_29eee4;
-}
-}
-{
-const bool branch_taken_0x29eedc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29eedc) {
-goto label_29eee8;
-}
-}
-label_29eee4:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29eee8:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29eeec:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29EEF8u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EEF8u);
-label_29eef8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EF08u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EF08u);
-label_29ef08:
-{
-const bool branch_taken_0x29ef08 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ef08) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EF10u;
-}
-void sub_0029EF10_0x29ef10(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ef10u, 0)) switch (ctx->pc) {
-case 0x29ef18u: goto label_29ef18;
-case 0x29ef7cu: goto label_29ef7c;
-case 0x29ef8cu: goto label_29ef8c;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EF18u);
-PS2_PANGGIL(0x29D4F0u, sub_0029D4F0_0x29d4f0, 0x29EF18u);
-label_29ef18:
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ef1c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ef1c) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ef38 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ef38) {
-goto label_29ef48;
-}
-}
-{
-const bool branch_taken_0x29ef40 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29ef40) {
-goto label_29ef70;
-}
-}
-label_29ef48:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29ef58 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29ef58) {
-goto label_29ef68;
-}
-}
-{
-const bool branch_taken_0x29ef60 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ef60) {
-goto label_29ef6c;
-}
-}
-label_29ef68:
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-label_29ef6c:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29ef70:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29EF7Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29EF7Cu);
-label_29ef7c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29EF8Cu);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29EF8Cu);
-label_29ef8c:
-{
-const bool branch_taken_0x29ef8c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29ef8c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29EF94u;
-}
-void sub_0029EF94_0x29ef94(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29ef94u, 0)) switch (ctx->pc) {
-case 0x29ef9cu: goto label_29ef9c;
-case 0x29f000u: goto label_29f000;
-case 0x29f010u: goto label_29f010;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29EF9Cu);
-PS2_PANGGIL(0x29D4F0u, sub_0029D4F0_0x29d4f0, 0x29EF9Cu);
-label_29ef9c:
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29efa0 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29efa0) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29efbc = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29efbc) {
-goto label_29efcc;
-}
-}
-{
-const bool branch_taken_0x29efc4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29efc4) {
-goto label_29eff4;
-}
-}
-label_29efcc:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[20], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29efdc = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29efdc) {
-goto label_29efec;
-}
-}
-{
-const bool branch_taken_0x29efe4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29efe4) {
-goto label_29eff0;
-}
-}
-label_29efec:
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-label_29eff0:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29eff4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F000u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F000u);
-label_29f000:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F010u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F010u);
-label_29f010:
-{
-const bool branch_taken_0x29f010 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f010) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F018u;
-}
-void sub_0029F018_0x29f018(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f018u, 0)) switch (ctx->pc) {
-case 0x29f020u: goto label_29f020;
-case 0x29f028u: goto label_29f028;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F020u);
-PS2_PANGGIL(0x299730u, sub_00299730_0x299730, 0x29F020u);
-label_29f020:
-SET_GPR_U32(ctx, 31, 0x29F028u);
-ctx->f[21] = FPU_MOV_S(ctx->f[0]);
-PS2_PANGGIL(0x29D4F0u, sub_0029D4F0_0x29d4f0, 0x29F028u);
-label_29f028:
-{ if (ctx->f[0] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[21], ctx->f[0]); }
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16268 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f048 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f048) {
-PS2_LOMPAT(0x29f894u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16232 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)47662);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f064 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f064) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-{
-const bool branch_taken_0x29f06c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-if (branch_taken_0x29f06c) {
-PS2_LOMPAT(0x29f898u, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F074u;
-}
-void sub_0029F074_0x29f074(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f074u, 0)) switch (ctx->pc) {
-case 0x29f090u: goto label_29f090;
-case 0x29f0a0u: goto label_29f0a0;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C2074u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2074u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17455 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F090u);
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F090u);
-label_29f090:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F0A0u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F0A0u);
-label_29f0a0:
-{
-const bool branch_taken_0x29f0a0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f0a0) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F0A8u;
-}
-void sub_0029F0A8_0x29f0a8(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f0a8u, 0)) switch (ctx->pc) {
-case 0x29f0c4u: goto label_29f0c4;
-case 0x29f0d4u: goto label_29f0d4;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C2074u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2074u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17658 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F0C4u);
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F0C4u);
-label_29f0c4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F0D4u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F0D4u);
-label_29f0d4:
-{
-const bool branch_taken_0x29f0d4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f0d4) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F0DCu;
-}
-void sub_0029F0DC_0x29f0dc(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f0dcu, 0)) switch (ctx->pc) {
-case 0x29f0e4u: goto label_29f0e4;
-case 0x29f10cu: goto label_29f10c;
-case 0x29f11cu: goto label_29f11c;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F0E4u);
-PS2_PANGGIL(0x29D540u, sub_0029D540_0x29d540, 0x29F0E4u);
-label_29f0e4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17658 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f0f4 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f0f4) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F10Cu);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F10Cu);
-label_29f10c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F11Cu);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F11Cu);
-label_29f11c:
-{
-const bool branch_taken_0x29f11c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f11c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F124u;
-}
-void sub_0029F124_0x29f124(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f124u, 0)) switch (ctx->pc) {
-case 0x29f12cu: goto label_29f12c;
-case 0x29f14cu: goto label_29f14c;
-case 0x29f1c0u: goto label_29f1c0;
-case 0x29f1d0u: goto label_29f1d0;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F12Cu);
-PS2_PANGGIL(0x29D540u, sub_0029D540_0x29d540, 0x29F12Cu);
-label_29f12c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17786 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f13c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f13c) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_U32(ctx, 31, 0x29F14Cu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
-PS2_PANGGIL(0xB868E0u, m_game::sub_00B868E0_0xb868e0, 0x29F14Cu);
-label_29f14c:
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 2));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17658 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f17c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f17c) {
-goto label_29f18c;
-}
-}
-{
-const bool branch_taken_0x29f184 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29f184) {
-goto label_29f1b4;
-}
-}
-label_29f18c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f19c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f19c) {
-goto label_29f1ac;
-}
-}
-{
-const bool branch_taken_0x29f1a4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f1a4) {
-goto label_29f1b0;
-}
-}
-label_29f1ac:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29f1b0:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29f1b4:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F1C0u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F1C0u);
-label_29f1c0:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F1D0u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F1D0u);
-label_29f1d0:
-{
-const bool branch_taken_0x29f1d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f1d0) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F1D8u;
-}
-void sub_0029F1D8_0x29f1d8(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f1d8u, 0)) switch (ctx->pc) {
-case 0x29f1e0u: goto label_29f1e0;
-case 0x29f204u: goto label_29f204;
-case 0x29f278u: goto label_29f278;
-case 0x29f288u: goto label_29f288;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F1E0u);
-PS2_PANGGIL(0x29D540u, sub_0029D540_0x29d540, 0x29F1E0u);
-label_29f1e0:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)18060 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)40960);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f1f4 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f1f4) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_U32(ctx, 31, 0x29F204u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-PS2_PANGGIL(0xB868E0u, m_game::sub_00B868E0_0xb868e0, 0x29F204u);
-label_29f204:
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 10));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17658 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f234 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f234) {
-goto label_29f244;
-}
-}
-{
-const bool branch_taken_0x29f23c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29f23c) {
-goto label_29f26c;
-}
-}
-label_29f244:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f254 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f254) {
-goto label_29f264;
-}
-}
-{
-const bool branch_taken_0x29f25c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f25c) {
-goto label_29f268;
-}
-}
-label_29f264:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29f268:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29f26c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F278u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F278u);
-label_29f278:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16320 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F288u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F288u);
-label_29f288:
-{
-const bool branch_taken_0x29f288 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f288) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F290u;
-}
-void sub_0029F290_0x29f290(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f290u, 0)) switch (ctx->pc) {
-case 0x29f2ecu: goto label_29f2ec;
-case 0x29f300u: goto label_29f300;
-case 0x29f370u: goto label_29f370;
-case 0x29f380u: goto label_29f380;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)17455 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C2088u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2088u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17723 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)32768);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x5C2084u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2084u, _value); } while (0);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x5C2080u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x5C2080u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = FAST_READ32(0x5C1720u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f2c8 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f2c8) {
-goto label_29f310;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5C1F20u));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-{
-const bool branch_taken_0x29f2dc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-if (branch_taken_0x29f2dc) {
-goto label_29f310;
-}
-}
-SET_GPR_U32(ctx, 31, 0x29F2ECu);
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F2ECu);
-label_29f2ec:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)15948 << 16));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F300u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F300u);
-label_29f300:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f308 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 8308), GPR_U32(ctx, 4));
-if (branch_taken_0x29f308) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-label_29f310:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)18154 << 16));
-{ uint32_t bits = FAST_READ32(0x5C2084u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f32c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f32c) {
-goto label_29f33c;
-}
-}
-{
-const bool branch_taken_0x29f334 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29f334) {
-goto label_29f364;
-}
-}
-label_29f33c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f34c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f34c) {
-goto label_29f35c;
-}
-}
-{
-const bool branch_taken_0x29f354 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f354) {
-goto label_29f360;
-}
-}
-label_29f35c:
-ctx->f[12] = FPU_MOV_S(ctx->f[0]);
-label_29f360:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29f364:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F370u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F370u);
-label_29f370:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0x29F380u);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F380u);
-label_29f380:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f388 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 3), 8308), GPR_U32(ctx, 4));
-if (branch_taken_0x29f388) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F390u;
-}
-void sub_0029F390_0x29f390(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f390u, 0)) switch (ctx->pc) {
-case 0x29f3b0u: goto label_29f3b0;
-case 0x29f3e4u: goto label_29f3e4;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17008 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->f[20] = FPU_MUL_S(ctx->f[1], ctx->f[20]);
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f3a8 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f3a8) {
-PS2_LOMPAT(0x29f920u, sub_0029F884_0x29f884);
-}
-}
-label_29f3b0:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f3c0 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f3c0) {
-goto label_29f3d0;
-}
-}
-{
-const bool branch_taken_0x29f3c8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-if (branch_taken_0x29f3c8) {
-goto label_29f3d8;
-}
-}
-label_29f3d0:
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16256 << 16));
-label_29f3d8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F3E4u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8332), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29E050u, sub_0029E050_0x29e050, 0x29F3E4u);
-label_29f3e4:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16256 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)15948 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)52429);
-{ if (ctx->f[20] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[0], ctx->f[20]); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f410 = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f410) {
-goto label_29f420;
-}
-}
-{
-const bool branch_taken_0x29f418 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f418) {
-goto label_29f448;
-}
-}
-label_29f420:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48716 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f434 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f434) {
-goto label_29f444;
-}
-}
-{
-const bool branch_taken_0x29f43c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f43c) {
-goto label_29f448;
-}
-}
-label_29f444:
-ctx->f[0] = FPU_MOV_S(ctx->f[1]);
-label_29f448:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f44c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f44c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F454u;
-}
-void sub_0029F454_0x29f454(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f454u, 0)) switch (ctx->pc) {
-case 0x29f474u: goto label_29f474;
-case 0x29f4a4u: goto label_29f4a4;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17008 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->f[20] = FPU_MUL_S(ctx->f[1], ctx->f[20]);
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f46c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f46c) {
-PS2_LOMPAT(0x29f92cu, sub_0029F884_0x29f884);
-}
-}
-label_29f474:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f484 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f484) {
-goto label_29f494;
-}
-}
-{
-const bool branch_taken_0x29f48c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f48c) {
-goto label_29f498;
-}
-}
-label_29f494:
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-label_29f498:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F4A4u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8332), GPR_U32(ctx, 0));
-PS2_PANGGIL(0x29E050u, sub_0029E050_0x29e050, 0x29F4A4u);
-label_29f4a4:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)15948 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)52429);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-{ if (ctx->f[20] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[0], ctx->f[20]); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f4c8 = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f4c8) {
-goto label_29f4d8;
-}
-}
-{
-const bool branch_taken_0x29f4d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f4d0) {
-goto label_29f500;
-}
-}
-label_29f4d8:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48716 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f4ec = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f4ec) {
-goto label_29f4fc;
-}
-}
-{
-const bool branch_taken_0x29f4f4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f4f4) {
-goto label_29f500;
-}
-}
-label_29f4fc:
-ctx->f[0] = FPU_MOV_S(ctx->f[1]);
-label_29f500:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f504 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f504) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F50Cu;
-}
-void sub_0029F50C_0x29f50c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f50cu, 0)) switch (ctx->pc) {
-case 0x29f52cu: goto label_29f52c;
-case 0x29f560u: goto label_29f560;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17008 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->f[20] = FPU_MUL_S(ctx->f[1], ctx->f[20]);
-ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[20])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f524 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f524) {
-PS2_LOMPAT(0x29f938u, sub_0029F884_0x29f884);
-}
-}
-label_29f52c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f53c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f53c) {
-goto label_29f54c;
-}
-}
-{
-const bool branch_taken_0x29f544 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16128 << 16));
-if (branch_taken_0x29f544) {
-goto label_29f554;
-}
-}
-label_29f54c:
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16128 << 16));
-label_29f554:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F560u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8332), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29E050u, sub_0029E050_0x29e050, 0x29F560u);
-label_29f560:
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16128 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)15948 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)52429);
-{ if (ctx->f[20] == 0.0f) ctx->fcr31 |= 0x100000; /* DZ flag */ ctx->f[1] = FPU_DIV_S(ctx->f[0], ctx->f[20]); }
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f58c = ((ctx->fcr31 & 0x800000));
-{ float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f58c) {
-goto label_29f59c;
-}
-}
-{
-const bool branch_taken_0x29f594 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f594) {
-goto label_29f5c4;
-}
-}
-label_29f59c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48716 << 16));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)52429);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f5b0 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f5b0) {
-goto label_29f5c0;
-}
-}
-{
-const bool branch_taken_0x29f5b8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f5b8) {
-goto label_29f5c4;
-}
-}
-label_29f5c0:
-ctx->f[0] = FPU_MOV_S(ctx->f[1]);
-label_29f5c4:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f5c8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8336), bits); }
-if (branch_taken_0x29f5c8) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F5D0u;
-}
-void sub_0029F5D0_0x29f5d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f5d0u, 0)) switch (ctx->pc) {
-case 0x29f5d8u: goto label_29f5d8;
-case 0x29f5e0u: goto label_29f5e0;
-case 0x29f674u: goto label_29f674;
-case 0x29f6fcu: goto label_29f6fc;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F5D8u);
-PS2_PANGGIL_PILIH(0xB87AD0u, 0x29F5D8u, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87AD0_0xb87ad0(rdram, ctx, runtime); } else PS2_TABEL(0xB87AD0u)(rdram, ctx, runtime);)
-label_29f5d8:
-SET_GPR_U32(ctx, 31, 0x29F5E0u);
-SET_GPR_U64(ctx, 16, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-PS2_PANGGIL_PILIH(0xB87B90u, 0x29F5E0u, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87B90_0xb87b90(rdram, ctx, runtime); } else PS2_TABEL(0xB87B90u)(rdram, ctx, runtime);)
-label_29f5e0:
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)SUB32(GPR_U32(ctx, 16), GPR_U32(ctx, 4)));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 5604)));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f5f4 = (GPR_S64(ctx, 3) < 0);
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f5f4) {
-goto label_29f608;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f600 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f600) {
-goto label_29f624;
-}
-}
-label_29f608:
-SET_GPR_S32(ctx, 4, (int32_t)SRL32(GPR_U32(ctx, 3), 1));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 3));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[0]);
-label_29f624:
-ctx->f[0] = FPU_MUL_S(ctx->f[20], ctx->f[0]);
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f62c = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f62c) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)87 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5715E4u));
-{
-const bool branch_taken_0x29f63c = (GPR_S64(ctx, 2) < 0);
-if (branch_taken_0x29f63c) {
-goto label_29f650;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f648 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[21] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f648) {
-goto label_29f66c;
-}
-}
-label_29f650:
-SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[21] = FPU_CVT_S_W(tmp); }
-ctx->f[21] = FPU_ADD_S(ctx->f[21], ctx->f[21]);
-label_29f66c:
-SET_GPR_U32(ctx, 31, 0x29F674u);
-PS2_PANGGIL_PILIH(0xB87B90u, 0x29F674u, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87B90_0xb87b90(rdram, ctx, runtime); } else PS2_TABEL(0xB87B90u)(rdram, ctx, runtime);)
-label_29f674:
-{
-const bool branch_taken_0x29f674 = (GPR_S64(ctx, 2) < 0);
-if (branch_taken_0x29f674) {
-goto label_29f688;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f680 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f680) {
-goto label_29f6a4;
-}
-}
-label_29f688:
-SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[2]);
-label_29f6a4:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)20224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[1], ctx->f[2]));
-ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[20], ctx->f[21]));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f6c0 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f6c0) {
-goto label_29f6d8;
-}
-}
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[1]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-{
-const bool branch_taken_0x29f6d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-if (branch_taken_0x29f6d0) {
-goto label_29f6f4;
-}
-}
-label_29f6d8:
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32768 << 16));
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 2));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-label_29f6f4:
-SET_GPR_U32(ctx, 31, 0x29F6FCu);
-PS2_PANGGIL(0xB87B20u, m_game::sub_00B87B20_0xb87b20, 0x29F6FCu);
-label_29f6fc:
-{
-const bool branch_taken_0x29f6fc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f6fc) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F704u;
-}
-void sub_0029F704_0x29f704(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f704u, 0)) switch (ctx->pc) {
-case 0x29f70cu: goto label_29f70c;
-case 0x29f714u: goto label_29f714;
-case 0x29f7a8u: goto label_29f7a8;
-case 0x29f830u: goto label_29f830;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F70Cu);
-PS2_PANGGIL_PILIH(0xB87AD0u, 0x29F70Cu, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87AD0_0xb87ad0(rdram, ctx, runtime); } else PS2_TABEL(0xB87AD0u)(rdram, ctx, runtime);)
-label_29f70c:
-SET_GPR_U32(ctx, 31, 0x29F714u);
-SET_GPR_U64(ctx, 16, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-PS2_PANGGIL_PILIH(0xB87B90u, 0x29F714u, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87B90_0xb87b90(rdram, ctx, runtime); } else PS2_TABEL(0xB87B90u)(rdram, ctx, runtime);)
-label_29f714:
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)SUB32(GPR_U32(ctx, 16), GPR_U32(ctx, 4)));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 5604)));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f728 = (GPR_S64(ctx, 3) < 0);
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f728) {
-goto label_29f73c;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f734 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f734) {
-goto label_29f758;
-}
-}
-label_29f73c:
-SET_GPR_S32(ctx, 4, (int32_t)SRL32(GPR_U32(ctx, 3), 1));
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 3));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[0]);
-label_29f758:
-ctx->f[0] = FPU_MUL_S(ctx->f[20], ctx->f[0]);
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f760 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f760) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)87 << 16));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x5715E4u));
-{
-const bool branch_taken_0x29f770 = (GPR_S64(ctx, 2) < 0);
-if (branch_taken_0x29f770) {
-goto label_29f784;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f77c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[21] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f77c) {
-goto label_29f7a0;
-}
-}
-label_29f784:
-SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[21] = FPU_CVT_S_W(tmp); }
-ctx->f[21] = FPU_ADD_S(ctx->f[21], ctx->f[21]);
-label_29f7a0:
-SET_GPR_U32(ctx, 31, 0x29F7A8u);
-PS2_PANGGIL_PILIH(0xB87B90u, 0x29F7A8u, if (g_aktif[MODUL_edit]) { m_edit::sub_00B879F0_0xb879f0(rdram, ctx, runtime); } else if (g_aktif[MODUL_game]) { m_game::sub_00B87B90_0xb87b90(rdram, ctx, runtime); } else PS2_TABEL(0xB87B90u)(rdram, ctx, runtime);)
-label_29f7a8:
-{
-const bool branch_taken_0x29f7a8 = (GPR_S64(ctx, 2) < 0);
-if (branch_taken_0x29f7a8) {
-goto label_29f7bc;
-}
-}
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{
-const bool branch_taken_0x29f7b4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-if (branch_taken_0x29f7b4) {
-goto label_29f7d8;
-}
-}
-label_29f7bc:
-SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 2), 1));
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-{ int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
-ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[2]);
-label_29f7d8:
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)20224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-FPU_SET_ACC(ctx, FPU_ADD_S(ctx->f[1], ctx->f[2]));
-ctx->f[1] = FPU_ADD_S(ctx->f_acc, FPU_MUL_S(ctx->f[20], ctx->f[21]));
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f7f4 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f7f4) {
-goto label_29f80c;
-}
-}
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[1]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-{
-const bool branch_taken_0x29f804 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-if (branch_taken_0x29f804) {
-goto label_29f828;
-}
-}
-label_29f80c:
-ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32768 << 16));
-{ int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
-{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 2));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-label_29f828:
-SET_GPR_U32(ctx, 31, 0x29F830u);
-PS2_PANGGIL(0xB87B20u, m_game::sub_00B87B20_0xb87b20, 0x29F830u);
-label_29f830:
-{
-const bool branch_taken_0x29f830 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f830) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F838u;
-}
-void sub_0029F838_0x29f838(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f838u, 0)) switch (ctx->pc) {
-case 0x29f854u: goto label_29f854;
-case 0x29f85cu: goto label_29f85c;
-case 0x29f87cu: goto label_29f87c;
-default: break;
-}
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)92 << 16));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5C1F22u));
-{
-const bool branch_taken_0x29f844 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 5));
-if (branch_taken_0x29f844) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_U32(ctx, 31, 0x29F854u);
-PS2_PANGGIL(0x29E080u, sub_0029E080_0x29e080, 0x29F854u);
-label_29f854:
-SET_GPR_U32(ctx, 31, 0x29F85Cu);
-PS2_PANGGIL(0x29D800u, sub_0029D800_0x29d800, 0x29F85Cu);
-label_29f85c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16128 << 16));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f86c = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f86c) {
-PS2_LOMPAT(0x29f944u, sub_0029F884_0x29f884);
-}
-}
-SET_GPR_U32(ctx, 31, 0x29F87Cu);
-PS2_PANGGIL(0x29D810u, sub_0029D810_0x29d810, 0x29F87Cu);
-label_29f87c:
-{
-const bool branch_taken_0x29f87c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f87c) {
-PS2_LOMPAT(0x29f88cu, sub_0029F884_0x29f884);
-}
-}
-ctx->pc = 0x29F884u;
-}
-void sub_0029F884_0x29f884(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0x29f884u, 0)) switch (ctx->pc) {
-case 0x29f88cu: goto label_29f88c;
-case 0x29f894u: goto label_29f894;
-case 0x29f898u: goto label_29f898;
-case 0x29f910u: goto label_29f910;
-case 0x29f918u: goto label_29f918;
-case 0x29f920u: goto label_29f920;
-case 0x29f92cu: goto label_29f92c;
-case 0x29f938u: goto label_29f938;
-case 0x29f944u: goto label_29f944;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0x29F88Cu);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 256));
-PS2_PANGGIL(0x29E100u, sub_0029E100_0x29e100, 0x29F88Cu);
-label_29f88c:
-{
-const bool branch_taken_0x29f88c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 32)));
-if (branch_taken_0x29f88c) {
-goto label_29f948;
-}
-}
-label_29f894:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)18154 << 16));
-label_29f898:
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)24576);
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[21], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f8a8 = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f8a8) {
-goto label_29f8b8;
-}
-}
-{
-const bool branch_taken_0x29f8b0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-if (branch_taken_0x29f8b0) {
-goto label_29f8e0;
-}
-}
-label_29f8b8:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)17224 << 16));
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLT_S(ctx->f[21], ctx->f[12])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f8c8 = (!(ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f8c8) {
-goto label_29f8d8;
-}
-}
-{
-const bool branch_taken_0x29f8d0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f8d0) {
-goto label_29f8dc;
-}
-}
-label_29f8d8:
-ctx->f[12] = FPU_MOV_S(ctx->f[21]);
-label_29f8dc:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16256 << 16));
-label_29f8e0:
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-ctx->fcr31 = (FPU_C_OLE_S(ctx->f[20], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-{
-const bool branch_taken_0x29f8ec = ((ctx->fcr31 & 0x800000));
-if (branch_taken_0x29f8ec) {
-goto label_29f8fc;
-}
-}
-{
-const bool branch_taken_0x29f8f4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-if (branch_taken_0x29f8f4) {
-goto label_29f904;
-}
-}
-label_29f8fc:
-ctx->f[20] = FPU_MOV_S(ctx->f[0]);
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-label_29f904:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-SET_GPR_U32(ctx, 31, 0x29F910u);
-WRITE32(ADD32(GPR_U32(ctx, 2), 8308), GPR_U32(ctx, 3));
-PS2_PANGGIL(0x29D550u, sub_0029D550_0x29d550, 0x29F910u);
-label_29f910:
-SET_GPR_U32(ctx, 31, 0x29F918u);
-ctx->f[12] = FPU_MOV_S(ctx->f[20]);
-PS2_PANGGIL(0x29D790u, sub_0029D790_0x29d790, 0x29F918u);
-label_29f918:
-{
-const bool branch_taken_0x29f918 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0x29f918) {
-ctx->pc = 0x29F88Cu;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_29f88c;
-}
-}
-label_29f920:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f924 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8336), bits); }
-if (branch_taken_0x29f924) {
-PS2_LOMPAT(0x29f3b0u, sub_0029F390_0x29f390);
-}
-}
-label_29f92c:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f930 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8336), bits); }
-if (branch_taken_0x29f930) {
-PS2_LOMPAT(0x29f474u, sub_0029F454_0x29f454);
-}
-}
-label_29f938:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)92 << 16));
-{
-const bool branch_taken_0x29f93c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8336), bits); }
-if (branch_taken_0x29f93c) {
-PS2_LOMPAT(0x29f52cu, sub_0029F50C_0x29f50c);
-}
-}
-label_29f944:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 32)));
-label_29f948:
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[21] = f; }
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0x29f960u;
 }
 }

@@ -5,8 +5,9 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status: dua pertandingan penuh selesai di simulasi PC. Di Switch: NRO terbuka dan game
-mulai boot [T], tetapi layar game belum pernah tercapai; kecepatannya belum diketahui.
+Status di Switch [T] (versi be01b95): boot dan menu 60 vsync/detik, pertandingan 32-41, tidak ada crash. Versi sesudahnya
+mempercepat CPU, melebarkan semua menu, dan menyalakan stik analog; semuanya baru diuji di simulasi [S].
+Aturan pengujian: `catatan/ATURAN.md` (selalu Winter + Rain).
 
 ## Memasang
 
@@ -30,13 +31,13 @@ Folder `disc/` (salinan berkas kecil), `memcard/` (simpanan), `pipa.bin` (shader
 
 ## Kontrol
 
-Posisi tombol sama dengan DualShock 2: A = ○ (pilih), B = ✕ (batal), X = △, Y = □, L/R = L1/R1, ZL/ZR = L2/R2,
+Pemain digerakkan dengan stik kiri atau D-pad. Posisi tombol sama dengan DualShock 2: A = ○ (pilih), B = ✕ (batal), X = △, Y = □, L/R = L1/R1, ZL/ZR = L2/R2,
 \+ = START, − = SELECT. Pengendali kedua menjadi pemain 2. Keluar: tahan + dan − selama 1 detik.
 
 ## Setelan (`config.ini`)
 
-- `widescreen`: `true` (bawaan) = 16:9 tanpa melar: lapangan terlihat lebih lebar, HUD dan menu tetap proporsional; menu
-  yang aslinya 4:3 tampil dengan pinggir kosong. `false` = 4:3 asli.
+- `widescreen`: `true` (bawaan) = 16:9 tanpa melar: lapangan terlihat lebih lebar, gambar latar menu memenuhi layar (bagian
+  bawahnya terpotong), isi menu dan HUD tetap proporsional. `false` = 4:3 asli.
 - `resolution`: 1 - 4 kali resolusi PS2, 0 = ikut layar. Bawaan 2.
 - `fps_counter`: 60 = kecepatan penuh.
 - `profil`: mencatat bagian yang berat ke log; membuat game lebih lambat.

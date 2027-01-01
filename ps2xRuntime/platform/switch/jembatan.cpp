@@ -83,5 +83,6 @@ bool gameSiap(const char *folder, const char *iso, char *pesan, int n)
 void gameJalan()
 {
     jalurMulai(g_rt->memory(), kirimFrame);
+    g_rt->iopParalelMulai();
     g_rt->run();
 }

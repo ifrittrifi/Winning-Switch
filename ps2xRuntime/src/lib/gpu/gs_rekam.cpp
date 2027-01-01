@@ -109,6 +109,9 @@ struct Unggah                 // satu transfer host->lokal
 struct Kerangka { uint32_t fbp, fbw, psm, fbmsk; };
 
 extern float g_lebarX;
+#if defined(PS2X_SIM)
+FILE *g_catat2D;
+#endif
 struct GsRekam::Isi
 {
     GsRekam &g;
@@ -722,9 +725,51 @@ struct GsRekam::Isi
     void rapikan2D(GpFrame &f, float skala)
     {
         kotak.clear();
+#if defined(PS2X_SIM)
+        if (g_catat2D)   // daftar gambar satu frame, untuk menyetel layar lebar
+        {
+            for (auto &d : f.gambar)
+            {
+                float a = 1e9f, b = 1e9f, c = -1e9f, e = -1e9f, s0 = 1e9f, s1 = -1e9f, t0 = 1e9f, t1 = -1e9f; bool q1 = true;
+                for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f.titik[f.indeks[i]]; a = std::min(a, v.x); c = std::max(c, v.x); b = std::min(b, v.y); e = std::max(e, v.y); s0 = std::min(s0, v.s); s1 = std::max(s1, v.s); t0 = std::min(t0, v.t); t1 = std::max(t1, v.t); q1 &= v.q == 1.0f; }
+                const uint8_t *w = f.titik[f.indeks[d.awal]].rgba;
+                std::fprintf(g_catat2D, "%4d tgt%d jalur%d tme%d foto%d q1=%d tri=%u x=%.1f..%.1f y=%.1f..%.1f s=%.3f..%.3f t=%.3f..%.3f gunting=%d,%d,%d,%d rgba=%d,%d,%d,%d tek=%016llx\n", int(&d - f.gambar.data()), d.target, d.jalur, d.pipa.tme, d.foto, q1, d.jumlah / 3, a, c, b, e, s0, s1, t0, t1, d.x0, d.y0, d.x1, d.y1, w[0], w[1], w[2], w[3], (unsigned long long)d.tekstur);
+            }
+            std::fclose(g_catat2D); g_catat2D = nullptr;
+        }
+#endif
+        digeser.assign(f.titik.size(), 0);
+        // Layar menu: gambar latar dibuat memenuhi 16:9. Lebarnya tetap, tingginya dibesarkan sebanding dengan jangkar di
+        // atas (kepala pemain di gambar latar tidak terpotong). Hiasan latar yang melewati tepi layar ikut latar.
+        bool adaLatar = false;
+        hiasan.clear(); latar.assign(f.gambar.size(), 0);
+        for (size_t g = 0; g < f.gambar.size(); ++g)
+        {
+            const GpGambar &d = f.gambar[g];
+            if (d.jalur || !d.pipa.tme || d.foto || d.tekstur >> 63 || !d.jumlah || d.jumlah > 12) continue;
+            float a = 1e9f, b = 1e9f, c = -1e9f, e = -1e9f, s0 = 1e9f, s1 = -1e9f; bool dua = true;
+            for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i)
+            {
+                const GpVertex &v = f.titik[f.indeks[i]];
+                dua &= v.q == 1.0f;
+                a = std::min(a, v.x); c = std::max(c, v.x); b = std::min(b, v.y); e = std::max(e, v.y); s0 = std::min(s0, v.s); s1 = std::max(s1, v.s);
+            }
+            if (!dua) continue;
+            if (a <= 1 && c >= 511 && b <= 1 && e >= 447) { if (s1 - s0 > 0.2f) { latar[g] = 1; adaLatar = true; } }
+            else if ((a < -2 || c > 514) && c - a >= 100 && e - b >= 100) hiasan.insert(d.tekstur);
+        }
+        if (adaLatar)
+            for (size_t g = 0; g < f.gambar.size(); ++g)
+            {
+                const GpGambar &d = f.gambar[g];
+                if (!latar[g] && !(d.jumlah <= 12 && !d.jalur && d.pipa.tme && hiasan.count(d.tekstur))) continue;
+                latar[g] = 1;
+                for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i)
+                    if (const uint32_t t = f.indeks[i]; !digeser[t]) { digeser[t] = 1; f.titik[t].y /= skala; }
+            }
         for (auto &d : f.gambar)
         {
-            if (d.jalur || d.tekstur >> 63 || !d.jumlah) continue;
+            if (d.jalur || d.tekstur >> 63 || !d.jumlah || (adaLatar && latar[&d - f.gambar.data()])) continue;
             const size_t mula = kotak.size();
             float a = 1e9f, b = 1e9f, c = -1e9f, e = -1e9f;
             bool dua = true;
@@ -771,35 +816,44 @@ struct GsRekam::Isi
                     if (p != q) kotak[std::max(p, q)].induk = std::min(p, q);
                 }
         std::vector<std::pair<float, float>> &l = lebar2; l.assign(n, {1e9f, -1e9f});
-        bool penuh = false;
+        bool penuh = adaLatar;   // isi menu tetap satu susunan di tengah
         for (uint32_t i = 0; i < n; ++i) { auto &w = l[akar(i)]; w.first = std::min(w.first, kotak[i].x0); w.second = std::max(w.second, kotak[i].x1); penuh |= w.first <= 16 && w.second >= 496; }
-        digeser.assign(f.titik.size(), 0);
         std::vector<uint32_t> &gs = guntingan; gs.assign((f.gambar.size() + 31) / 32, 0);   // tiap gambar digunting ulang satu kali
         for (uint32_t i = 0; i < n; ++i)
         {
             const auto &w = l[akar(i)];
             const float tengah = penuh ? 256.0f : (w.first + w.second) * 0.5f;
-            // Daerah gunting ikut dipersempit; gunting selebar layar tetap penuh selama HUD menempel di pinggir.
+            // Daerah gunting ikut dipersempit; gunting selebar layar tetap penuh.
             const uint32_t ng = kotak[i].gambar;
             if (!(gs[ng / 32] >> (ng % 32) & 1))
             {
                 gs[ng / 32] |= 1u << (ng % 32);
                 GpGambar &d = f.gambar[ng];
-                if (penuh || d.x0 > 0 || d.x1 < 512)
+                if (d.x0 > 0 || d.x1 < 512)
                 {
                     d.x0 = uint16_t(std::max(0.0f, std::floor(tengah + (float(d.x0) - tengah) * skala)));
                     d.x1 = uint16_t(std::max(0.0f, std::ceil(tengah + (float(d.x1) - tengah) * skala)));
                 }
+            }
+            // Pita judul, pita bantuan, dan garis menu berwarna polos: sisi yang menempel tepi layar tetap menempel.
+            bool pita = penuh && (kotak[i].x0 <= 1 || kotak[i].x1 >= 511);
+            if (pita && f.gambar[ng].pipa.tme)
+            {
+                float s0 = 1e9f, s1 = -1e9f;
+                for (uint32_t j = kotak[i].awal; j < kotak[i].awal + kotak[i].jumlah; ++j) { const float x = f.titik[f.indeks[j]].s; s0 = std::min(s0, x); s1 = std::max(s1, x); }
+                pita = s1 - s0 < 0.05f;
             }
             for (uint32_t j = kotak[i].awal; j < kotak[i].awal + kotak[i].jumlah; ++j)
             {
                 const uint32_t t = f.indeks[j];
                 if (digeser[t]) continue;
                 digeser[t] = 1;
+                if (pita && (f.titik[t].x <= 1 || f.titik[t].x >= 511)) continue;
                 f.titik[t].x = tengah + (f.titik[t].x - tengah) * skala;
             }
         }
     }
+    std::unordered_set<uint64_t> hiasan; std::vector<uint8_t> latar;
     std::vector<std::pair<float, float>> lebar2; std::vector<uint32_t> guntingan;
 
     void tulisReg(uint32_t r, uint64_t v)

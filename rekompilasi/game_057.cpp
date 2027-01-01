@@ -1,96 +1,1569 @@
 #include "rekompilasi.h"
 namespace m_game {
-void sub_0094E660_0x94e660(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00958700_0x958700(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00987320_0x987320(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00987360_0x987360(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_009876A0_0x9876a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00987730_0x987730(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_009B41B0_0x9b41b0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_009DCBD0_0x9dcbd0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_009DD2E0_0x9dd2e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_009DD500_0x9dd500(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00A70130_0xa70130(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00AF67D0_0xaf67d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00AF70A0_0xaf70a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B009A0_0xb009a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B00BA0_0xb00ba0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B166A0_0xb166a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B171A0_0xb171a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B17320_0xb17320(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B175B0_0xb175b0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B177A0_0xb177a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B17B70_0xb17b70(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B182D0_0xb182d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B18730_0xb18730(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B19FE0_0xb19fe0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1A0F0_0xb1a0f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1A460_0xb1a460(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1A7E0_0xb1a7e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1B27C_0xb1b27c(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1BBA0_0xb1bba0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1BEA0_0xb1bea0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1C934_0xb1c934(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1C980_0xb1c980(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1C9D0_0xb1c9d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1CB80_0xb1cb80(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1D510_0xb1d510(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1D930_0xb1d930(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1E0C0_0xb1e0c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1E890_0xb1e890(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1EC60_0xb1ec60(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1EDD0_0xb1edd0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1EF80_0xb1ef80(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1F050_0xb1f050(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1F0D4_0xb1f0d4(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1F5C8_0xb1f5c8(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B1F8E0_0xb1f8e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B286F0_0xb286f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B2C360_0xb2c360(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B2C450_0xb2c450(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B2CCE0_0xb2cce0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B2CF30_0xb2cf30(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B2D4D0_0xb2d4d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B33890_0xb33890(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B33E80_0xb33e80(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B4FC30_0xb4fc30(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B73790_0xb73790(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B73B20_0xb73b20(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B740C0_0xb740c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B7C310_0xb7c310(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B868E0_0xb868e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B869B0_0xb869b0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B869E0_0xb869e0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B9E660_0xb9e660(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B9E7B0_0xb9e7b0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00B9EB00_0xb9eb00(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00BC0480_0xbc0480(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00BC0490_0xbc0490(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00BC04A0_0xbc04a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00BC11D0_0xbc11d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00BCAD70_0xbcad70(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0094E660_0x94e660(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00958700_0x958700(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00987320_0x987320(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_009876A0_0x9876a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00987730_0x987730(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_009B41B0_0x9b41b0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_009DCBD0_0x9dcbd0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_009DD500_0x9dd500(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00A70130_0xa70130(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00AF67D0_0xaf67d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00AF70A0_0xaf70a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B009A0_0xb009a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B00BA0_0xb00ba0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B13FE0_0xb13fe0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B14EA0_0xb14ea0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B150A0_0xb150a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B154C0_0xb154c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B15850_0xb15850(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B15C60_0xb15c60(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B16000_0xb16000(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B161C0_0xb161c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B16560_0xb16560(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B166A0_0xb166a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B16BB4_0xb16bb4(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B171A0_0xb171a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B17320_0xb17320(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B175B0_0xb175b0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B177A0_0xb177a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B17B70_0xb17b70(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B182D0_0xb182d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B18730_0xb18730(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B19FE0_0xb19fe0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1A0F0_0xb1a0f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1A460_0xb1a460(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1A7E0_0xb1a7e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1B27C_0xb1b27c(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1BBA0_0xb1bba0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1BEA0_0xb1bea0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1C934_0xb1c934(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1C980_0xb1c980(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1C9D0_0xb1c9d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1EDD0_0xb1edd0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1EF80_0xb1ef80(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1F0D4_0xb1f0d4(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1F5C8_0xb1f5c8(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B1F8E0_0xb1f8e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B286F0_0xb286f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B2C360_0xb2c360(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B2C450_0xb2c450(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B2CCE0_0xb2cce0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B2CF30_0xb2cf30(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B2D4D0_0xb2d4d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B33890_0xb33890(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B33E80_0xb33e80(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B4FC30_0xb4fc30(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B73790_0xb73790(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B73B20_0xb73b20(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B740C0_0xb740c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B7C310_0xb7c310(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B868E0_0xb868e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B869B0_0xb869b0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B869E0_0xb869e0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B9E660_0xb9e660(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B9E7B0_0xb9e7b0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00B9EB00_0xb9eb00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00BC0480_0xbc0480(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00BC0490_0xbc0490(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00BC04A0_0xbc04a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00BC11D0_0xbc11d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00BCAD70_0xbcad70(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
 namespace m_main {
-void sub_001A62C0_0x1a62c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001A62D0_0x1a62d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001AB0F0_0x1ab0f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF0A0_0x1ff0a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF2F0_0x1ff2f0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF4C0_0x1ff4c0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF730_0x1ff730(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FF920_0x1ff920(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FFA50_0x1ffa50(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_001FFAC0_0x1ffac0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00200350_0x200350(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00201750_0x201750(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0026F4D0_0x26f4d0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0026F520_0x26f520(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_00279980_0x279980(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
-void sub_0027B8A0_0x27b8a0(uint8_t* PS2_RESTRICT, R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A0C60_0x1a0c60(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A62C0_0x1a62c0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001A62D0_0x1a62d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001AB0F0_0x1ab0f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FF0A0_0x1ff0a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FF2F0_0x1ff2f0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FF730_0x1ff730(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FF920_0x1ff920(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FFA50_0x1ffa50(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_001FFAC0_0x1ffac0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00200350_0x200350(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00201750_0x201750(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0026F4D0_0x26f4d0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0026F520_0x26f520(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00270120_0x270120(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_00279980_0x279980(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
+void sub_0027B8A0_0x27b8a0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
 namespace m_game {
-void sub_00B16BB4_0xb16bb4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb16bb4u, 0)) switch (ctx->pc) {
+void sub_00B163E0_0xb163e0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb163e0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb163e8u: goto label_b163e8;
+case 0xb163f8u: goto label_b163f8;
+case 0xb16400u: goto label_b16400;
+case 0xb16404u: goto label_b16404;
+case 0xb1640cu: goto label_b1640c;
+case 0xb1641cu: goto label_b1641c;
+case 0xb16424u: goto label_b16424;
+case 0xb16428u: goto label_b16428;
+case 0xb1642cu: goto label_b1642c;
+case 0xb16430u: goto label_b16430;
+case 0xb16444u: goto label_b16444;
+case 0xb16450u: goto label_b16450;
+case 0xb16458u: goto label_b16458;
+case 0xb16464u: goto label_b16464;
+case 0xb16470u: goto label_b16470;
+case 0xb1647cu: goto label_b1647c;
+case 0xb16484u: goto label_b16484;
+default: break;
+}
+label_b163e0:
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+label_b163e8:
+WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
+WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
+SET_GPR_U32(ctx, 31, 0xB163F8u);
+WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB163F8u);
+label_b163f8:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+label_b16400:
+SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+label_b16404:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 4)));
+WRITE8(ADD32(GPR_U32(ctx, 3), 44), (uint8_t)GPR_U32(ctx, 5));
+label_b1640c:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 4)));
+WRITE8(ADD32(GPR_U32(ctx, 3), 45), (uint8_t)GPR_U32(ctx, 0));
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+label_b1641c:
+WRITE32(ADD32(GPR_U32(ctx, 3), 228), GPR_U32(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+label_b16424:
+ctx->pc = 0xb16424u;
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+label_b16428:
+label_b1642c:
+if (ctx->pc == 0xB1642Cu) {
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+goto label_b16430;
+}
+SET_GPR_U32(ctx, 31, 0xB16430u);
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+PS2_PANGGIL(0x1A0C60u, m_main::sub_001A0C60_0x1a0c60, 0xB16430u);
+label_b16430:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_U32(ctx, 31, 0xB16444u);
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x1A62D0u, m_main::sub_001A62D0_0x1a62d0, 0xB16444u);
+label_b16444:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+label_b16450:
+SET_GPR_U32(ctx, 31, 0xB16458u);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+PS2_PANGGIL(0x1A62C0u, m_main::sub_001A62C0_0x1a62c0, 0xB16458u);
+label_b16458:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
+SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 4294964391)));
+SET_GPR_U64(ctx, 1, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)(int64_t)(int32_t)39) ? 1 : 0);
+label_b16464:
+{
+const bool branch_taken_0xb16464 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16464) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)199 << 16));
+label_b16470:
+SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294964592));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
+label_b1647c:
+ctx->pc = 0xb1647cu;
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+label_b16484:
+if (ctx->pc == 0xB16484u) {
+goto label_fallthrough_0xb16480;
+}
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 2);
+PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
+}
+label_fallthrough_0xb16480:
+ctx->pc = 0xB16488u;
+}
+void sub_00B16488_0xb16488(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16488u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16490u: goto label_b16490;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16490u);
+PS2_PANGGIL(0xB161C0u, sub_00B161C0_0xb161c0, 0xB16490u);
+label_b16490:
+{
+const bool branch_taken_0xb16490 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+if (branch_taken_0xb16490) {
+PS2_LOMPAT(0xb1656cu, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16498u;
+}
+void sub_00B16498_0xb16498(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16498u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb164a0u: goto label_b164a0;
+case 0xb164a8u: goto label_b164a8;
+case 0xb164b0u: goto label_b164b0;
+case 0xb164bcu: goto label_b164bc;
+case 0xb164e0u: goto label_b164e0;
+case 0xb164f4u: goto label_b164f4;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB164A0u);
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB164A0u);
+label_b164a0:
+SET_GPR_U32(ctx, 31, 0xB164A8u);
+SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0xBC0490u, sub_00BC0490_0xbc0490, 0xB164A8u);
+label_b164a8:
+SET_GPR_U32(ctx, 31, 0xB164B0u);
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB164B0u);
+label_b164b0:
+SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_U32(ctx, 31, 0xB164BCu);
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+PS2_PANGGIL(0x9876A0u, sub_009876A0_0x9876a0, 0xB164BCu);
+label_b164bc:
+SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)200 << 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 130));
+WRITE16(ADD32(GPR_U32(ctx, 5), 38), (uint16_t)GPR_U32(ctx, 2));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0xC7F4ACu));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_U32(ctx, 31, 0xB164E0u);
+WRITE8(ADD32(GPR_U32(ctx, 2), 45), (uint8_t)GPR_U32(ctx, 3));
+PS2_PANGGIL(0xB7C310u, sub_00B7C310_0xb7c310, 0xB164E0u);
+label_b164e0:
+SET_GPR_U64(ctx, 5, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_U32(ctx, 31, 0xB164F4u);
+SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB164F4u);
+label_b164f4:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 225));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
+WRITE8(ADD32(GPR_U32(ctx, 2), 22), (uint8_t)GPR_U32(ctx, 4));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+{
+const bool branch_taken_0xb16508 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
+if (branch_taken_0xb16508) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16510u;
+}
+void sub_00B16510_0xb16510(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16510u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16518u: goto label_b16518;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16518u);
+PS2_PANGGIL(0xB16000u, sub_00B16000_0xb16000, 0xB16518u);
+label_b16518:
+{
+const bool branch_taken_0xb16518 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16518) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16520u;
+}
+void sub_00B16520_0xb16520(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16520u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16528u: goto label_b16528;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16528u);
+PS2_PANGGIL(0xB15C60u, sub_00B15C60_0xb15c60, 0xB16528u);
+label_b16528:
+{
+const bool branch_taken_0xb16528 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16528) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16530u;
+}
+void sub_00B16530_0xb16530(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16530u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16538u: goto label_b16538;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16538u);
+PS2_PANGGIL(0xB15850u, sub_00B15850_0xb15850, 0xB16538u);
+label_b16538:
+{
+const bool branch_taken_0xb16538 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16538) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16540u;
+}
+void sub_00B16540_0xb16540(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16540u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16548u: goto label_b16548;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16548u);
+PS2_PANGGIL(0xB154C0u, sub_00B154C0_0xb154c0, 0xB16548u);
+label_b16548:
+{
+const bool branch_taken_0xb16548 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16548) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16550u;
+}
+void sub_00B16550_0xb16550(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16550u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16558u: goto label_b16558;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16558u);
+PS2_PANGGIL(0xB150A0u, sub_00B150A0_0xb150a0, 0xB16558u);
+label_b16558:
+{
+const bool branch_taken_0xb16558 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16558) {
+PS2_LOMPAT(0xb16568u, sub_00B16560_0xb16560);
+}
+}
+ctx->pc = 0xB16560u;
+}
+void sub_00B16560_0xb16560(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16560u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16568u: goto label_b16568;
+case 0xb1656cu: goto label_b1656c;
+case 0xb16574u: goto label_b16574;
+case 0xb16584u: goto label_b16584;
+case 0xb165a4u: goto label_b165a4;
+case 0xb165acu: goto label_b165ac;
+default: break;
+}
+SET_GPR_U32(ctx, 31, 0xB16568u);
+PS2_PANGGIL(0xB14EA0u, sub_00B14EA0_0xb14ea0, 0xB16568u);
+label_b16568:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+label_b1656c:
+SET_GPR_U32(ctx, 31, 0xB16574u);
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+PS2_PANGGIL(0x1FF0A0u, m_main::sub_001FF0A0_0x1ff0a0, 0xB16574u);
+label_b16574:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_U32(ctx, 31, 0xB16584u);
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+PS2_PANGGIL(0x1AB0F0u, m_main::sub_001AB0F0_0x1ab0f0, 0xB16584u);
+label_b16584:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 7));
+SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0xC7F4A6u));
+{
+const bool branch_taken_0xb16590 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16590) {
+goto label_b165a4;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+SET_GPR_U32(ctx, 31, 0xB165A4u);
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x26F520u, m_main::sub_0026F520_0x26f520, 0xB165A4u);
+label_b165a4:
+SET_GPR_U32(ctx, 31, 0xB165ACu);
+PS2_PANGGIL(0xB13FE0u, sub_00B13FE0_0xb13fe0, 0xB165ACu);
+label_b165ac:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 32)));
+SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
+SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0xB165C0u;
+}
+void sub_00B165C0_0xb165c0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
+PS2_LOMPAT(0x270120u, m_main::sub_00270120_0x270120);
+ctx->pc = 0xb165e0u;
+}
+void sub_00B165E0_0xb165e0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
+PS2_LOMPAT(0x270120u, m_main::sub_00270120_0x270120);
+ctx->pc = 0xb16600u;
+}
+void sub_00B16600_0xb16600(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16600u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb1663cu: goto label_b1663c;
+case 0xb16654u: goto label_b16654;
+case 0xb1666cu: goto label_b1666c;
+case 0xb16674u: goto label_b16674;
+case 0xb16688u: goto label_b16688;
+default: break;
+}
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
+{
+const bool branch_taken_0xb16608 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 3));
+WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+if (branch_taken_0xb16608) {
+goto label_b16674;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
+{
+const bool branch_taken_0xb16614 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16614) {
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+goto label_b1665c;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+{
+const bool branch_taken_0xb16620 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16620) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+goto label_b16644;
+}
+}
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_U32(ctx, 31, 0xB1663Cu);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
+PS2_PANGGIL(0x270120u, m_main::sub_00270120_0x270120, 0xB1663Cu);
+label_b1663c:
+{
+const bool branch_taken_0xb1663c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+if (branch_taken_0xb1663c) {
+goto label_b1668c;
+}
+}
+label_b16644:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_U32(ctx, 31, 0xB16654u);
+SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0x270120u, m_main::sub_00270120_0x270120, 0xB16654u);
+label_b16654:
+{
+const bool branch_taken_0xb16654 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16654) {
+goto label_b16688;
+}
+}
+label_b1665c:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_U32(ctx, 31, 0xB1666Cu);
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+PS2_PANGGIL(0x270120u, m_main::sub_00270120_0x270120, 0xB1666Cu);
+label_b1666c:
+{
+const bool branch_taken_0xb1666c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb1666c) {
+goto label_b16688;
+}
+}
+label_b16674:
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+SET_GPR_U32(ctx, 31, 0xB16688u);
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+PS2_PANGGIL(0x270120u, m_main::sub_00270120_0x270120, 0xB16688u);
+label_b16688:
+SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+label_b1668c:
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 31);
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
+ctx->pc = jumpTarget;
+return;
+}
+ctx->pc = 0xb166a0u;
+}
+void sub_00B166A0_0xb166a0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb166a0u, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb166c0u: goto label_b166c0;
+case 0xb166d8u: goto label_b166d8;
+case 0xb166ecu: goto label_b166ec;
+case 0xb166f4u: goto label_b166f4;
+case 0xb166fcu: goto label_b166fc;
+case 0xb16700u: goto label_b16700;
+case 0xb16708u: goto label_b16708;
+case 0xb1670cu: goto label_b1670c;
+case 0xb16710u: goto label_b16710;
+case 0xb16714u: goto label_b16714;
+case 0xb16768u: goto label_b16768;
+case 0xb1676cu: goto label_b1676c;
+case 0xb16770u: goto label_b16770;
+case 0xb16774u: goto label_b16774;
+case 0xb16778u: goto label_b16778;
+case 0xb1677cu: goto label_b1677c;
+case 0xb16780u: goto label_b16780;
+case 0xb16784u: goto label_b16784;
+case 0xb16794u: goto label_b16794;
+case 0xb167d0u: goto label_b167d0;
+case 0xb167d8u: goto label_b167d8;
+case 0xb167dcu: goto label_b167dc;
+case 0xb167e4u: goto label_b167e4;
+case 0xb167e8u: goto label_b167e8;
+case 0xb167f0u: goto label_b167f0;
+case 0xb167f8u: goto label_b167f8;
+case 0xb1684cu: goto label_b1684c;
+case 0xb16850u: goto label_b16850;
+case 0xb16854u: goto label_b16854;
+case 0xb1685cu: goto label_b1685c;
+case 0xb16864u: goto label_b16864;
+case 0xb16894u: goto label_b16894;
+case 0xb16898u: goto label_b16898;
+case 0xb168a0u: goto label_b168a0;
+case 0xb168b8u: goto label_b168b8;
+case 0xb168c0u: goto label_b168c0;
+case 0xb168c4u: goto label_b168c4;
+case 0xb168c8u: goto label_b168c8;
+case 0xb168d0u: goto label_b168d0;
+case 0xb168d8u: goto label_b168d8;
+case 0xb168dcu: goto label_b168dc;
+case 0xb168e0u: goto label_b168e0;
+case 0xb16930u: goto label_b16930;
+case 0xb16938u: goto label_b16938;
+case 0xb1693cu: goto label_b1693c;
+case 0xb16944u: goto label_b16944;
+case 0xb16948u: goto label_b16948;
+case 0xb1694cu: goto label_b1694c;
+case 0xb16950u: goto label_b16950;
+case 0xb16960u: goto label_b16960;
+case 0xb16968u: goto label_b16968;
+case 0xb1696cu: goto label_b1696c;
+case 0xb16974u: goto label_b16974;
+case 0xb16978u: goto label_b16978;
+case 0xb16990u: goto label_b16990;
+case 0xb1699cu: goto label_b1699c;
+case 0xb169a0u: goto label_b169a0;
+case 0xb169a4u: goto label_b169a4;
+case 0xb169a8u: goto label_b169a8;
+case 0xb169b0u: goto label_b169b0;
+case 0xb169c0u: goto label_b169c0;
+case 0xb169c8u: goto label_b169c8;
+case 0xb169ccu: goto label_b169cc;
+case 0xb169d4u: goto label_b169d4;
+case 0xb169dcu: goto label_b169dc;
+case 0xb169e4u: goto label_b169e4;
+case 0xb169fcu: goto label_b169fc;
+case 0xb16a18u: goto label_b16a18;
+case 0xb16a20u: goto label_b16a20;
+case 0xb16a24u: goto label_b16a24;
+case 0xb16a28u: goto label_b16a28;
+case 0xb16a2cu: goto label_b16a2c;
+case 0xb16a34u: goto label_b16a34;
+case 0xb16a40u: goto label_b16a40;
+case 0xb16a48u: goto label_b16a48;
+case 0xb16a50u: goto label_b16a50;
+case 0xb16a64u: goto label_b16a64;
+case 0xb16a68u: goto label_b16a68;
+case 0xb16a70u: goto label_b16a70;
+case 0xb16a74u: goto label_b16a74;
+case 0xb16a78u: goto label_b16a78;
+case 0xb16a7cu: goto label_b16a7c;
+case 0xb16a84u: goto label_b16a84;
+case 0xb16a90u: goto label_b16a90;
+case 0xb16a98u: goto label_b16a98;
+case 0xb16aa4u: goto label_b16aa4;
+case 0xb16aa8u: goto label_b16aa8;
+case 0xb16ab0u: goto label_b16ab0;
+case 0xb16ab8u: goto label_b16ab8;
+case 0xb16abcu: goto label_b16abc;
+case 0xb16ac0u: goto label_b16ac0;
+case 0xb16ac4u: goto label_b16ac4;
+case 0xb16ad0u: goto label_b16ad0;
+case 0xb16ad8u: goto label_b16ad8;
+case 0xb16ae0u: goto label_b16ae0;
+case 0xb16ae4u: goto label_b16ae4;
+case 0xb16ae8u: goto label_b16ae8;
+default: break;
+}
+label_b166a0:
+SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967232));
+WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
+WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
+SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+SET_GPR_U32(ctx, 31, 0xB166C0u);
+WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
+PS2_PANGGIL(0x9B41B0u, sub_009B41B0_0x9b41b0, 0xB166C0u);
+label_b166c0:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
+{
+const bool branch_taken_0xb166c8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
+if (branch_taken_0xb166c8) {
+goto label_b166fc;
+}
+}
+SET_GPR_U32(ctx, 31, 0xB166D8u);
+PS2_PANGGIL(0xBC04A0u, sub_00BC04A0_0xbc04a0, 0xB166D8u);
+label_b166d8:
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
+{
+const bool branch_taken_0xb166dc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
+if (branch_taken_0xb166dc) {
+goto label_b166fc;
+}
+}
+SET_GPR_U32(ctx, 31, 0xB166ECu);
+PS2_PANGGIL(0xBC0480u, sub_00BC0480_0xbc0480, 0xB166ECu);
+label_b166ec:
+SET_GPR_U32(ctx, 31, 0xB166F4u);
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB166F4u);
+label_b166f4:
+{
+const bool branch_taken_0xb166f4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0xb166f4) {
+ctx->pc = 0xB1670Cu;
+goto label_b1670c;
+}
+}
+label_b166fc:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
+label_b16700:
+SET_GPR_U32(ctx, 31, 0xB16708u);
+SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 4294965075)));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB16708u);
+label_b16708:
+ctx->pc = 0xb16708u;
+SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+label_b1670c:
+label_b16710:
+if (ctx->pc == 0xB16710u) {
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+goto label_b16714;
+}
+SET_GPR_U32(ctx, 31, 0xB16714u);
+SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
+PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB16714u);
+label_b16714:
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1095));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
+SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 48)));
+{
+const bool branch_taken_0xb16724 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
+if (branch_taken_0xb16724) {
+PS2_LOMPAT(0xb16c70u, sub_00B16BB4_0xb16bb4);
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1033));
+{
+const bool branch_taken_0xb16730 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16730) {
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+PS2_LOMPAT(0xb16bdcu, sub_00B16BB4_0xb16bb4);
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1167));
+{
+const bool branch_taken_0xb1673c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb1673c) {
+goto label_b16a5c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1166));
+{
+const bool branch_taken_0xb16748 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16748) {
+goto label_b16a5c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 908));
+{
+const bool branch_taken_0xb16754 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16754) {
+goto label_b16a5c;
+}
+}
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1161));
+{
+const bool branch_taken_0xb16760 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16760) {
+ctx->pc = 0xB1677Cu;
+goto label_b1677c;
+}
+}
+label_b16768:
+ctx->pc = 0xb16768u;
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 447));
+label_b1676c:
+label_b16770:
+if (ctx->pc == 0xB16770u) {
+ctx->pc = 0xB16774u;
+goto label_b16774;
+}
+{
+const bool branch_taken_0xb1676c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb1676c) {
+ctx->pc = 0xB1677Cu;
+goto label_b1677c;
+}
+}
+ctx->pc = 0xB16774u;
+label_b16774:
+label_b16778:
+if (ctx->pc == 0xB16778u) {
+ctx->pc = 0xB1677Cu;
+goto label_b1677c;
+}
+{
+const bool branch_taken_0xb16774 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16774) {
+PS2_LOMPAT(0xb16c88u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB1677Cu;
+label_b1677c:
+label_b16780:
+if (ctx->pc == 0xB16780u) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+goto label_b16784;
+}
+SET_GPR_U32(ctx, 31, 0xB16784u);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+PS2_PANGGIL(0x9B41B0u, sub_009B41B0_0x9b41b0, 0xB16784u);
+label_b16784:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
+{
+const bool branch_taken_0xb1678c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb1678c) {
+PS2_LOMPAT(0xb16c90u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16794:
+SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
+SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 224)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 224)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 232)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+{ uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 232)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+ctx->f[2] = FPU_SUB_S(ctx->f[3], ctx->f[2]);
+ctx->f[0] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
+{ int32_t tmp = FPU_CVT_W_S(ctx->f[2]); std::memcpy(&ctx->f[1], &tmp, sizeof(tmp)); }
+{ int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[0], &tmp, sizeof(tmp)); }
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[1], sizeof(bits)); SET_GPR_U32(ctx, 2, bits); }
+{ uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+{ int64_t result = (int64_t)GPR_S32(ctx, 2) * (int64_t)GPR_S32(ctx, 2); ctx->lo = (uint64_t)(int64_t)(int32_t)result; ctx->hi = (uint64_t)(int64_t)(int32_t)(result >> 32); SET_GPR_S32(ctx, 2, (int32_t)result); }
+{ uint64_t acc = Ps2HiLoToU64(ctx->hi, ctx->lo); uint64_t prod = (uint64_t)GPR_U32(ctx, 3) * (uint64_t)GPR_U32(ctx, 3); uint64_t result = acc + prod; ctx->lo = Ps2SignExt32ToU64((uint32_t)result); ctx->hi = Ps2SignExt32ToU64((uint32_t)(result >> 32)); SET_GPR_S32(ctx, 3, (int32_t)result); }
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)9 << 16));
+label_b167d0:
+ctx->pc = 0xb167d0u;
+SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 3) < (int64_t)GPR_S64(ctx, 2)) ? 1 : 0);
+label_b167d8:
+if (ctx->pc == 0xB167D8u) {
+SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+goto label_b167dc;
+}
+{
+const bool branch_taken_0xb167d4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
+if (branch_taken_0xb167d4) {
+SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
+goto label_b167f0;
+}
+}
+label_b167dc:
+SET_GPR_U32(ctx, 31, 0xB167E4u);
+PS2_PANGGIL(0x9876A0u, sub_009876A0_0x9876a0, 0xB167E4u);
+label_b167e4:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+label_b167e8:
+{
+const bool branch_taken_0xb167e8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 3), 44), (uint16_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb167e8) {
+goto label_b16800;
+}
+}
+label_b167f0:
+SET_GPR_U32(ctx, 31, 0xB167F8u);
+PS2_PANGGIL(0x9876A0u, sub_009876A0_0x9876a0, 0xB167F8u);
+label_b167f8:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+WRITE16(ADD32(GPR_U32(ctx, 3), 44), (uint16_t)GPR_U32(ctx, 2));
+label_b16800:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 57));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 19));
+WRITE8(ADD32(GPR_U32(ctx, 3), 76), (uint8_t)GPR_U32(ctx, 5));
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16818 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16818) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+goto label_b16a50;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 58));
+{
+const bool branch_taken_0xb16824 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16824) {
+goto label_b16a40;
+}
+}
+{
+const bool branch_taken_0xb1682c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
+if (branch_taken_0xb1682c) {
+goto label_b16a40;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 48));
+{
+const bool branch_taken_0xb16838 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16838) {
+goto label_b16a40;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 18));
+{
+const bool branch_taken_0xb16844 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16844) {
+goto label_b16a40;
+}
+}
+label_b1684c:
+ctx->pc = 0xb1684cu;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 13));
+label_b16850:
+label_b16854:
+if (ctx->pc == 0xB16854u) {
+goto label_b16858;
+}
+{
+const bool branch_taken_0xb16850 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16850) {
+goto label_b16a40;
+}
+}
+label_b16858:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
+label_b1685c:
+{
+const bool branch_taken_0xb1685c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb1685c) {
+goto label_b16a40;
+}
+}
+label_b16864:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 85));
+{
+const bool branch_taken_0xb16868 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16868) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 84));
+{
+const bool branch_taken_0xb16874 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16874) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 83));
+{
+const bool branch_taken_0xb16880 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16880) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 80));
+{
+const bool branch_taken_0xb1688c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb1688c) {
+goto label_b16a30;
+}
+}
+label_b16894:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 79));
+label_b16898:
+{
+const bool branch_taken_0xb16898 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16898) {
+goto label_b16a30;
+}
+}
+label_b168a0:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 78));
+{
+const bool branch_taken_0xb168a4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168a4) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 47));
+{
+const bool branch_taken_0xb168b0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168b0) {
+goto label_b16a30;
+}
+}
+label_b168b8:
+ctx->pc = 0xb168b8u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 46));
+label_b168c0:
+if (ctx->pc == 0xB168C0u) {
+goto label_b168c4;
+}
+{
+const bool branch_taken_0xb168bc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168bc) {
+goto label_b16a30;
+}
+}
+label_b168c4:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+label_b168c8:
+{
+const bool branch_taken_0xb168c8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168c8) {
+goto label_b16a30;
+}
+}
+label_b168d0:
+ctx->pc = 0xb168d0u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 41));
+label_b168d8:
+if (ctx->pc == 0xB168D8u) {
+goto label_b168dc;
+}
+{
+const bool branch_taken_0xb168d4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168d4) {
+goto label_b16a30;
+}
+}
+label_b168dc:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 40));
+label_b168e0:
+{
+const bool branch_taken_0xb168e0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168e0) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 39));
+{
+const bool branch_taken_0xb168ec = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168ec) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 38));
+{
+const bool branch_taken_0xb168f8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb168f8) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 37));
+{
+const bool branch_taken_0xb16904 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16904) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 36));
+{
+const bool branch_taken_0xb16910 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16910) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
+{
+const bool branch_taken_0xb1691c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb1691c) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
+{
+const bool branch_taken_0xb16928 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16928) {
+goto label_b16a30;
+}
+}
+label_b16930:
+ctx->pc = 0xb16930u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 26));
+label_b16938:
+if (ctx->pc == 0xB16938u) {
+goto label_b1693c;
+}
+{
+const bool branch_taken_0xb16934 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16934) {
+goto label_b16a30;
+}
+}
+label_b1693c:
+ctx->pc = 0xb1693cu;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
+label_b16944:
+if (ctx->pc == 0xB16944u) {
+goto label_b16948;
+}
+{
+const bool branch_taken_0xb16940 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16940) {
+goto label_b16a30;
+}
+}
+label_b16948:
+ctx->pc = 0xb16948u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 23));
+label_b1694c:
+label_b16950:
+if (ctx->pc == 0xB16950u) {
+goto label_b16954;
+}
+{
+const bool branch_taken_0xb1694c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb1694c) {
+goto label_b16a30;
+}
+}
+label_b16954:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 56));
+{
+const bool branch_taken_0xb16958 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16958) {
+goto label_b16a30;
+}
+}
+label_b16960:
+ctx->pc = 0xb16960u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
+label_b16968:
+if (ctx->pc == 0xB16968u) {
+goto label_b1696c;
+}
+{
+const bool branch_taken_0xb16964 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16964) {
+goto label_b16a30;
+}
+}
+label_b1696c:
+ctx->pc = 0xb1696cu;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 21));
+label_b16974:
+if (ctx->pc == 0xB16974u) {
+goto label_b16978;
+}
+{
+const bool branch_taken_0xb16970 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16970) {
+goto label_b16a30;
+}
+}
+label_b16978:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
+{
+const bool branch_taken_0xb1697c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb1697c) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
+{
+const bool branch_taken_0xb16988 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16988) {
+goto label_b16a30;
+}
+}
+label_b16990:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
+{
+const bool branch_taken_0xb16994 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16994) {
+goto label_b16a30;
+}
+}
+label_b1699c:
+ctx->pc = 0xb1699cu;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
+label_b169a0:
+label_b169a4:
+if (ctx->pc == 0xB169A4u) {
+goto label_b169a8;
+}
+{
+const bool branch_taken_0xb169a0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169a0) {
+goto label_b16a30;
+}
+}
+label_b169a8:
+ctx->pc = 0xb169a8u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
+label_b169b0:
+if (ctx->pc == 0xB169B0u) {
+goto label_b169b4;
+}
+{
+const bool branch_taken_0xb169ac = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169ac) {
+goto label_b16a30;
+}
+}
+label_b169b4:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
+{
+const bool branch_taken_0xb169b8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169b8) {
+goto label_b16a30;
+}
+}
+label_b169c0:
+ctx->pc = 0xb169c0u;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 11));
+label_b169c8:
+if (ctx->pc == 0xB169C8u) {
+goto label_b169cc;
+}
+{
+const bool branch_taken_0xb169c4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169c4) {
+goto label_b16a30;
+}
+}
+label_b169cc:
+ctx->pc = 0xb169ccu;
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
+label_b169d4:
+if (ctx->pc == 0xB169D4u) {
+goto label_b169d8;
+}
+{
+const bool branch_taken_0xb169d0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169d0) {
+goto label_b16a30;
+}
+}
+label_b169d8:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
+label_b169dc:
+{
+const bool branch_taken_0xb169dc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169dc) {
+goto label_b16a30;
+}
+}
+label_b169e4:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
+{
+const bool branch_taken_0xb169e8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169e8) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
+{
+const bool branch_taken_0xb169f4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb169f4) {
+goto label_b16a30;
+}
+}
+label_b169fc:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
+{
+const bool branch_taken_0xb16a00 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16a00) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
+{
+const bool branch_taken_0xb16a0c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16a0c) {
+goto label_b16a30;
+}
+}
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+label_b16a18:
+{
+const bool branch_taken_0xb16a18 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
+if (branch_taken_0xb16a18) {
+goto label_b16a30;
+}
+}
+ctx->pc = 0xB16A20u;
+label_b16a20:
+label_b16a24:
+if (ctx->pc == 0xB16A24u) {
+ctx->pc = 0xB16A28u;
+goto label_b16a28;
+}
+{
+const bool branch_taken_0xb16a20 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16a20) {
+goto label_b16a30;
+}
+}
+ctx->pc = 0xB16A28u;
+label_b16a28:
+label_b16a2c:
+if (ctx->pc == 0xB16A2Cu) {
+goto label_b16a30;
+}
+{
+const bool branch_taken_0xb16a28 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16a28) {
+PS2_LOMPAT(0xb16c88u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a30:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+label_b16a34:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
+{
+const bool branch_taken_0xb16a38 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
+if (branch_taken_0xb16a38) {
+PS2_LOMPAT(0xb16c88u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a40:
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
+label_b16a48:
+{
+const bool branch_taken_0xb16a48 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
+if (branch_taken_0xb16a48) {
+PS2_LOMPAT(0xb16c88u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a50:
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
+{
+const bool branch_taken_0xb16a54 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
+if (branch_taken_0xb16a54) {
+PS2_LOMPAT(0xb16c88u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a5c:
+SET_GPR_U32(ctx, 31, 0xB16A64u);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+PS2_PANGGIL(0x9B41B0u, sub_009B41B0_0x9b41b0, 0xB16A64u);
+label_b16a64:
+SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)255);
+label_b16a68:
+ctx->pc = 0xb16a68u;
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
+label_b16a70:
+if (ctx->pc == 0xB16A70u) {
+ctx->pc = 0xB16A74u;
+goto label_b16a74;
+}
+{
+const bool branch_taken_0xb16a6c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
+if (branch_taken_0xb16a6c) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16A74u;
+label_b16a74:
+label_b16a78:
+if (ctx->pc == 0xB16A78u) {
+goto label_b16a7c;
+}
+SET_GPR_U32(ctx, 31, 0xB16A7Cu);
+PS2_PANGGIL(0xBC04A0u, sub_00BC04A0_0xbc04a0, 0xB16A7Cu);
+label_b16a7c:
+ctx->pc = 0xb16a7cu;
+SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
+label_b16a84:
+if (ctx->pc == 0xB16A84u) {
+goto label_b16a88;
+}
+{
+const bool branch_taken_0xb16a80 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 5));
+if (branch_taken_0xb16a80) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a88:
+SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+label_b16a90:
+ctx->pc = 0xb16a90u;
+SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 4294964390)));
+label_b16a98:
+if (ctx->pc == 0xB16A98u) {
+goto label_b16a9c;
+}
+{
+const bool branch_taken_0xb16a94 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
+if (branch_taken_0xb16a94) {
+PS2_LOMPAT(0xb16ff8u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16a9c:
+{
+const bool branch_taken_0xb16a9c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 5));
+if (branch_taken_0xb16a9c) {
+PS2_LOMPAT(0xb16ff8u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16aa4:
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
+label_b16aa8:
+{
+const bool branch_taken_0xb16aa8 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16aa8) {
+PS2_LOMPAT(0xb16ff8u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16ab0:
+ctx->pc = 0xb16ab0u;
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
+label_b16ab8:
+if (ctx->pc == 0xB16AB8u) {
+ctx->pc = 0xB16ABCu;
+goto label_b16abc;
+}
+{
+const bool branch_taken_0xb16ab4 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 2));
+if (branch_taken_0xb16ab4) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16ABCu;
+label_b16abc:
+label_b16ac0:
+if (ctx->pc == 0xB16AC0u) {
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
+goto label_b16ac4;
+}
+SET_GPR_U32(ctx, 31, 0xB16AC4u);
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
+PS2_PANGGIL(0xB868E0u, sub_00B868E0_0xb868e0, 0xB16AC4u);
+label_b16ac4:
+SET_GPR_U64(ctx, 1, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)(int64_t)(int32_t)6) ? 1 : 0);
+{
+const bool branch_taken_0xb16ac8 = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
+if (branch_taken_0xb16ac8) {
+PS2_LOMPAT(0xb16bb4u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16ad0:
+SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)199 << 16));
+SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
+label_b16ad8:
+SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294964752));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
+label_b16ae0:
+ctx->pc = 0xb16ae0u;
+SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
+label_b16ae4:
+label_b16ae8:
+if (ctx->pc == 0xB16AE8u) {
+goto label_fallthrough_0xb16ae4;
+}
+{
+const uint32_t jumpTarget = GPR_U32(ctx, 2);
+PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
+}
+label_fallthrough_0xb16ae4:
+ctx->pc = 0xB16AECu;
+}
+void sub_00B16AEC_0xb16aec(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 76));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16afc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16afc) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+goto label_b16b0c;
+}
+}
+{
+const bool branch_taken_0xb16b04 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b04) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16b0c:
+{
+const bool branch_taken_0xb16b0c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b0c) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16B14u;
+}
+void sub_00B16B14_0xb16b14(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 76));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16b24 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16b24) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
+goto label_b16b34;
+}
+}
+{
+const bool branch_taken_0xb16b2c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b2c) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16b34:
+{
+const bool branch_taken_0xb16b34 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b34) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16B3Cu;
+}
+void sub_00B16B3C_0xb16b3c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 76));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16b4c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16b4c) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
+goto label_b16b5c;
+}
+}
+{
+const bool branch_taken_0xb16b54 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b54) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16b5c:
+{
+const bool branch_taken_0xb16b5c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b5c) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16B64u;
+}
+void sub_00B16B64_0xb16b64(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 76));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16b74 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16b74) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
+goto label_b16b84;
+}
+}
+{
+const bool branch_taken_0xb16b7c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b7c) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16b84:
+{
+const bool branch_taken_0xb16b84 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16b84) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16B8Cu;
+}
+void sub_00B16B8C_0xb16b8c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16b8cu, 0)) switch (ps2Lanjut(ctx->pc)) {
+case 0xb16bacu: goto label_b16bac;
+default: break;
+}
+SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
+SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 76));
+SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
+{
+const bool branch_taken_0xb16b9c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
+if (branch_taken_0xb16b9c) {
+SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 11));
+goto label_b16bac;
+}
+}
+{
+const bool branch_taken_0xb16ba4 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16ba4) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+label_b16bac:
+{
+const bool branch_taken_0xb16bac = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
+WRITE8(ADD32(GPR_U32(ctx, 4), 0), (uint8_t)GPR_U32(ctx, 2));
+if (branch_taken_0xb16bac) {
+PS2_LOMPAT(0xb170f0u, sub_00B16BB4_0xb16bb4);
+}
+}
+ctx->pc = 0xB16BB4u;
+}
+void sub_00B16BB4_0xb16bb4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb16bb4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb16bdcu: goto label_b16bdc;
 case 0xb16c00u: goto label_b16c00;
 case 0xb16c24u: goto label_b16c24;
@@ -992,8 +2465,8 @@ return;
 }
 ctx->pc = 0xb171a0u;
 }
-void sub_00B171A0_0xb171a0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb171a0u, 0)) switch (ctx->pc) {
+void sub_00B171A0_0xb171a0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb171a0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb171c0u: goto label_b171c0;
 case 0xb171f0u: goto label_b171f0;
 case 0xb17214u: goto label_b17214;
@@ -1197,8 +2670,8 @@ return;
 }
 ctx->pc = 0xb17320u;
 }
-void sub_00B17320_0xb17320(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb17320u, 0)) switch (ctx->pc) {
+void sub_00B17320_0xb17320(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb17320u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb17340u: goto label_b17340;
 case 0xb17370u: goto label_b17370;
 case 0xb17394u: goto label_b17394;
@@ -1535,8 +3008,8 @@ return;
 }
 ctx->pc = 0xb175b0u;
 }
-void sub_00B175B0_0xb175b0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb175b0u, 0)) switch (ctx->pc) {
+void sub_00B175B0_0xb175b0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb175b0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb175d8u: goto label_b175d8;
 case 0xb17644u: goto label_b17644;
 case 0xb1764cu: goto label_b1764c;
@@ -1826,8 +3299,8 @@ return;
 }
 ctx->pc = 0xB177A0u;
 }
-void sub_00B177A0_0xb177a0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb177a0u, 0)) switch (ctx->pc) {
+void sub_00B177A0_0xb177a0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb177a0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb177c0u: goto label_b177c0;
 case 0xb177d8u: goto label_b177d8;
 case 0xb177ecu: goto label_b177ec;
@@ -2332,8 +3805,8 @@ return;
 }
 ctx->pc = 0xb17b70u;
 }
-void sub_00B17B70_0xb17b70(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb17b70u, 0)) switch (ctx->pc) {
+void sub_00B17B70_0xb17b70(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb17b70u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb17b98u: goto label_b17b98;
 case 0xb17d6cu: goto label_b17d6c;
 case 0xb17d7cu: goto label_b17d7c;
@@ -3393,8 +4866,8 @@ return;
 }
 ctx->pc = 0xB182D0u;
 }
-void sub_00B182D0_0xb182d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb182d0u, 0)) switch (ctx->pc) {
+void sub_00B182D0_0xb182d0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb182d0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb182e8u: goto label_b182e8;
 case 0xb182fcu: goto label_b182fc;
 case 0xb18334u: goto label_b18334;
@@ -3955,8 +5428,8 @@ return;
 }
 ctx->pc = 0xb18730u;
 }
-void sub_00B18730_0xb18730(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb18730u, 0)) switch (ctx->pc) {
+void sub_00B18730_0xb18730(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb18730u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb18758u: goto label_b18758;
 case 0xb18764u: goto label_b18764;
 case 0xb18770u: goto label_b18770;
@@ -7540,8 +9013,8 @@ return;
 }
 ctx->pc = 0xb19fe0u;
 }
-void sub_00B19FE0_0xb19fe0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb19fe0u, 0)) switch (ctx->pc) {
+void sub_00B19FE0_0xb19fe0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb19fe0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1a004u: goto label_b1a004;
 case 0xb1a034u: goto label_b1a034;
 case 0xb1a050u: goto label_b1a050;
@@ -7717,8 +9190,8 @@ return;
 }
 ctx->pc = 0xb1a0f0u;
 }
-void sub_00B1A0F0_0xb1a0f0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1a0f0u, 0)) switch (ctx->pc) {
+void sub_00B1A0F0_0xb1a0f0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1a0f0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1a11cu: goto label_b1a11c;
 case 0xb1a138u: goto label_b1a138;
 case 0xb1a140u: goto label_b1a140;
@@ -8235,8 +9708,8 @@ return;
 }
 ctx->pc = 0xB1A460u;
 }
-void sub_00B1A460_0xb1a460(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1a460u, 0)) switch (ctx->pc) {
+void sub_00B1A460_0xb1a460(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1a460u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1a474u: goto label_b1a474;
 case 0xb1a48cu: goto label_b1a48c;
 case 0xb1a49cu: goto label_b1a49c;
@@ -8962,8 +10435,8 @@ return;
 }
 ctx->pc = 0xB1A7E0u;
 }
-void sub_00B1A7E0_0xb1a7e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1a7e0u, 0)) switch (ctx->pc) {
+void sub_00B1A7E0_0xb1a7e0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1a7e0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1a804u: goto label_b1a804;
 case 0xb1a820u: goto label_b1a820;
 case 0xb1a824u: goto label_b1a824;
@@ -10647,7 +12120,7 @@ PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 }
 ctx->pc = 0xB1B22Cu;
 }
-void sub_00B1B22C_0xb1b22c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00B1B22C_0xb1b22c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 {
 const bool branch_taken_0xb1b22c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
 SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 0), 78));
@@ -10657,7 +12130,7 @@ PS2_LOMPAT(0xb1b280u, sub_00B1B27C_0xb1b27c);
 }
 ctx->pc = 0xB1B234u;
 }
-void sub_00B1B234_0xb1b234(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00B1B234_0xb1b234(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 {
 const bool branch_taken_0xb1b234 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
 SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 0), 79));
@@ -10667,7 +12140,7 @@ PS2_LOMPAT(0xb1b280u, sub_00B1B27C_0xb1b27c);
 }
 ctx->pc = 0xB1B23Cu;
 }
-void sub_00B1B23C_0xb1b23c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+void sub_00B1B23C_0xb1b23c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 {
 const bool branch_taken_0xb1b23c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
 SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 0), 80));
@@ -10677,8 +12150,8 @@ PS2_LOMPAT(0xb1b280u, sub_00B1B27C_0xb1b27c);
 }
 ctx->pc = 0xB1B244u;
 }
-void sub_00B1B244_0xb1b244(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1b244u, 0)) switch (ctx->pc) {
+void sub_00B1B244_0xb1b244(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1b244u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1b250u: goto label_b1b250;
 default: break;
 }
@@ -10698,8 +12171,8 @@ PS2_LOMPAT(0xb1b280u, sub_00B1B27C_0xb1b27c);
 }
 ctx->pc = 0xB1B260u;
 }
-void sub_00B1B260_0xb1b260(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1b260u, 0)) switch (ctx->pc) {
+void sub_00B1B260_0xb1b260(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1b260u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1b26cu: goto label_b1b26c;
 default: break;
 }
@@ -10719,8 +12192,8 @@ PS2_LOMPAT(0xb1b280u, sub_00B1B27C_0xb1b27c);
 }
 ctx->pc = 0xB1B27Cu;
 }
-void sub_00B1B27C_0xb1b27c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1b27cu, 0)) switch (ctx->pc) {
+void sub_00B1B27C_0xb1b27c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1b27cu, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1b280u: goto label_b1b280;
 case 0xb1b29cu: goto label_b1b29c;
 case 0xb1b2e4u: goto label_b1b2e4;
@@ -12185,8 +13658,8 @@ return;
 }
 ctx->pc = 0xb1bba0u;
 }
-void sub_00B1BBA0_0xb1bba0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1bba0u, 0)) switch (ctx->pc) {
+void sub_00B1BBA0_0xb1bba0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1bba0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1bbc0u: goto label_b1bbc0;
 case 0xb1bbccu: goto label_b1bbcc;
 case 0xb1bbe4u: goto label_b1bbe4;
@@ -12646,8 +14119,8 @@ return;
 }
 ctx->pc = 0xb1bea0u;
 }
-void sub_00B1BEA0_0xb1bea0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1bea0u, 0)) switch (ctx->pc) {
+void sub_00B1BEA0_0xb1bea0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1bea0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1beacu: goto label_b1beac;
 case 0xb1beb4u: goto label_b1beb4;
 case 0xb1bebcu: goto label_b1bebc;
@@ -12746,8 +14219,8 @@ PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 }
 ctx->pc = 0xB1BF2Cu;
 }
-void sub_00B1BF2C_0xb1bf2c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1bf2cu, 0)) switch (ctx->pc) {
+void sub_00B1BF2C_0xb1bf2c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1bf2cu, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1bf34u: goto label_b1bf34;
 default: break;
 }
@@ -12764,8 +14237,8 @@ PS2_LOMPAT(0xb1ca54u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1BF3Cu;
 }
-void sub_00B1BF3C_0xb1bf3c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1bf3cu, 0)) switch (ctx->pc) {
+void sub_00B1BF3C_0xb1bf3c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1bf3cu, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1bf48u: goto label_b1bf48;
 case 0xb1c178u: goto label_b1c178;
 case 0xb1c188u: goto label_b1c188;
@@ -13136,8 +14609,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C1A4u;
 }
-void sub_00B1C1A4_0xb1c1a4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c1a4u, 0)) switch (ctx->pc) {
+void sub_00B1C1A4_0xb1c1a4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c1a4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c1acu: goto label_b1c1ac;
 default: break;
 }
@@ -13153,8 +14626,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C1B4u;
 }
-void sub_00B1C1B4_0xb1c1b4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c1b4u, 0)) switch (ctx->pc) {
+void sub_00B1C1B4_0xb1c1b4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c1b4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c1bcu: goto label_b1c1bc;
 default: break;
 }
@@ -13170,8 +14643,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C1C4u;
 }
-void sub_00B1C1C4_0xb1c1c4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c1c4u, 0)) switch (ctx->pc) {
+void sub_00B1C1C4_0xb1c1c4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c1c4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c1d8u: goto label_b1c1d8;
 case 0xb1c1e8u: goto label_b1c1e8;
 case 0xb1c1f8u: goto label_b1c1f8;
@@ -13565,8 +15038,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C464u;
 }
-void sub_00B1C464_0xb1c464(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c464u, 0)) switch (ctx->pc) {
+void sub_00B1C464_0xb1c464(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c464u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c470u: goto label_b1c470;
 case 0xb1c49cu: goto label_b1c49c;
 case 0xb1c6f4u: goto label_b1c6f4;
@@ -13963,8 +15436,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C700u;
 }
-void sub_00B1C700_0xb1c700(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c700u, 0)) switch (ctx->pc) {
+void sub_00B1C700_0xb1c700(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c700u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c708u: goto label_b1c708;
 default: break;
 }
@@ -13980,8 +15453,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C710u;
 }
-void sub_00B1C710_0xb1c710(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c710u, 0)) switch (ctx->pc) {
+void sub_00B1C710_0xb1c710(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c710u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c718u: goto label_b1c718;
 default: break;
 }
@@ -13997,8 +15470,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C720u;
 }
-void sub_00B1C720_0xb1c720(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c720u, 0)) switch (ctx->pc) {
+void sub_00B1C720_0xb1c720(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c720u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c728u: goto label_b1c728;
 default: break;
 }
@@ -14014,8 +15487,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C730u;
 }
-void sub_00B1C730_0xb1c730(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c730u, 0)) switch (ctx->pc) {
+void sub_00B1C730_0xb1c730(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c730u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c738u: goto label_b1c738;
 case 0xb1c744u: goto label_b1c744;
 case 0xb1c758u: goto label_b1c758;
@@ -14061,8 +15534,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C784u;
 }
-void sub_00B1C784_0xb1c784(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c784u, 0)) switch (ctx->pc) {
+void sub_00B1C784_0xb1c784(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c784u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c78cu: goto label_b1c78c;
 default: break;
 }
@@ -14078,8 +15551,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C794u;
 }
-void sub_00B1C794_0xb1c794(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c794u, 0)) switch (ctx->pc) {
+void sub_00B1C794_0xb1c794(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c794u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c79cu: goto label_b1c79c;
 case 0xb1c7a4u: goto label_b1c7a4;
 case 0xb1c7b0u: goto label_b1c7b0;
@@ -14150,8 +15623,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C820u;
 }
-void sub_00B1C820_0xb1c820(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c820u, 0)) switch (ctx->pc) {
+void sub_00B1C820_0xb1c820(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c820u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c828u: goto label_b1c828;
 default: break;
 }
@@ -14167,8 +15640,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C830u;
 }
-void sub_00B1C830_0xb1c830(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c830u, 0)) switch (ctx->pc) {
+void sub_00B1C830_0xb1c830(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c830u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c838u: goto label_b1c838;
 case 0xb1c844u: goto label_b1c844;
 case 0xb1c858u: goto label_b1c858;
@@ -14207,8 +15680,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C868u;
 }
-void sub_00B1C868_0xb1c868(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c868u, 0)) switch (ctx->pc) {
+void sub_00B1C868_0xb1c868(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c868u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c87cu: goto label_b1c87c;
 default: break;
 }
@@ -14227,8 +15700,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C884u;
 }
-void sub_00B1C884_0xb1c884(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c884u, 0)) switch (ctx->pc) {
+void sub_00B1C884_0xb1c884(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c884u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c88cu: goto label_b1c88c;
 default: break;
 }
@@ -14244,8 +15717,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C894u;
 }
-void sub_00B1C894_0xb1c894(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c894u, 0)) switch (ctx->pc) {
+void sub_00B1C894_0xb1c894(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c894u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c89cu: goto label_b1c89c;
 default: break;
 }
@@ -14261,8 +15734,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C8A4u;
 }
-void sub_00B1C8A4_0xb1c8a4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c8a4u, 0)) switch (ctx->pc) {
+void sub_00B1C8A4_0xb1c8a4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c8a4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c8acu: goto label_b1c8ac;
 default: break;
 }
@@ -14278,8 +15751,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C8B4u;
 }
-void sub_00B1C8B4_0xb1c8b4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c8b4u, 0)) switch (ctx->pc) {
+void sub_00B1C8B4_0xb1c8b4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c8b4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c8bcu: goto label_b1c8bc;
 default: break;
 }
@@ -14295,8 +15768,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C8C4u;
 }
-void sub_00B1C8C4_0xb1c8c4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c8c4u, 0)) switch (ctx->pc) {
+void sub_00B1C8C4_0xb1c8c4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c8c4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c8d4u: goto label_b1c8d4;
 case 0xb1c910u: goto label_b1c910;
 case 0xb1c924u: goto label_b1c924;
@@ -14359,8 +15832,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C934u;
 }
-void sub_00B1C934_0xb1c934(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c934u, 0)) switch (ctx->pc) {
+void sub_00B1C934_0xb1c934(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c934u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c94cu: goto label_b1c94c;
 case 0xb1c964u: goto label_b1c964;
 default: break;
@@ -14399,8 +15872,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C970u;
 }
-void sub_00B1C970_0xb1c970(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c970u, 0)) switch (ctx->pc) {
+void sub_00B1C970_0xb1c970(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c970u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c978u: goto label_b1c978;
 default: break;
 }
@@ -14416,8 +15889,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C980u;
 }
-void sub_00B1C980_0xb1c980(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c980u, 0)) switch (ctx->pc) {
+void sub_00B1C980_0xb1c980(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c980u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c988u: goto label_b1c988;
 case 0xb1c994u: goto label_b1c994;
 case 0xb1c9a8u: goto label_b1c9a8;
@@ -14467,8 +15940,8 @@ PS2_LOMPAT(0xb1ca50u, sub_00B1C9D0_0xb1c9d0);
 }
 ctx->pc = 0xB1C9D0u;
 }
-void sub_00B1C9D0_0xb1c9d0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1c9d0u, 0)) switch (ctx->pc) {
+void sub_00B1C9D0_0xb1c9d0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1c9d0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1c9d8u: goto label_b1c9d8;
 case 0xb1c9fcu: goto label_b1c9fc;
 case 0xb1ca50u: goto label_b1ca50;
@@ -14736,8 +16209,8 @@ return;
 }
 ctx->pc = 0xb1cb80u;
 }
-void sub_00B1CB80_0xb1cb80(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1cb80u, 0)) switch (ctx->pc) {
+void sub_00B1CB80_0xb1cb80(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1cb80u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1cb94u: goto label_b1cb94;
 case 0xb1cb9cu: goto label_b1cb9c;
 case 0xb1cba8u: goto label_b1cba8;
@@ -16120,8 +17593,8 @@ return;
 }
 ctx->pc = 0xB1D510u;
 }
-void sub_00B1D510_0xb1d510(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1d510u, 0)) switch (ctx->pc) {
+void sub_00B1D510_0xb1d510(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1d510u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1d528u: goto label_b1d528;
 case 0xb1d530u: goto label_b1d530;
 case 0xb1d538u: goto label_b1d538;
@@ -16505,8 +17978,8 @@ return;
 }
 ctx->pc = 0xb1d930u;
 }
-void sub_00B1D930_0xb1d930(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1d930u, 0)) switch (ctx->pc) {
+void sub_00B1D930_0xb1d930(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1d930u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1d948u: goto label_b1d948;
 case 0xb1d950u: goto label_b1d950;
 case 0xb1d958u: goto label_b1d958;
@@ -17139,8 +18612,8 @@ return;
 }
 ctx->pc = 0xb1e0c0u;
 }
-void sub_00B1E0C0_0xb1e0c0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1e0c0u, 0)) switch (ctx->pc) {
+void sub_00B1E0C0_0xb1e0c0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1e0c0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1e0dcu: goto label_b1e0dc;
 case 0xb1e0e4u: goto label_b1e0e4;
 case 0xb1e0ecu: goto label_b1e0ec;
@@ -17834,8 +19307,8 @@ return;
 }
 ctx->pc = 0xb1e890u;
 }
-void sub_00B1E890_0xb1e890(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1e890u, 0)) switch (ctx->pc) {
+void sub_00B1E890_0xb1e890(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1e890u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1e8a4u: goto label_b1e8a4;
 case 0xb1e8acu: goto label_b1e8ac;
 case 0xb1e8b4u: goto label_b1e8b4;
@@ -18229,8 +19702,8 @@ return;
 }
 ctx->pc = 0xb1ec60u;
 }
-void sub_00B1EC60_0xb1ec60(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ec60u, 0)) switch (ctx->pc) {
+void sub_00B1EC60_0xb1ec60(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ec60u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1ec70u: goto label_b1ec70;
 case 0xb1ec78u: goto label_b1ec78;
 case 0xb1ecb0u: goto label_b1ecb0;
@@ -18418,8 +19891,8 @@ return;
 }
 ctx->pc = 0xb1edd0u;
 }
-void sub_00B1EDD0_0xb1edd0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1edd0u, 0)) switch (ctx->pc) {
+void sub_00B1EDD0_0xb1edd0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1edd0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1edd4u: goto label_b1edd4;
 case 0xb1edd8u: goto label_b1edd8;
 case 0xb1eddcu: goto label_b1eddc;
@@ -18549,8 +20022,8 @@ PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 label_fallthrough_0xb1ee8c:
 ctx->pc = 0xB1EE94u;
 }
-void sub_00B1EE94_0xb1ee94(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ee94u, 0)) switch (ctx->pc) {
+void sub_00B1EE94_0xb1ee94(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ee94u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1eeb4u: goto label_b1eeb4;
 default: break;
 }
@@ -18573,8 +20046,8 @@ PS2_LOMPAT(0xb1efa4u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EEBCu;
 }
-void sub_00B1EEBC_0xb1eebc(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1eebcu, 0)) switch (ctx->pc) {
+void sub_00B1EEBC_0xb1eebc(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1eebcu, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1eedcu: goto label_b1eedc;
 default: break;
 }
@@ -18596,8 +20069,8 @@ PS2_LOMPAT(0xb1efa0u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EEE4u;
 }
-void sub_00B1EEE4_0xb1eee4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1eee4u, 0)) switch (ctx->pc) {
+void sub_00B1EEE4_0xb1eee4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1eee4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1ef04u: goto label_b1ef04;
 default: break;
 }
@@ -18619,8 +20092,8 @@ PS2_LOMPAT(0xb1efa0u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EF0Cu;
 }
-void sub_00B1EF0C_0xb1ef0c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ef0cu, 0)) switch (ctx->pc) {
+void sub_00B1EF0C_0xb1ef0c(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ef0cu, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1ef28u: goto label_b1ef28;
 default: break;
 }
@@ -18641,8 +20114,8 @@ PS2_LOMPAT(0xb1efa0u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EF30u;
 }
-void sub_00B1EF30_0xb1ef30(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ef30u, 0)) switch (ctx->pc) {
+void sub_00B1EF30_0xb1ef30(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ef30u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1ef50u: goto label_b1ef50;
 default: break;
 }
@@ -18664,8 +20137,8 @@ PS2_LOMPAT(0xb1efa0u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EF58u;
 }
-void sub_00B1EF58_0xb1ef58(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ef58u, 0)) switch (ctx->pc) {
+void sub_00B1EF58_0xb1ef58(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ef58u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1ef78u: goto label_b1ef78;
 default: break;
 }
@@ -18687,8 +20160,8 @@ PS2_LOMPAT(0xb1efa0u, sub_00B1EF80_0xb1ef80);
 }
 ctx->pc = 0xB1EF80u;
 }
-void sub_00B1EF80_0xb1ef80(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1ef80u, 0)) switch (ctx->pc) {
+void sub_00B1EF80_0xb1ef80(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1ef80u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1efa0u: goto label_b1efa0;
 case 0xb1efa4u: goto label_b1efa4;
 case 0xb1efbcu: goto label_b1efbc;
@@ -18743,8 +20216,8 @@ return;
 }
 ctx->pc = 0xB1EFF0u;
 }
-void sub_00B1EFF0_0xb1eff0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1eff0u, 0)) switch (ctx->pc) {
+void sub_00B1EFF0_0xb1eff0(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1eff0u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1effcu: goto label_b1effc;
 case 0xb1f004u: goto label_b1f004;
 case 0xb1f008u: goto label_b1f008;
@@ -18812,8 +20285,8 @@ PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 label_fallthrough_0xb1f048:
 ctx->pc = 0xB1F050u;
 }
-void sub_00B1F050_0xb1f050(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f050u, 0)) switch (ctx->pc) {
+void sub_00B1F050_0xb1f050(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1f050u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1f090u: goto label_b1f090;
 default: break;
 }
@@ -18874,8 +20347,8 @@ PS2_LOMPAT(0xb1f1ecu, sub_00B1F0D4_0xb1f0d4);
 }
 ctx->pc = 0xB1F0D4u;
 }
-void sub_00B1F0D4_0xb1f0d4(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f0d4u, 0)) switch (ctx->pc) {
+void sub_00B1F0D4_0xb1f0d4(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
+if (__builtin_expect(ctx->pc != 0xb1f0d4u, 0)) switch (ps2Lanjut(ctx->pc)) {
 case 0xb1f0dcu: goto label_b1f0dc;
 case 0xb1f0e4u: goto label_b1f0e4;
 case 0xb1f0f0u: goto label_b1f0f0;
@@ -19056,1515 +20529,5 @@ const uint32_t jumpTarget = GPR_U32(ctx, 2);
 PS2_LOMPAT(jumpTarget, PS2_TABEL(jumpTarget));
 }
 ctx->pc = 0xB1F23Cu;
-}
-void sub_00B1F23C_0xb1f23c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
-{
-const bool branch_taken_0xb1f244 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f244) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F24Cu;
-}
-void sub_00B1F24C_0xb1f24c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f24cu, 0)) switch (ctx->pc) {
-case 0xb1f260u: goto label_b1f260;
-default: break;
-}
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-SET_GPR_U32(ctx, 31, 0xB1F260u);
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-PS2_PANGGIL(0xB868E0u, sub_00B868E0_0xb868e0, 0xB1F260u);
-label_b1f260:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-{
-const bool branch_taken_0xb1f264 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 3), 78), (uint8_t)GPR_U32(ctx, 2));
-if (branch_taken_0xb1f264) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F26Cu;
-}
-void sub_00B1F26C_0xb1f26c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
-{
-const bool branch_taken_0xb1f274 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f274) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F27Cu;
-}
-void sub_00B1F27C_0xb1f27c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
-{
-const bool branch_taken_0xb1f284 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f284) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F28Cu;
-}
-void sub_00B1F28C_0xb1f28c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f28cu, 0)) switch (ctx->pc) {
-case 0xb1f294u: goto label_b1f294;
-case 0xb1f29cu: goto label_b1f29c;
-case 0xb1f318u: goto label_b1f318;
-case 0xb1f328u: goto label_b1f328;
-case 0xb1f330u: goto label_b1f330;
-case 0xb1f340u: goto label_b1f340;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F294u);
-PS2_PANGGIL(0xBC0490u, sub_00BC0490_0xbc0490, 0xB1F294u);
-label_b1f294:
-SET_GPR_U32(ctx, 31, 0xB1F29Cu);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB1F29Cu);
-label_b1f29c:
-SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
-SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 1664));
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)1 << 16));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)32769);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)200 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
-WRITE8(ADD32(GPR_U32(ctx, 7), 76), (uint8_t)GPR_U32(ctx, 9));
-SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-WRITE32(ADD32(GPR_U32(ctx, 7), 28), GPR_U32(ctx, 8));
-SET_GPR_S32(ctx, 8, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_ZE32(ctx, 7, (uint16_t)READ16(ADD32(GPR_U32(ctx, 8), 38)));
-WRITE16(ADD32(GPR_U32(ctx, 8), 40), (uint16_t)GPR_U32(ctx, 7));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_ZE32(ctx, 8, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 38)));
-SET_GPR_ZE32(ctx, 7, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 44)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 7, (int32_t)SUB32(GPR_U32(ctx, 8), GPR_U32(ctx, 7)));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 7), GPR_U32(ctx, 6)));
-SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)65535);
-SET_GPR_U64(ctx, 5, ((int64_t)GPR_S64(ctx, 6) < (int64_t)GPR_S64(ctx, 5)) ? 1 : 0);
-WRITE8(ADD32(GPR_U32(ctx, 2), 45), (uint8_t)GPR_U32(ctx, 5));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 4294964391)));
-{
-const bool branch_taken_0xb1f2fc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1f2fc) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-goto label_b1f330;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-{
-const bool branch_taken_0xb1f308 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
-if (branch_taken_0xb1f308) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-goto label_b1f318;
-}
-}
-{
-const bool branch_taken_0xb1f310 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-if (branch_taken_0xb1f310) {
-goto label_b1f344;
-}
-}
-label_b1f318:
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1166));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F328u);
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB1F328u);
-label_b1f328:
-{
-const bool branch_taken_0xb1f328 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f328) {
-goto label_b1f340;
-}
-}
-label_b1f330:
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1166));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F340u);
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 52));
-PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB1F340u);
-label_b1f340:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-label_b1f344:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 50));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-WRITE8(ADD32(GPR_U32(ctx, 2), 22), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-{
-const bool branch_taken_0xb1f354 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f354) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F35Cu;
-}
-void sub_00B1F35C_0xb1f35c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 37));
-{
-const bool branch_taken_0xb1f364 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f364) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F36Cu;
-}
-void sub_00B1F36C_0xb1f36c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 38));
-{
-const bool branch_taken_0xb1f374 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f374) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F37Cu;
-}
-void sub_00B1F37C_0xb1f37c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 39));
-{
-const bool branch_taken_0xb1f384 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f384) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F38Cu;
-}
-void sub_00B1F38C_0xb1f38c(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f38cu, 0)) switch (ctx->pc) {
-case 0xb1f394u: goto label_b1f394;
-case 0xb1f39cu: goto label_b1f39c;
-case 0xb1f3a4u: goto label_b1f3a4;
-case 0xb1f3b0u: goto label_b1f3b0;
-case 0xb1f3c4u: goto label_b1f3c4;
-case 0xb1f3f8u: goto label_b1f3f8;
-case 0xb1f42cu: goto label_b1f42c;
-case 0xb1f458u: goto label_b1f458;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F394u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB1F394u);
-label_b1f394:
-SET_GPR_U32(ctx, 31, 0xB1F39Cu);
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xBC0490u, sub_00BC0490_0xbc0490, 0xB1F39Cu);
-label_b1f39c:
-SET_GPR_U32(ctx, 31, 0xB1F3A4u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB1F3A4u);
-label_b1f3a4:
-SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U32(ctx, 31, 0xB1F3B0u);
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 209));
-PS2_PANGGIL(0xB7C310u, sub_00B7C310_0xb7c310, 0xB1F3B0u);
-label_b1f3b0:
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F3C4u);
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB1F3C4u);
-label_b1f3c4:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
-WRITE8(ADD32(GPR_U32(ctx, 3), 102), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0xC7F4ACu));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-WRITE8(ADD32(GPR_U32(ctx, 2), 45), (uint8_t)GPR_U32(ctx, 3));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 4)));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-SET_GPR_U32(ctx, 31, 0xB1F3F8u);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-PS2_PANGGIL(0x9876A0u, sub_009876A0_0x9876a0, 0xB1F3F8u);
-label_b1f3f8:
-SET_GPR_S32(ctx, 8, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16706 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16604 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)33554);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8389);
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967210));
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_U32(ctx, 31, 0xB1F42Cu);
-WRITE16(ADD32(GPR_U32(ctx, 8), 38), (uint16_t)GPR_U32(ctx, 2));
-PS2_PANGGIL(0xB00BA0u, sub_00B00BA0_0xb00ba0, 0xB1F42Cu);
-label_b1f42c:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)48793 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16023 << 16));
-SET_GPR_U64(ctx, 4, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)5767);
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)36176);
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)16419 << 16));
-{ uint32_t bits = GPR_U32(ctx, 4); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)524);
-{ uint32_t bits = GPR_U32(ctx, 3); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
-{ uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[14], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0xB1F458u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xB009A0u, sub_00B009A0_0xb009a0, 0xB1F458u);
-label_b1f458:
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)200 << 16));
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
-SET_GPR_ZE32(ctx, 5, (uint16_t)FAST_READ16(0xC7F4A4u));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 50));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | (uint64_t)(uint16_t)2);
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
-do { uint16_t _value = static_cast<uint16_t>((uint16_t)GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0xC7F4A4u, 2u, _value, 0u, "WRITE16", ctx); FAST_WRITE16(0xC7F4A4u, _value); } while (0);
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-WRITE8(ADD32(GPR_U32(ctx, 2), 22), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
-{
-const bool branch_taken_0xb1f480 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f480) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F488u;
-}
-void sub_00B1F488_0xb1f488(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f488u, 0)) switch (ctx->pc) {
-case 0xb1f490u: goto label_b1f490;
-case 0xb1f498u: goto label_b1f498;
-case 0xb1f524u: goto label_b1f524;
-case 0xb1f53cu: goto label_b1f53c;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F490u);
-PS2_PANGGIL(0xBC0490u, sub_00BC0490_0xbc0490, 0xB1F490u);
-label_b1f490:
-SET_GPR_U32(ctx, 31, 0xB1F498u);
-SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0xAF67D0u, sub_00AF67D0_0xaf67d0, 0xB1F498u);
-label_b1f498:
-SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
-SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 1664));
-SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)1 << 16));
-SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)32769);
-SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)200 << 16));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
-WRITE8(ADD32(GPR_U32(ctx, 7), 76), (uint8_t)GPR_U32(ctx, 9));
-SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-WRITE32(ADD32(GPR_U32(ctx, 7), 28), GPR_U32(ctx, 8));
-SET_GPR_S32(ctx, 8, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_ZE32(ctx, 7, (uint16_t)READ16(ADD32(GPR_U32(ctx, 8), 38)));
-WRITE16(ADD32(GPR_U32(ctx, 8), 40), (uint16_t)GPR_U32(ctx, 7));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_ZE32(ctx, 8, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 38)));
-SET_GPR_ZE32(ctx, 7, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 44)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 7, (int32_t)SUB32(GPR_U32(ctx, 8), GPR_U32(ctx, 7)));
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 7), GPR_U32(ctx, 6)));
-SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)65535);
-SET_GPR_U64(ctx, 5, ((int64_t)GPR_S64(ctx, 6) < (int64_t)GPR_S64(ctx, 5)) ? 1 : 0);
-WRITE8(ADD32(GPR_U32(ctx, 2), 45), (uint8_t)GPR_U32(ctx, 5));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 4294964391)));
-{
-const bool branch_taken_0xb1f4f8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1f4f8) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-goto label_b1f52c;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-{
-const bool branch_taken_0xb1f504 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
-if (branch_taken_0xb1f504) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-goto label_b1f514;
-}
-}
-{
-const bool branch_taken_0xb1f50c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-if (branch_taken_0xb1f50c) {
-goto label_b1f540;
-}
-}
-label_b1f514:
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1166));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F524u);
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB1F524u);
-label_b1f524:
-{
-const bool branch_taken_0xb1f524 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f524) {
-goto label_b1f53c;
-}
-}
-label_b1f52c:
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1166));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F53Cu);
-SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 52));
-PS2_PANGGIL(0x201750u, m_main::sub_00201750_0x201750, 0xB1F53Cu);
-label_b1f53c:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-label_b1f540:
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 50));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-WRITE8(ADD32(GPR_U32(ctx, 2), 22), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 0)));
-{
-const bool branch_taken_0xb1f550 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f550) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F558u;
-}
-void sub_00B1F558_0xb1f558(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 56));
-{
-const bool branch_taken_0xb1f560 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE8(ADD32(GPR_U32(ctx, 2), 76), (uint8_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f560) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F568u;
-}
-void sub_00B1F568_0xb1f568(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f568u, 0)) switch (ctx->pc) {
-case 0xb1f570u: goto label_b1f570;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F570u);
-PS2_PANGGIL(0xB1EDD0u, sub_00B1EDD0_0xb1edd0, 0xB1F570u);
-label_b1f570:
-{
-const bool branch_taken_0xb1f570 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-if (branch_taken_0xb1f570) {
-PS2_LOMPAT(0xb1f5d4u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F578u;
-}
-void sub_00B1F578_0xb1f578(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f578u, 0)) switch (ctx->pc) {
-case 0xb1f580u: goto label_b1f580;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F580u);
-PS2_PANGGIL(0xB1EC60u, sub_00B1EC60_0xb1ec60, 0xB1F580u);
-label_b1f580:
-{
-const bool branch_taken_0xb1f580 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f580) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F588u;
-}
-void sub_00B1F588_0xb1f588(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f588u, 0)) switch (ctx->pc) {
-case 0xb1f590u: goto label_b1f590;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F590u);
-PS2_PANGGIL(0xB1E890u, sub_00B1E890_0xb1e890, 0xB1F590u);
-label_b1f590:
-{
-const bool branch_taken_0xb1f590 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f590) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F598u;
-}
-void sub_00B1F598_0xb1f598(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f598u, 0)) switch (ctx->pc) {
-case 0xb1f5a0u: goto label_b1f5a0;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F5A0u);
-PS2_PANGGIL(0xB1E0C0u, sub_00B1E0C0_0xb1e0c0, 0xB1F5A0u);
-label_b1f5a0:
-{
-const bool branch_taken_0xb1f5a0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f5a0) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F5A8u;
-}
-void sub_00B1F5A8_0xb1f5a8(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f5a8u, 0)) switch (ctx->pc) {
-case 0xb1f5b0u: goto label_b1f5b0;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F5B0u);
-PS2_PANGGIL(0xB1D930u, sub_00B1D930_0xb1d930, 0xB1F5B0u);
-label_b1f5b0:
-{
-const bool branch_taken_0xb1f5b0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f5b0) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F5B8u;
-}
-void sub_00B1F5B8_0xb1f5b8(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f5b8u, 0)) switch (ctx->pc) {
-case 0xb1f5c0u: goto label_b1f5c0;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F5C0u);
-PS2_PANGGIL(0xB1D510u, sub_00B1D510_0xb1d510, 0xB1F5C0u);
-label_b1f5c0:
-{
-const bool branch_taken_0xb1f5c0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f5c0) {
-PS2_LOMPAT(0xb1f5d0u, sub_00B1F5C8_0xb1f5c8);
-}
-}
-ctx->pc = 0xB1F5C8u;
-}
-void sub_00B1F5C8_0xb1f5c8(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f5c8u, 0)) switch (ctx->pc) {
-case 0xb1f5d0u: goto label_b1f5d0;
-case 0xb1f5d4u: goto label_b1f5d4;
-case 0xb1f5dcu: goto label_b1f5dc;
-case 0xb1f5ecu: goto label_b1f5ec;
-case 0xb1f604u: goto label_b1f604;
-case 0xb1f864u: goto label_b1f864;
-case 0xb1f878u: goto label_b1f878;
-case 0xb1f880u: goto label_b1f880;
-case 0xb1f888u: goto label_b1f888;
-case 0xb1f890u: goto label_b1f890;
-case 0xb1f898u: goto label_b1f898;
-case 0xb1f8a0u: goto label_b1f8a0;
-case 0xb1f8a8u: goto label_b1f8a8;
-case 0xb1f8b8u: goto label_b1f8b8;
-default: break;
-}
-SET_GPR_U32(ctx, 31, 0xB1F5D0u);
-PS2_PANGGIL(0xB1CB80u, sub_00B1CB80_0xb1cb80, 0xB1F5D0u);
-label_b1f5d0:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-label_b1f5d4:
-SET_GPR_U32(ctx, 31, 0xB1F5DCu);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-PS2_PANGGIL(0x1FF0A0u, m_main::sub_001FF0A0_0x1ff0a0, 0xB1F5DCu);
-label_b1f5dc:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1F5ECu);
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-PS2_PANGGIL(0x1AB0F0u, m_main::sub_001AB0F0_0x1ab0f0, 0xB1F5ECu);
-label_b1f5ec:
-SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)200 << 16));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 7));
-SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0xC7F4A6u));
-{
-const bool branch_taken_0xb1f5f8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
-if (branch_taken_0xb1f5f8) {
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-goto label_b1f8b0;
-}
-}
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-label_b1f604:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 19));
-SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 76)));
-{
-const bool branch_taken_0xb1f60c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f60c) {
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-goto label_b1f848;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 58));
-{
-const bool branch_taken_0xb1f618 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f618) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 57));
-{
-const bool branch_taken_0xb1f624 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f624) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 48));
-{
-const bool branch_taken_0xb1f630 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f630) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 18));
-{
-const bool branch_taken_0xb1f63c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f63c) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 13));
-{
-const bool branch_taken_0xb1f648 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f648) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-{
-const bool branch_taken_0xb1f654 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f654) {
-goto label_b1f838;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 85));
-{
-const bool branch_taken_0xb1f660 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f660) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 84));
-{
-const bool branch_taken_0xb1f66c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f66c) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 83));
-{
-const bool branch_taken_0xb1f678 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f678) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 80));
-{
-const bool branch_taken_0xb1f684 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f684) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 79));
-{
-const bool branch_taken_0xb1f690 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f690) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 78));
-{
-const bool branch_taken_0xb1f69c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f69c) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 47));
-{
-const bool branch_taken_0xb1f6a8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6a8) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 46));
-{
-const bool branch_taken_0xb1f6b4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6b4) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
-{
-const bool branch_taken_0xb1f6c0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6c0) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 41));
-{
-const bool branch_taken_0xb1f6cc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6cc) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 40));
-{
-const bool branch_taken_0xb1f6d8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6d8) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 39));
-{
-const bool branch_taken_0xb1f6e4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6e4) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 38));
-{
-const bool branch_taken_0xb1f6f0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6f0) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 37));
-{
-const bool branch_taken_0xb1f6fc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f6fc) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 36));
-{
-const bool branch_taken_0xb1f708 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f708) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
-{
-const bool branch_taken_0xb1f714 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f714) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
-{
-const bool branch_taken_0xb1f720 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f720) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 26));
-{
-const bool branch_taken_0xb1f72c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f72c) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
-{
-const bool branch_taken_0xb1f738 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f738) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 23));
-{
-const bool branch_taken_0xb1f744 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f744) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 56));
-{
-const bool branch_taken_0xb1f750 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f750) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-{
-const bool branch_taken_0xb1f75c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f75c) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 21));
-{
-const bool branch_taken_0xb1f768 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f768) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
-{
-const bool branch_taken_0xb1f774 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f774) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
-{
-const bool branch_taken_0xb1f780 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f780) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
-{
-const bool branch_taken_0xb1f78c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f78c) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
-{
-const bool branch_taken_0xb1f798 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f798) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-{
-const bool branch_taken_0xb1f7a4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7a4) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
-{
-const bool branch_taken_0xb1f7b0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7b0) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 11));
-{
-const bool branch_taken_0xb1f7bc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7bc) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
-{
-const bool branch_taken_0xb1f7c8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7c8) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
-{
-const bool branch_taken_0xb1f7d4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7d4) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
-{
-const bool branch_taken_0xb1f7e0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7e0) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
-{
-const bool branch_taken_0xb1f7ec = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7ec) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-{
-const bool branch_taken_0xb1f7f8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f7f8) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-{
-const bool branch_taken_0xb1f804 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f804) {
-goto label_b1f828;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-{
-const bool branch_taken_0xb1f810 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f810) {
-goto label_b1f828;
-}
-}
-{
-const bool branch_taken_0xb1f818 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f818) {
-goto label_b1f828;
-}
-}
-{
-const bool branch_taken_0xb1f820 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-if (branch_taken_0xb1f820) {
-goto label_b1f854;
-}
-}
-label_b1f828:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
-{
-const bool branch_taken_0xb1f830 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f830) {
-goto label_b1f850;
-}
-}
-label_b1f838:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
-{
-const bool branch_taken_0xb1f840 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-if (branch_taken_0xb1f840) {
-goto label_b1f850;
-}
-}
-label_b1f848:
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
-WRITE16(ADD32(GPR_U32(ctx, 2), 24), (uint16_t)GPR_U32(ctx, 3));
-label_b1f850:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-label_b1f854:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_U32(ctx, 31, 0xB1F864u);
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x1A62D0u, m_main::sub_001A62D0_0x1a62d0, 0xB1F864u);
-label_b1f864:
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 0)));
-SET_GPR_U32(ctx, 31, 0xB1F878u);
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-PS2_PANGGIL(0x1A62C0u, m_main::sub_001A62C0_0x1a62c0, 0xB1F878u);
-label_b1f878:
-{
-const bool branch_taken_0xb1f878 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 48)));
-if (branch_taken_0xb1f878) {
-goto label_b1f8c0;
-}
-}
-label_b1f880:
-{
-const bool branch_taken_0xb1f880 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-if (branch_taken_0xb1f880) {
-PS2_LOMPAT(0xb1f090u, sub_00B1F050_0xb1f050);
-}
-}
-label_b1f888:
-{
-const bool branch_taken_0xb1f888 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-if (branch_taken_0xb1f888) {
-PS2_LOMPAT(0xb1f1ecu, sub_00B1F0D4_0xb1f0d4);
-}
-}
-label_b1f890:
-{
-const bool branch_taken_0xb1f890 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-if (branch_taken_0xb1f890) {
-PS2_LOMPAT(0xb1f128u, sub_00B1F0D4_0xb1f0d4);
-}
-}
-label_b1f898:
-{
-const bool branch_taken_0xb1f898 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-if (branch_taken_0xb1f898) {
-PS2_LOMPAT(0xb1f1ecu, sub_00B1F0D4_0xb1f0d4);
-}
-}
-label_b1f8a0:
-{
-const bool branch_taken_0xb1f8a0 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 0), bits); }
-if (branch_taken_0xb1f8a0) {
-PS2_LOMPAT(0xb1f1a8u, sub_00B1F0D4_0xb1f0d4);
-}
-}
-label_b1f8a8:
-{
-const bool branch_taken_0xb1f8a8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-{ float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 0), bits); }
-if (branch_taken_0xb1f8a8) {
-PS2_LOMPAT(0xb1f1ecu, sub_00B1F0D4_0xb1f0d4);
-}
-}
-label_b1f8b0:
-SET_GPR_U32(ctx, 31, 0xB1F8B8u);
-SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-PS2_PANGGIL(0x26F520u, m_main::sub_0026F520_0x26f520, 0xB1F8B8u);
-label_b1f8b8:
-{
-const bool branch_taken_0xb1f8b8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-if (branch_taken_0xb1f8b8) {
-ctx->pc = 0xB1F604u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_b1f604;
-}
-}
-label_b1f8c0:
-SET_GPR_VEC(ctx, 18, READ128(ADD32(GPR_U32(ctx, 29), 32)));
-SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 16)));
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0xb1f8e0u;
-}
-void sub_00B1F8E0_0xb1f8e0(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
-if (__builtin_expect(ctx->pc != 0xb1f8e0u, 0)) switch (ctx->pc) {
-case 0xb1f934u: goto label_b1f934;
-case 0xb1f950u: goto label_b1f950;
-case 0xb1f968u: goto label_b1f968;
-case 0xb1fbe8u: goto label_b1fbe8;
-case 0xb1fbf8u: goto label_b1fbf8;
-case 0xb1fc4cu: goto label_b1fc4c;
-case 0xb1fc5cu: goto label_b1fc5c;
-default: break;
-}
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
-WRITE128(ADD32(GPR_U32(ctx, 29), 0), GPR_VEC(ctx, 16));
-SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
-SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 24)));
-{
-const bool branch_taken_0xb1f8fc = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f8fc) {
-goto label_b1fbd4;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1019));
-SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 48)));
-{
-const bool branch_taken_0xb1f910 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 3));
-if (branch_taken_0xb1f910) {
-goto label_b1fbd4;
-}
-}
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 28)));
-SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)2304) ? 1 : 0);
-{
-const bool branch_taken_0xb1f920 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
-if (branch_taken_0xb1f920) {
-goto label_b1fbd4;
-}
-}
-SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 38)));
-SET_GPR_U32(ctx, 31, 0xB1F934u);
-SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 40)));
-PS2_PANGGIL(0x987360u, sub_00987360_0x987360, 0xB1F934u);
-label_b1f934:
-SET_GPR_U64(ctx, 3, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)65535);
-SET_GPR_U64(ctx, 1, ((int64_t)GPR_S64(ctx, 3) < (int64_t)(int32_t)33) ? 1 : 0);
-{
-const bool branch_taken_0xb1f93c = (GPR_U64(ctx, 1) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f93c) {
-goto label_b1fbd4;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_U32(ctx, 31, 0xB1F950u);
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 512));
-PS2_PANGGIL(0x9DD2E0u, sub_009DD2E0_0x9dd2e0, 0xB1F950u);
-label_b1f950:
-{
-const bool branch_taken_0xb1f950 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1f950) {
-goto label_b1fbd4;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0xB1F968u);
-ctx->f[13] = FPU_MOV_S(ctx->f[12]);
-PS2_PANGGIL(0x987730u, sub_00987730_0x987730, 0xB1F968u);
-label_b1f968:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 29));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 19));
-WRITE16(ADD32(GPR_U32(ctx, 3), 44), (uint16_t)GPR_U32(ctx, 2));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-WRITE8(ADD32(GPR_U32(ctx, 3), 76), (uint8_t)GPR_U32(ctx, 4));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 76)));
-{
-const bool branch_taken_0xb1f988 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f988) {
-goto label_b1fbc0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 58));
-{
-const bool branch_taken_0xb1f994 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f994) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 57));
-{
-const bool branch_taken_0xb1f9a0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9a0) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 48));
-{
-const bool branch_taken_0xb1f9ac = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9ac) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 18));
-{
-const bool branch_taken_0xb1f9b8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9b8) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 13));
-{
-const bool branch_taken_0xb1f9c4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9c4) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
-{
-const bool branch_taken_0xb1f9d0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9d0) {
-goto label_b1fbb0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 85));
-{
-const bool branch_taken_0xb1f9dc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9dc) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 84));
-{
-const bool branch_taken_0xb1f9e8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9e8) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 83));
-{
-const bool branch_taken_0xb1f9f4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1f9f4) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 80));
-{
-const bool branch_taken_0xb1fa00 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa00) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 79));
-{
-const bool branch_taken_0xb1fa0c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa0c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 78));
-{
-const bool branch_taken_0xb1fa18 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa18) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 47));
-{
-const bool branch_taken_0xb1fa24 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa24) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 46));
-{
-const bool branch_taken_0xb1fa30 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa30) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 27));
-{
-const bool branch_taken_0xb1fa3c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa3c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 41));
-{
-const bool branch_taken_0xb1fa48 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa48) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 40));
-{
-const bool branch_taken_0xb1fa54 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa54) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 39));
-{
-const bool branch_taken_0xb1fa60 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa60) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 38));
-{
-const bool branch_taken_0xb1fa6c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa6c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 37));
-{
-const bool branch_taken_0xb1fa78 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa78) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 36));
-{
-const bool branch_taken_0xb1fa84 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa84) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
-{
-const bool branch_taken_0xb1fa90 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa90) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
-{
-const bool branch_taken_0xb1fa9c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fa9c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 26));
-{
-const bool branch_taken_0xb1faa8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1faa8) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
-{
-const bool branch_taken_0xb1fab4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fab4) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 23));
-{
-const bool branch_taken_0xb1fac0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1fac0) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 56));
-{
-const bool branch_taken_0xb1facc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 5));
-if (branch_taken_0xb1facc) {
-goto label_b1fba0;
-}
-}
-{
-const bool branch_taken_0xb1fad4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fad4) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 21));
-{
-const bool branch_taken_0xb1fae0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fae0) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
-{
-const bool branch_taken_0xb1faec = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1faec) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
-{
-const bool branch_taken_0xb1faf8 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1faf8) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
-{
-const bool branch_taken_0xb1fb04 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb04) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
-{
-const bool branch_taken_0xb1fb10 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb10) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-{
-const bool branch_taken_0xb1fb1c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb1c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
-{
-const bool branch_taken_0xb1fb28 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb28) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 11));
-{
-const bool branch_taken_0xb1fb34 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb34) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
-{
-const bool branch_taken_0xb1fb40 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb40) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
-{
-const bool branch_taken_0xb1fb4c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb4c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
-{
-const bool branch_taken_0xb1fb58 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb58) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
-{
-const bool branch_taken_0xb1fb64 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb64) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-{
-const bool branch_taken_0xb1fb70 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb70) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-{
-const bool branch_taken_0xb1fb7c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb7c) {
-goto label_b1fba0;
-}
-}
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-{
-const bool branch_taken_0xb1fb88 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 4));
-if (branch_taken_0xb1fb88) {
-goto label_b1fba0;
-}
-}
-{
-const bool branch_taken_0xb1fb90 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1fb90) {
-goto label_b1fba0;
-}
-}
-{
-const bool branch_taken_0xb1fb98 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1fb98) {
-goto label_b1fbcc;
-}
-}
-label_b1fba0:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
-{
-const bool branch_taken_0xb1fba8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
-if (branch_taken_0xb1fba8) {
-goto label_b1fbcc;
-}
-}
-label_b1fbb0:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
-{
-const bool branch_taken_0xb1fbb8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
-if (branch_taken_0xb1fbb8) {
-goto label_b1fbcc;
-}
-}
-label_b1fbc0:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
-WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
-label_b1fbcc:
-{
-const bool branch_taken_0xb1fbcc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-if (branch_taken_0xb1fbcc) {
-goto label_b1fc78;
-}
-}
-label_b1fbd4:
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 24)));
-{
-const bool branch_taken_0xb1fbe0 = (GPR_U64(ctx, 5) != GPR_U64(ctx, 3));
-if (branch_taken_0xb1fbe0) {
-goto label_b1fbf0;
-}
-}
-label_b1fbe8:
-{
-const bool branch_taken_0xb1fbe8 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1fbe8) {
-goto label_b1fc74;
-}
-}
-label_b1fbf0:
-SET_GPR_U32(ctx, 31, 0xB1FBF8u);
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 256));
-PS2_PANGGIL(0x9DD2E0u, sub_009DD2E0_0x9dd2e0, 0xB1FBF8u);
-label_b1fbf8:
-{
-const bool branch_taken_0xb1fbf8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-if (branch_taken_0xb1fbf8) {
-goto label_b1fc74;
-}
-}
-SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1019));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4)));
-SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 48)));
-{
-const bool branch_taken_0xb1fc10 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 3));
-if (branch_taken_0xb1fc10) {
-goto label_b1fc20;
-}
-}
-{
-const bool branch_taken_0xb1fc18 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE32(ADD32(GPR_U32(ctx, 5), 28), GPR_U32(ctx, 0));
-if (branch_taken_0xb1fc18) {
-ctx->pc = 0xB1FBE8u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_b1fbe8;
-}
-}
-label_b1fc20:
-WRITE32(ADD32(GPR_U32(ctx, 5), 28), GPR_U32(ctx, 0));
-SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 447));
-WRITE16(ADD32(GPR_U32(ctx, 2), 60), (uint16_t)GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-WRITE16(ADD32(GPR_U32(ctx, 2), 64), (uint16_t)GPR_U32(ctx, 0));
-SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4)));
-SET_GPR_U32(ctx, 31, 0xB1FC4Cu);
-SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
-PS2_PANGGIL(0x1FF4C0u, m_main::sub_001FF4C0_0x1ff4c0, 0xB1FC4Cu);
-label_b1fc4c:
-SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-{ uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
-SET_GPR_U32(ctx, 31, 0xB1FC5Cu);
-ctx->f[13] = FPU_MOV_S(ctx->f[12]);
-PS2_PANGGIL(0x987730u, sub_00987730_0x987730, 0xB1FC5Cu);
-label_b1fc5c:
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
-WRITE16(ADD32(GPR_U32(ctx, 3), 44), (uint16_t)GPR_U32(ctx, 2));
-SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-{
-const bool branch_taken_0xb1fc6c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-WRITE16(ADD32(GPR_U32(ctx, 3), 24), (uint16_t)GPR_U32(ctx, 4));
-if (branch_taken_0xb1fc6c) {
-ctx->pc = 0xB1FBE8u;
-if (PS2_CEK(32)) {
-return;
-}
-goto label_b1fbe8;
-}
-}
-label_b1fc74:
-SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-label_b1fc78:
-SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 0)));
-{
-const uint32_t jumpTarget = GPR_U32(ctx, 31);
-SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-ctx->pc = jumpTarget;
-return;
-}
-ctx->pc = 0xb1fc90u;
 }
 }

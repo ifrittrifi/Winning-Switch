@@ -1384,7 +1384,9 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                     uint32_t asp = (chcr >> 4) & 0x3u;
                     const bool tieEnabled = (chcr & (1u << 7)) != 0u;
                     const int kMaxChainTags = 4096;
+                    // Penyangga bekas kiriman lalu dipakai lagi: kapasitasnya sudah cukup, tidak tumbuh dan tersalin berulang.
                     std::vector<uint8_t> chainBuf;
+                    if (jalurAktif() && channelBase != 0x10008000u) chainBuf = jalurPenyangga();
 
                     auto appendData = [&](uint32_t srcAddr, uint32_t qwCount)
                     {
@@ -2088,10 +2090,13 @@ void PS2Memory::processPendingTransfers()
                 const uint32_t o = translateAddress(p.srcAddr);
                 const uint8_t *b = p.fromScratchpad ? m_scratchpad : m_rdram;
                 const uint32_t batas = p.fromScratchpad ? PS2_SCRATCHPAD_SIZE : PS2_RAM_SIZE;
-                for (uint64_t i = 0; i < n; i += 16u)
+                d.reserve(n);
+                for (uint64_t i = 0; i < n;)
                 {
-                    const uint8_t *q = b + ((o + i) & (batas - 1u));
-                    d.insert(d.end(), q, q + 16);
+                    const uint32_t awal = uint32_t((o + i) & (batas - 1u));
+                    const uint64_t k = std::min<uint64_t>(n - i, batas - awal);
+                    d.insert(d.end(), b + awal, b + awal + k);
+                    i += k;
                 }
             }
             catch (const std::exception &)

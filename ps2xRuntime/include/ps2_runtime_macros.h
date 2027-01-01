@@ -579,30 +579,31 @@ static inline uint8_t *Ps2Alamat(uint8_t *rdram, uint32_t a)
         return rdram + (a & PS2_RAM_MASK);
     return (a >> 28) == 7u ? rdram + PS2_RAM_SIZE + (a & (PS2_SCRATCHPAD_SIZE - 1u)) : nullptr;
 }
-#define PS2_BACA(T, addr, lambat) ([&]() __attribute__((always_inline)) -> T { \
-    const uint32_t _addr = (uint32_t)(addr);                     \
-    const uint8_t *_p = Ps2Alamat(rdram, _addr);                 \
-    if (__builtin_expect(_p == nullptr, 0))                      \
-        return runtime->lambat(rdram, ctx, _addr);               \
-    T _v; std::memcpy(&_v, _p, sizeof(T)); return _v; }())
-#define READ8(addr) PS2_BACA(uint8_t, addr, Load8)
-#define READ16(addr) PS2_BACA(uint16_t, addr, Load16)
-#define READ32(addr) PS2_BACA(uint32_t, addr, Load32)
-#define READ64(addr) PS2_BACA(uint64_t, addr, Load64)
-#define READ128(addr) PS2_BACA(__m128i, addr, Load128)
-#define PS2_TULIS(T, addr, val, lambat)                          \
-    do {                                                         \
-        const uint32_t _addr = (uint32_t)(addr);                 \
-        const T _v = (T)(val);                                   \
-        uint8_t *_p = Ps2Alamat(rdram, _addr);                   \
-        if (__builtin_expect(_p != nullptr, 1)) std::memcpy(_p, &_v, sizeof(T)); \
-        else runtime->lambat(rdram, ctx, _addr, _v);             \
-    } while (0)
-#define WRITE8(addr, val) PS2_TULIS(uint8_t, addr, val, Store8)
-#define WRITE16(addr, val) PS2_TULIS(uint16_t, addr, val, Store16)
-#define WRITE32(addr, val) PS2_TULIS(uint32_t, addr, val, Store32)
-#define WRITE64(addr, val) PS2_TULIS(uint64_t, addr, val, Store64)
-#define WRITE128(addr, val) PS2_TULIS(__m128i, addr, val, Store128)
+// Jalur cepat: alamat RAM biasa (32 MB pertama) cukup satu pemeriksaan. Cermin RAM, scratchpad, dan register lewat fungsi
+// di luar. Fungsi itu sengaja tidak menerima ctx: register MIPS boleh tetap di register CPU selama pemanggilan.
+template <class T> T ps2BacaLambat(uint8_t *rdram, uint32_t a) noexcept;
+template <class T> void ps2TulisLambat(uint8_t *rdram, uint32_t a, T v) noexcept;
+template <class T> static inline __attribute__((always_inline)) T ps2Baca(uint8_t *rdram, uint32_t a)
+{
+    if (__builtin_expect((a >> 25) != 0u, 0)) return ps2BacaLambat<T>(rdram, a);
+    T v; std::memcpy(&v, rdram + a, sizeof(T)); return v;
+}
+template <class T> static inline __attribute__((always_inline)) void ps2Tulis(uint8_t *rdram, uint32_t a, T v)
+{
+    if (__builtin_expect((a >> 25) != 0u, 0)) return ps2TulisLambat<T>(rdram, a, v);
+    std::memcpy(rdram + a, &v, sizeof(T));
+}
+#define READ8(addr) ps2Baca<uint8_t>(rdram, (uint32_t)(addr))
+#define READ16(addr) ps2Baca<uint16_t>(rdram, (uint32_t)(addr))
+#define READ32(addr) ps2Baca<uint32_t>(rdram, (uint32_t)(addr))
+#define READ64(addr) ps2Baca<uint64_t>(rdram, (uint32_t)(addr))
+#define READ128(addr) ps2Baca<__m128i>(rdram, (uint32_t)(addr))
+#define PS2_TULIS(T, addr, val) ps2Tulis<T>(rdram, (uint32_t)(addr), (T)(val))
+#define WRITE8(addr, val) PS2_TULIS(uint8_t, addr, val)
+#define WRITE16(addr, val) PS2_TULIS(uint16_t, addr, val)
+#define WRITE32(addr, val) PS2_TULIS(uint32_t, addr, val)
+#define WRITE64(addr, val) PS2_TULIS(uint64_t, addr, val)
+#define WRITE128(addr, val) PS2_TULIS(__m128i, addr, val)
 
 // Packed Compare Greater Than (PCGT)
 #define PS2_PCGTW(a, b) _mm_cmpgt_epi32((__m128i)(a), (__m128i)(b))

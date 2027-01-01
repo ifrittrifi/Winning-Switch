@@ -41,8 +41,8 @@ namespace
     constexpr uint32_t WEF_OR = 0x01u;
     constexpr uint32_t WEF_CLEAR = 0x10u;
     constexpr uint32_t WEF_CLEAR_ALL = 0x20u;
-#if defined(PS2X_SIM)
-    constexpr bool kTanpaJeda = true; // waktu virtual murni: hasil simulasi bisa diulang
+#if defined(PS2X_SIM) || defined(__SWITCH__)
+    constexpr bool kTanpaJeda = true; // waktu virtual murni; di Switch iramanya diatur penyegaran layar (antrean frame)
 #else
     constexpr bool kTanpaJeda = false;
 #endif
@@ -184,6 +184,11 @@ void EeScheduler::run()
         if (m_currentThreadId == 0)
         {
             GuestThread *next = selectReady();
+            if (next && next->invocations.empty() && !m_pendingInvocations.empty())
+            {
+                enqueueReady(*next, true);   // interupsi mendahului utas mana pun
+                next = nullptr;
+            }
             if (!next && m_pendingInvocations.empty())
             {
                 copyMainContextToRuntime();
@@ -277,13 +282,10 @@ void EeScheduler::run()
 
         if (!m_pendingInvocations.empty() && running->invocations.empty())
         {
-            GuestInvocation invocation = std::move(m_pendingInvocations.front());
-            m_pendingInvocations.pop_front();
-            if (getRegU32(&invocation.context, 29) == 0u)
-            {
-                SET_GPR_U32(&invocation.context, 29, invocationStackTop());
-            }
-            running->invocations.push_back(std::move(invocation));
+            // Interupsi selalu berjalan di utas interupsi sendiri. Penangan game ini memakai WaitSema; kalau ia menumpang di utas
+            // yang sedang memegang semafor itu, keduanya terkunci selamanya.
+            enqueueReady(*running, true);
+            m_currentThreadId = 0;
             continue;
         }
 
@@ -317,7 +319,13 @@ void EeScheduler::run()
         {
             m_insideInterrupt = !running->invocations.empty() && running->invocations.back().kind == GuestInvocationKind::Interrupt;
             m_guestExecuting.store(true, std::memory_order_release);
+#if defined(PS2X_SIM)
+            static const char *js = std::getenv("JEJAK_SEMA"); const uint32_t pcAwal = context.pc; const int uA = m_currentThreadId;
+#endif
             function(m_rdram, &context, &m_runtime);
+#if defined(PS2X_SIM)
+            if (js) std::fprintf(stderr, "jalan utas=%d pc %x -> %x kini=%d inv=%zu\n", uA, pcAwal, context.pc, m_currentThreadId, running->invocations.size());
+#endif
             m_guestExecuting.store(false, std::memory_order_release);
             m_insideInterrupt = false;
         }
@@ -376,7 +384,9 @@ void EeScheduler::postEvent(EeEvent event)
 }
 
 int32_t g_anggaranEe = 0;
-static constexpr int32_t kAnggaranEe = 512;
+// IOP berjalan di utas sendiri per potong waktu; potongan kecil hanya menambah ongkos serah terima.
+static constexpr uint64_t kIopPotong = 65536;
+static constexpr int32_t kAnggaranEe = 2048;
 bool ps2AnggaranHabis(PS2Runtime *runtime) noexcept
 {
 #if defined(PS2X_SIM)
@@ -390,7 +400,7 @@ bool ps2AnggaranHabis(PS2Runtime *runtime) noexcept
 bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
 {
     advanceGuestCycles(cycles);
-    if (m_iopPendingEeCycles >= kIopBatchEeCycles)
+    if (m_iopPendingEeCycles >= kIopPotong)
     {
         flushIopCycles();
     }
@@ -2181,6 +2191,13 @@ bool EeScheduler::hasReadyAtOrAbovePriority(int priority) const
 
 void EeScheduler::renewTimeSlice()
 {
+    // Siklus utas sebelumnya dilunasi dulu; kalau tidak, utas baru langsung kehabisan jatah dan tidak pernah maju.
+    if (g_anggaranEe != kAnggaranEe)
+    {
+        const uint32_t terpakai = static_cast<uint32_t>(kAnggaranEe - g_anggaranEe);
+        g_anggaranEe = kAnggaranEe;
+        advanceGuestCycles(terpakai);
+    }
     m_sliceEndCycle = m_eeCycle + kDefaultTimeSliceCycles;
     m_timeSliceExpired = false;
 }

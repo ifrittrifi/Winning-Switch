@@ -1,5 +1,13 @@
 #ifndef PS2_RUNTIME_H
 #define PS2_RUNTIME_H
+// ctx tidak disimpan oleh yang dipanggil: penyusun boleh membiarkan register MIPS di register CPU melintasi panggilan lain.
+#ifndef PS2_NE
+#if defined(__clang__)
+#define PS2_NE __attribute__((noescape))
+#else
+#define PS2_NE
+#endif
+#endif
 
 #include <cstring>
 #include <cstdint>
@@ -322,14 +330,14 @@ public:
     RecompiledFunction lookupFunction(uint32_t address);
     bool hasFunction(uint32_t address) const;
     bool dispatchGuestBranch(uint8_t *rdram,
-                             R5900Context *ctx,
+                             PS2_NE R5900Context *ctx,
                              uint32_t targetPc,
                              uint32_t sourcePc,
                              uint32_t fallthroughPc,
                              GuestBranchKind kind,
                              const char *debugName);
     void reportMissingFunction(uint8_t *rdram,
-                               R5900Context *ctx,
+                               PS2_NE R5900Context *ctx,
                                uint32_t targetPc,
                                uint32_t sourcePc,
                                GuestBranchKind kind,
@@ -342,22 +350,24 @@ public:
     static void setIoPaths(const IoPaths &paths);
     static void configureIoPathsFromElf(const std::string &elfPath);
 
-    void SignalException(R5900Context *ctx, PS2Exception exception);
+    void SignalException(PS2_NE R5900Context *ctx, PS2Exception exception);
 
-    void executeVU0Microprogram(uint8_t *rdram, R5900Context *ctx, uint32_t address);
-    void vu0StartMicroProgram(uint8_t *rdram, R5900Context *ctx, uint32_t address);
+    void executeVU0Microprogram(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t address);
+    void vu0StartMicroProgram(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t address);
 
 public:
-    void handleSyscall(uint8_t *rdram, R5900Context *ctx);
-    bool handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encodedSyscallId);   // true = utas berpindah, pemanggil harus kembali
-    void handleBreak(uint8_t *rdram, R5900Context *ctx);
+    void handleSyscall(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void iopTunggu() const;      // utas EE: tunggu potongan IOP yang sedang berjalan
+    void iopParalelMulai();
+    bool handleSyscall(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t encodedSyscallId);   // true = utas berpindah, pemanggil harus kembali
+    void handleBreak(uint8_t *rdram, PS2_NE R5900Context *ctx);
 
-    void handleTrap(uint8_t *rdram, R5900Context *ctx);
-    void handleTLBR(uint8_t *rdram, R5900Context *ctx);
-    void handleTLBWI(uint8_t *rdram, R5900Context *ctx);
-    void handleTLBWR(uint8_t *rdram, R5900Context *ctx);
-    void handleTLBP(uint8_t *rdram, R5900Context *ctx);
-    void clearLLBit(R5900Context *ctx);
+    void handleTrap(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void handleTLBR(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void handleTLBWI(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void handleTLBWR(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void handleTLBP(uint8_t *rdram, PS2_NE R5900Context *ctx);
+    void clearLLBit(PS2_NE R5900Context *ctx);
     void configureGuestHeap(uint32_t guestBase, uint32_t guestLimit = PS2_RAM_SIZE);
     uint32_t guestMalloc(uint32_t size, uint32_t alignment = 16u);
     uint32_t guestCalloc(uint32_t count, uint32_t size, uint32_t alignment = 16u);
@@ -393,19 +403,19 @@ public:
     void setEeSyscallOverride(uint8_t *rdram, uint32_t syscallNumber, uint32_t handler);
     void initializeEeKernelState(uint8_t *rdram);
 
-    uint8_t Load8(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr);
-    uint16_t Load16(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr);
-    uint32_t Load32(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr);
-    uint64_t Load64(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr);
-    __m128i Load128(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr);
+    uint8_t Load8(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr);
+    uint16_t Load16(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr);
+    uint32_t Load32(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr);
+    uint64_t Load64(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr);
+    __m128i Load128(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr);
 
-    void Store8(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr, uint8_t value);
-    void Store16(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr, uint16_t value);
-    void Store32(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr, uint32_t value);
-    void Store64(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr, uint64_t value);
-    void Store128(uint8_t *rdram, R5900Context *ctx, uint32_t vaddr, __m128i value);
+    void Store8(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr, uint8_t value);
+    void Store16(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr, uint16_t value);
+    void Store32(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr, uint32_t value);
+    void Store64(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr, uint64_t value);
+    void Store128(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_t vaddr, __m128i value);
     void kickGifDmaChainFromMMIO(uint8_t *rdram,
-                                 R5900Context *ctx,
+                                 PS2_NE R5900Context *ctx,
                                  uint32_t dPcrValue,
                                  uint32_t dStatValue,
                                  uint32_t tadr,
@@ -460,7 +470,7 @@ private:
     uint32_t allocateGuestBlockLocked(uint32_t size, uint32_t alignment);
     void freeGuestBlockLocked(uint32_t guestAddr);
     void coalesceGuestHeapLocked();
-    void HandleIntegerOverflow(R5900Context *ctx);
+    void HandleIntegerOverflow(PS2_NE R5900Context *ctx);
 
     [[nodiscard]] ps2x::iop::RpcAbi selectIopRpcAbi(const ps2x::iop::RpcAbiRequest &request) const;
     [[nodiscard]] bool canBindIopRpc(uint32_t sid) const noexcept;

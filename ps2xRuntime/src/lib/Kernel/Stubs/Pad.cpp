@@ -55,7 +55,7 @@ namespace ps2_stubs
         struct PadPortState
         {
             bool open = false;
-            bool analogMode = false;  // real pads power up DIGITAL (CURID=4, mode 0x41)
+            bool analogMode = true;   // seperti DualShock 2 dengan lampu ANALOG menyala: game ini tidak menyalakannya sendiri
             bool pressureEnabled = false;
             bool lastUsedOverride = false;
             bool lastUsedBackend = false;
@@ -234,7 +234,7 @@ namespace ps2_stubs
         void initializePadPortLocked(PadPortState &portState, uint32_t dmaAddr)
         {
             portState.open = true;
-            portState.analogMode = false;  // real pads open DIGITAL
+            portState.analogMode = true;
             portState.pressureEnabled = false;
             portState.buttonMask = 0xFFFFu;
             portState.dmaAddr = dmaAddr;
@@ -630,7 +630,7 @@ namespace ps2_stubs
         }
 
         portState->open = true;
-        portState->analogMode = false;     // real pads open DIGITAL
+        portState->analogMode = true;   // lampu ANALOG menyala sejak awal; game ini tidak menyalakannya sendiri
         portState->pressureEnabled = false;
         portState->buttonMask = 0xFFFFu;
         portState->dmaAddr = dmaAddr;
