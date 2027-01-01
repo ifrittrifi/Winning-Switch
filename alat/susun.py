@@ -252,7 +252,7 @@ for k in E:
             for lama,baru_ in daftar:
                 if t.count(lama)!=1: sys.exit(f'tambal {m_} {a_:#x}: {t.count(lama)}x {lama!r}')
                 t=t.replace(lama,baru_)
-            atas.add('extern float g_lebarX;\n'); sudah_tambal.add((k,al))
+            atas.add('extern float g_lebarX; bool ps2Menunggu(PS2Runtime *runtime) noexcept;\n'); sudah_tambal.add((k,al))
         kun=(k,al) if (k,al) in GANTI else next(((k,int(x,16)) for x in re.findall(r'^entry_([0-9a-f]+)_',f) if (k,int(x,16)) in GANTI),None)
         if kun:
             nm,asli=GANTI[kun]; terpakai.add(kun); fn=f[:-4]

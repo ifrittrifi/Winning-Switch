@@ -284,7 +284,8 @@ public:
     void run();
     void requestStop();
     void postEvent(EeEvent event);
-    [[nodiscard]] bool checkpointDue(uint32_t cycles = kGeneratedCheckpointCycles) noexcept;
+    [[nodiscard]] bool lompatMenunggu(uint32_t terpakai) noexcept;
+    bool checkpointDue(uint32_t cycles = kGeneratedCheckpointCycles) noexcept;
     // Advances EE time and runs the IOP up to it immediately.
     void accountCycles(uint32_t cycles) noexcept;
     [[nodiscard]] bool isExecutingGuest() const noexcept;

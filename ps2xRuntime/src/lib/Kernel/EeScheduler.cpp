@@ -385,7 +385,7 @@ void EeScheduler::postEvent(EeEvent event)
 
 int32_t g_anggaranEe = 0;
 // IOP berjalan di utas sendiri per potong waktu; potongan kecil hanya menambah ongkos serah terima.
-static constexpr uint64_t kIopPotong = 65536;
+static constexpr uint64_t kIopPotong = 262144;   // 0,9 ms waktu PS2; saat EE menganggur tetap diserahkan langsung
 static constexpr int32_t kAnggaranEe = 2048;
 bool ps2AnggaranHabis(PS2Runtime *runtime) noexcept
 {
@@ -395,6 +395,26 @@ bool ps2AnggaranHabis(PS2Runtime *runtime) noexcept
     const uint32_t terpakai = static_cast<uint32_t>(kAnggaranEe - g_anggaranEe);
     g_anggaranEe = kAnggaranEe;
     return runtime->eeCheckpointDue(terpakai);
+}
+
+// Dipanggil dari loop yang hanya menunggu penghitung vsync: majukan waktu maya ke kejadian berikutnya tanpa menjalankan putarannya.
+bool ps2Menunggu(PS2Runtime *runtime) noexcept
+{
+    const uint32_t terpakai = static_cast<uint32_t>(kAnggaranEe - g_anggaranEe) + 32u;
+    g_anggaranEe = kAnggaranEe;
+    return runtime->eeScheduler().lompatMenunggu(terpakai);
+}
+bool EeScheduler::lompatMenunggu(uint32_t terpakai) noexcept
+{
+    advanceGuestCycles(terpakai);
+    uint64_t sampai = m_nextDeadlineCycle.load(std::memory_order_acquire);
+    if (sampai == 0u)
+        sampai = m_eeCycle + 2048u;
+    const GuestThread *running = currentThread();
+    if (running != nullptr && hasReadyAtOrAbovePriority(running->currentPriority))
+        sampai = std::min(sampai, m_sliceEndCycle);
+    const uint64_t jauh = sampai > m_eeCycle ? sampai - m_eeCycle : 1u;
+    return checkpointDue(static_cast<uint32_t>(std::min<uint64_t>(jauh, 262144u)));   // bertahap: IOP dan timer tetap ikut maju
 }
 
 bool EeScheduler::checkpointDue(uint32_t cycles) noexcept

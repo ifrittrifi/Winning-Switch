@@ -37,7 +37,7 @@ static bool g_kosong;
 bool gpuSimMulai(int skala, bool keduanya)
 {
     g_kosong = std::getenv("GPU_KOSONG") != nullptr;                 // hanya perekam, untuk mengukur beban CPU
-    if (g_kosong) { g_gsKeduanya = false; static GsRekam rekam({gsSinyal, nullptr, nullptr}); g_gsRekam = &rekam; return true; }
+    if (g_kosong) { g_gsKeduanya = std::getenv("GPU_KEDUA") != nullptr; static GsRekam rekam({gsSinyal, nullptr, nullptr}); g_gsRekam = &rekam; return true; }
     void *h = dlopen("/opt/lavapipe/libvulkan_lvp.so", RTLD_NOW | RTLD_LOCAL);
     if (!h) { std::fprintf(stderr, "%s\n", dlerror()); return false; }
     auto neg = reinterpret_cast<VkResult (*)(uint32_t *)>(dlsym(h, "vk_icdNegotiateLoaderICDInterfaceVersion")); uint32_t v = 5; if (neg) neg(&v);
@@ -80,6 +80,23 @@ void gpuSimVsync(uint64_t dispfb, uint64_t display)
     auto f = g_gsRekam->selesai(dispfb, display);
     if (!g_kosong) gambar(f.get(), -1);
     g_gsRekam->kembalikan(std::move(f));
+}
+// Putar rekaman GS (pitags) di lavapipe dan potret frame terakhir; argv: berkas, keluaran, frame ke-
+int gpuSimPutar(const char *b, const char *keluar, int maks)
+{
+    if (!gpuSimMulai(2, false)) return 1;
+    FILE *f = std::fopen(b, "rb"); if (!f) return 2;
+    std::vector<uint8_t> v(4u << 20); if (std::fread(v.data(), 1, v.size(), f) != v.size()) return 3;
+    auto &g = *g_gsRekam; g.isiVram(v.data());
+    uint32_t k[2]; int n = 0;
+    while (std::fread(k, 4, 2, f) == 2)
+    {
+        v.resize(k[1]); if (std::fread(v.data(), 1, k[1], f) != k[1]) break;
+        uint64_t a[2]; if (k[0] >= 2) std::memcpy(a, v.data(), 16);
+        if (k[0] < 2) g.paket(v.data(), k[1], k[0]); else if (k[0] == 2) g.register_(uint8_t(a[0]), a[1]);
+        else { auto fr = g.selesai(a[0], a[1]); gambar(fr.get(), -1); g.kembalikan(std::move(fr)); if (++n >= maks) break; }
+    }
+    extern void gpuSimPotret(const char *); gpuSimPotret(keluar); extern void gpuSimStatus(); gpuSimStatus(); return 0;
 }
 void gpuSimPotret(const char *b)
 {

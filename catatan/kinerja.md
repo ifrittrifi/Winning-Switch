@@ -35,3 +35,29 @@ dengan zona mati 12%.
 - Satu pertandingan penuh Winter + Rain sampai layar hasil, tanpa crash. Main acak 65.000 vsync dengan utas GS dan IOP terpisah, tanpa macet.
 - Stik kiri kanan/kiri/bawah/diam dari titik simpan yang sama: pemain bergerak sesuai arah dan diam saat dilepas.
 - Layar lebar diperiksa di menu utama, semua mode, edit, latihan, pengaturan, formasi, jeda, dan pertandingan.
+
+## Setelah log 663bd7f (pertandingan 44-59 vsync/detik)
+
+[T] Per vsync: ee=12,6-17 ms, gs=9-16,5 ms, iop=7-12,7 ms. EE banyak menunggu IOP. Yang diubah:
+
+- **Tunggu vsync**: gim berputar membaca penghitung vsync (93 ribu putaran per frame di 0x139AC8/AE8/B18). Sekarang waktu maya
+  langsung dimajukan ke kejadian berikutnya (`ps2Menunggu`, dipasang lewat `alat/tambal.py`).
+- **IOP**: penafsir berdekode (`IopCpuCore::runFast`), 3,8 kali lebih ringan. Dicocokkan dengan jalur lama: 80.000 potongan acak,
+  6,5 juta instruksi, register dan RAM sama semua (simulator, `IOP_BANDING=1`).
+- **Serah terima utas** dikelompokkan: membangunkan utas lain memakan 25% waktu utas EE.
+- **Jalur GS**: pembongkar VIF per bentuk data, untai segitiga diproses vektor, segitiga di luar layar dibuang, palet yang sama
+  tidak dimuat ulang, penjepitan akumulator VU dihapus. Gambar dibandingkan dengan sebelumnya: identik.
+- **Profil kompiler**: `alat/profil.profdata.gz` dipakai clang saat build (3-10%). Dibuat dengan `PGO=1` di `buat_ninja_sim.py`,
+  `alat/uji/main_profil.py`, perintah simulator `profiltulis`, lalu `llvm-profdata merge -sparse`.
+
+[S] PC, 1200 vsync pertandingan Winter + Rain: EE 2,19 -> 1,3-1,4 ms, GS 1,85 -> 1,0-1,2 ms, IOP 1,28 -> 0,5 ms per vsync.
+
+Log: `[cpu]` kini memuat `tampil` (utas layar) dan waktu menunggu `ee->iop` serta `layar/gpu`. Bila `layar/gpu` besar sementara
+ee dan gs kecil, yang menahan adalah GPU.
+
+## Selebrasi hitam
+
+Adegan jarak dekat memakai efek latar kabur: tingkat kabur ditulis ke alfa saja (FBMSK), layar dikecilkan ke memori Z, lalu
+ditempel kembali dengan DATE. Perekam dulu menulis warnanya juga, jadi layar hitam. Sekarang FBMSK alfa, campuran FIX, DATE, FBA,
+REGION_CLAMP, dan target yang membaca dirinya sendiri didukung. Dicocokkan dengan perender lunak memakai rekaman GS
+(`pitags`, `PUTAR=1`, `PUTAR_LUNAK=1`).

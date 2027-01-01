@@ -182,6 +182,7 @@ void sub_001BED48_0x1bed48(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTR
 void sub_001BEF00_0x1bef00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 void sub_001C0AB0_0x1c0ab0(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
+extern float g_lebarX; bool ps2Menunggu(PS2Runtime *runtime) noexcept;
 namespace m_main {
 void sub_00136330_0x136330(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 if (__builtin_expect(ctx->pc != 0x136330u, 0)) switch (ps2Lanjut(ctx->pc)) {
@@ -6030,7 +6031,7 @@ label_139ad0:
 const bool branch_taken_0x139ae0 = (GPR_U64(ctx, 16) == GPR_U64(ctx, 2));
 if (branch_taken_0x139ae0) {
 ctx->pc = 0x139AC8u;
-if (PS2_CEK(32)) {
+if (::ps2Menunggu(runtime)) {
 return;
 }
 goto label_139ac8;
@@ -6050,7 +6051,7 @@ SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)GPR_U64(ctx, 3)) ? 1 
 const bool branch_taken_0x139b08 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
 if (branch_taken_0x139b08) {
 ctx->pc = 0x139AE8u;
-if (PS2_CEK(32)) {
+if (::ps2Menunggu(runtime)) {
 return;
 }
 goto label_139ae8;
@@ -6076,7 +6077,7 @@ SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)GPR_U64(ctx, 3)) ? 1 
 const bool branch_taken_0x139b38 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
 if (branch_taken_0x139b38) {
 ctx->pc = 0x139B18u;
-if (PS2_CEK(32)) {
+if (::ps2Menunggu(runtime)) {
 return;
 }
 goto label_139b18;

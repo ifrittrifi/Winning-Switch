@@ -31,7 +31,13 @@ kompilasi)
   DEF="-D__SWITCH__ -D_GNU_SOURCE -DUSE_SSE2NEON -DPS2X_HAS_FFMPEG=0 -DPS2_RUNTIME_LOGS=0"
   INC="-I$RT/platform/sim -I$RT/include -I$RT/src/lib -I$RT/src/lib/Kernel -I$REPO/ps2xIOP/include -I$REPO/ps2xIOP/src -I$REPO/rekompilasi -I$S2N"
   export CLANG="$CLANGPP --target=aarch64-none-elf --sysroot=$DKA/aarch64-none-elf -mcpu=cortex-a57+crypto -fPIE -femulated-tls $inc $DEF $INC -std=c++20 -O2 -fno-fast-math -ffp-contract=off -fno-strict-aliasing -w"
-  KOMPILER=$($CLANGPP --version | head -1; "$GXX" --version | head -1)
+  # Profil pertandingan (dibuat simulator, lihat catatan/kinerja.md): kompiler menata jalur yang sering dilewati.
+  PROFIL=-
+  if gzip -dc "$REPO/alat/profil.profdata.gz" > "$OUT/profil.profdata" && echo 'int a(int x){return x?1:2;}' | $CLANG -fprofile-instr-use="$OUT/profil.profdata" -x c++ -c - -o /dev/null; then
+    PROFIL=$(sha256sum < "$OUT/profil.profdata" | cut -c1-16); CLANG="$CLANG -fprofile-instr-use=$OUT/profil.profdata"
+  else echo "profil tidak terpakai oleh $CLANGPP"; fi
+  echo "profil: $PROFIL"
+  KOMPILER=$(echo "$PROFIL"; $CLANGPP --version | head -1; "$GXX" --version | head -1)
   H_RT=$( { echo "$KOMPILER $CLANG"; cd "$REPO" && find ps2xRuntime ps2xIOP -name '*.h' -o -name '*.inc' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
   H_GM=$( { echo "$KOMPILER $CLANG"; cd "$REPO" && find ps2xRuntime/include rekompilasi -name '*.h' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
   export O OUT CACHE H_RT H_GM REPO PAKAI_CACHE=${PAKAI_CACHE:-0}

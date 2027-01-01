@@ -159,7 +159,7 @@ void sub_001BBBC8_0x1bbbc8(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTR
 void sub_001BED48_0x1bed48(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 void sub_001BEF00_0x1bef00(uint8_t* PS2_RESTRICT, PS2_NE R5900Context* PS2_RESTRICT, PS2Runtime*);
 }
-extern float g_lebarX;
+extern float g_lebarX; bool ps2Menunggu(PS2Runtime *runtime) noexcept;
 namespace m_main {
 void sub_00124E70_0x124e70(uint8_t* PS2_RESTRICT rdram, PS2_NE R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime) {
 if (__builtin_expect(ctx->pc != 0x124e70u, 0)) switch (ps2Lanjut(ctx->pc)) {

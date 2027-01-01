@@ -6,7 +6,7 @@ layout(location = 3) in uint kabut;
 layout(location = 0) out vec4 oWarna;
 layout(location = 1) out vec3 oStq;
 layout(location = 2) out float oKabut;
-layout(push_constant) uniform P { vec4 skala; vec4 fogcol; } p;
+layout(push_constant) uniform P { vec4 skala; vec4 fogcol; vec4 klem; } p;
 void main() {
     gl_Position = vec4(pos.xy * p.skala.xy + p.skala.zw, pos.z, 1.0);
     oWarna = warna;

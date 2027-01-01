@@ -31,6 +31,57 @@ std::function<void(uint32_t, uint32_t)> g_vu0Mscal;
 
 namespace
 {
+    // Satu versi per bentuk data: ukuran salinan tetap dan tanpa percabangan di dalam loop.
+    using Bongkar = void (*)(const uint8_t *p, uint8_t *vu, uint32_t n, uint32_t o, uint32_t langkah, uint32_t batas, __m128i baris);
+    template <uint32_t VN, uint32_t VL, bool NOL>
+    void bongkarBentuk(const uint8_t *__restrict p, uint8_t *__restrict vu, uint32_t n, uint32_t o, const uint32_t langkah, const uint32_t batas, const __m128i baris)
+    {
+        constexpr uint32_t ukuran = (VN + 1u) * (4u >> VL);
+        for (; n; --n, p += ukuran, o = (o + langkah) & batas)
+        {
+            __m128i v;
+            if constexpr (VL == 1u)
+            {
+                uint64_t m = 0;
+                std::memcpy(&m, p, ukuran);
+                v = _mm_cvtsi64_si128(static_cast<long long>(m));
+                v = NOL ? _mm_unpacklo_epi16(v, _mm_setzero_si128()) : _mm_srai_epi32(_mm_unpacklo_epi16(v, v), 16);
+            }
+            else if constexpr (VL == 2u)
+            {
+                uint32_t m = 0;
+                std::memcpy(&m, p, ukuran);
+                v = _mm_cvtsi32_si128(static_cast<int>(m));
+                if constexpr (NOL) v = _mm_unpacklo_epi16(_mm_unpacklo_epi8(v, _mm_setzero_si128()), _mm_setzero_si128());
+                else { v = _mm_unpacklo_epi8(v, v); v = _mm_srai_epi32(_mm_unpacklo_epi16(v, v), 24); }
+            }
+            else if constexpr (VN == 3u)
+                v = _mm_loadu_si128(reinterpret_cast<const __m128i *>(p));
+            else
+            {
+                uint64_t a = 0, b = 0;
+                std::memcpy(&a, p, VN == 0u ? 4 : 8);
+                if constexpr (VN == 2u) std::memcpy(&b, p + 8, 4);
+                v = _mm_set_epi64x(static_cast<long long>(b), static_cast<long long>(a));
+            }
+            if constexpr (VN == 0u)
+                v = _mm_shuffle_epi32(v, 0);
+            v = _mm_add_epi32(v, baris);
+            __m128i *q = reinterpret_cast<__m128i *>(vu + o);
+            if constexpr (VN == 3u || VN == 0u)
+                _mm_storeu_si128(q, v);
+            else
+            {
+                _mm_storel_epi64(q, v);
+                if constexpr (VN == 2u) { const int z = _mm_cvtsi128_si32(_mm_shuffle_epi32(v, 2)); std::memcpy(vu + o + 8, &z, 4); }
+            }
+        }
+    }
+#define B4(VL, N) bongkarBentuk<0, VL, N>, bongkarBentuk<1, VL, N>, bongkarBentuk<2, VL, N>, bongkarBentuk<3, VL, N>
+    const Bongkar kBongkar[32] = {B4(0, false), B4(1, false), B4(2, false), nullptr, nullptr, nullptr, nullptr,
+                                  B4(0, true), B4(1, true), B4(2, true), nullptr, nullptr, nullptr, nullptr};
+#undef B4
+
     // UNPACK dipakai bersama oleh VIF0 dan VIF1. Mengembalikan jumlah byte data yang dikonsumsi.
     uint32_t bongkarUnpack(VIFRegisters &regs, uint8_t *vuData, uint32_t vuSize, uint8_t opcode, uint16_t imm, uint8_t num,
                            const uint8_t *data, uint32_t pos, uint32_t sizeBytes)
@@ -54,47 +105,7 @@ namespace
                 const uint8_t *p = data + pos;
                 const bool nol = (imm & 0x4000u) != 0u;
                 const __m128i baris = (regs.mode & 3u) == 1u ? _mm_loadu_si128(reinterpret_cast<const __m128i *>(regs.row)) : _mm_setzero_si128();
-                for (uint32_t i = 0; i < n; ++i, p += ukuran, o = (o + langkah) & batas)
-                {
-                    __m128i v;
-                    alignas(16) uint32_t t[4];
-                    if (vl0 == 1u)
-                    {
-                        uint64_t m = 0;
-                        std::memcpy(&m, p, ukuran);
-                        v = _mm_cvtsi64_si128(static_cast<long long>(m));
-                        v = nol ? _mm_unpacklo_epi16(v, _mm_setzero_si128()) : _mm_srai_epi32(_mm_unpacklo_epi16(v, v), 16);
-                    }
-                    else if (vl0 == 2u)
-                    {
-                        uint32_t m = 0;
-                        std::memcpy(&m, p, ukuran);
-                        v = _mm_cvtsi32_si128(static_cast<int>(m));
-                        if (nol) v = _mm_unpacklo_epi16(_mm_unpacklo_epi8(v, _mm_setzero_si128()), _mm_setzero_si128());
-                        else { v = _mm_unpacklo_epi8(v, v); v = _mm_srai_epi32(_mm_unpacklo_epi16(v, v), 24); }
-                    }
-                    else if (vn0 == 3u)
-                        v = _mm_loadu_si128(reinterpret_cast<const __m128i *>(p));
-                    else
-                    {
-                        t[0] = t[1] = t[2] = t[3] = 0;
-                        std::memcpy(t, p, ukuran);
-                        v = _mm_load_si128(reinterpret_cast<const __m128i *>(t));
-                    }
-                    if (vn0 == 0u)
-                        v = _mm_shuffle_epi32(v, 0);
-                    v = _mm_add_epi32(v, baris);
-                    __m128i *q = reinterpret_cast<__m128i *>(vuData + o);
-                    if (vn0 == 3u || vn0 == 0u)
-                        _mm_storeu_si128(q, v);
-                    else if (vn0 == 1u)
-                        _mm_storel_epi64(q, v);
-                    else
-                    {
-                        const __m128i w = _mm_loadu_si128(q);
-                        _mm_storeu_si128(q, _mm_blend_epi16(v, w, 0xC0));
-                    }
-                }
+                kBongkar[vn0 | vl0 << 2 | (nol ? 16u : 0u)](p, vuData, n, o, langkah, batas, baris);
                 return total;
             }
         }

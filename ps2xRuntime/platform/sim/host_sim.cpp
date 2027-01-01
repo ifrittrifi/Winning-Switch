@@ -124,7 +124,12 @@ static void lapor(unsigned maks) {
 void simTumpukan(FILE *f) { void *b[48]; int n = backtrace(b, 48); std::fputs("  TUMPUK", f); for (int i = 2; i < n; ++i) { auto s = namaFn(b[i]); size_t p = s.rfind("_0x"); if (p != s.npos) std::fprintf(f, " %s", s.c_str() + p + 3); } std::fputc('\n', f); }
 void iopHitung(uint64_t &, uint64_t &);
 PS2Memory *g_memSim; PS2Runtime *g_rtSim;
+#include "../../src/lib/gpu/gs_rekam.h"
+extern GsRekam *g_gsRekam; int gpuSimPutar(const char *, const char *, int);
 bool gpuSimMulai(int, bool); void gpuSimVsync(uint64_t, uint64_t); void gpuSimPotret(const char *); void gpuSimStatus();
+#if defined(PS2X_PGO)
+void profilTulis(const char *);
+#endif
 extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
 {
     {
@@ -176,6 +181,11 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         else if (k == "lambat") { extern uint64_t g_hitungLambat[4]; uint64_t w = 0, t = 0; iopHitung(w, t); std::printf("lambat cermin=%llu scratch=%llu io=%llu iop-kerja=%.0fms iop-tunggu=%.0fms\n", (unsigned long long)g_hitungLambat[0], (unsigned long long)g_hitungLambat[1], (unsigned long long)g_hitungLambat[2], w/1e6, t/1e6); }
         else if (k == "lempar") { extern uint64_t g_lemparEe; std::printf("lempar=%llu\n", (unsigned long long)g_lemparEe); }
         else if (k == "catat2d") { extern FILE *g_catat2D; g_catat2D = std::fopen(a, "w"); }
+        else if (k == "sidikiop") { extern uint64_t g_iopSidik; std::printf("sidik suara %016llx tak=%llu\n", (unsigned long long)g_iopSidik, g_gsRekam ? (unsigned long long)g_gsRekam->hitung.takDidukung : 0ull); }
+        else if (k == "pitags") { extern FILE *g_gsPita; if (g_gsPita) { std::fclose(g_gsPita); g_gsPita = nullptr; } else { FILE *f = std::fopen(a, "wb"); std::vector<uint8_t> v(4u << 20); g_gsRekam->salinVram(v.data()); std::fwrite(v.data(), 1, v.size(), f); g_gsPita = f; } }
+#if defined(PS2X_PGO)
+        else if (k == "profiltulis") { profilTulis(a); }
+#endif
         else if (k == "gscatat") { extern FILE *g_gsCatat; if (g_gsCatat) { std::fclose(g_gsCatat); g_gsCatat = nullptr; } else g_gsCatat = std::fopen(a, "w"); }
         else if (k == "pantau") pantauan(rt.memory().getRDRAM() + std::strtoul(a, nullptr, 0));
         else if (k == "gs") { auto &g = rt.memory().gs(); auto &m = rt.memory();
@@ -209,7 +219,22 @@ int main(int argc, char **argv)
 {
     // argumen: elf iso folder-mc [pipa]
     signal(SIGSEGV, jatuh); signal(SIGABRT, jatuh); signal(SIGFPE, jatuh); signal(SIGILL, jatuh); signal(SIGBUS, jatuh);
+    if (std::getenv("PUTAR")) return gpuSimPutar(argv[1], argv[2], std::atoi(argv[3]));
     static PS2Runtime rt;
+    if (std::getenv("PUTAR_LUNAK"))                                  // acuan: pita yang sama lewat perender lunak
+    {
+        rt.initialize("sim");
+        FILE *f = std::fopen(argv[1], "rb"); std::vector<uint8_t> v(4u << 20); if (!f || std::fread(rt.memory().getGSVRAM(), 1, 4u << 20, f) != 4u << 20) return 1;
+        uint32_t k[2]; int n = 0;
+        while (std::fread(k, 4, 2, f) == 2)
+        {
+            v.resize(k[1]); if (std::fread(v.data(), 1, k[1], f) != k[1]) break;
+            uint64_t a[2]; if (k[0] >= 2) std::memcpy(a, v.data(), 16);
+            if (k[0] < 2) rt.gs().processGIFPacket(v.data(), k[1]); else if (k[0] == 2) rt.gs().writeRegister(uint8_t(a[0]), a[1]);
+            else if (++n >= std::atoi(argv[3])) { auto &g = rt.memory().gs(); g.pmode = 0x8001; g.smode2 = 1; g.dispfb1 = a[0]; g.display1 = a[1]; break; }
+        }
+        potret(rt, argv[2]); return 0;
+    }
     static std::string elf = argv[1];
     if (citraBuka(argv[2])) { const std::string d = elf.substr(0, elf.rfind('/')); ::mkdir(d.c_str(), 0777); citraSalinKecil(d, 12u << 20); }
     else std::puts("ISO tidak dikenali");

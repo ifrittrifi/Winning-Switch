@@ -18,6 +18,9 @@
 #include "imports/iop_vblank.h"
 #include "iop_emulator_const.h"
 
+#include <cstring>
+#include <cstdio>
+#include <cstdlib>
 #include <algorithm>
 #include <functional>
 #include <cctype>
@@ -27,6 +30,9 @@
 #include <sstream>
 #include <utility>
 
+#if defined(PS2X_SIM)
+uint64_t g_iopSidik = 1;   // sidik suara + jumlah instruksi, untuk membandingkan dua jalur CPU
+#endif
 namespace ps2x::iop::detail
 {
     namespace
@@ -237,15 +243,18 @@ namespace ps2x::iop::detail
             host.log(level, text);
         }
 
+#if defined(PS2X_SIM)
+        const bool kCepat = std::getenv("IOP_LAMBAT") == nullptr;   // pembanding di simulasi
+#else
+        static constexpr bool kCepat = true;
+#endif
+        bool interruptDeliverable(const CpuState &cpu) const
+        {
+            return (cpu.cop0[12] & 3u) == 1u && memory.interruptControl() != 0u && (memory.interruptStatus() & memory.interruptMask()) != 0u;
+        }
         bool checkInterrupt(CpuState &cpu)
         {
-            const uint32_t status = cpu.cop0[12];
-            if ((status & 1u) == 0u)
-                return false;
-            if ((status & 0x2u) != 0u)
-                return false;
-            const bool pending = memory.interruptControl() != 0u && (memory.interruptStatus() & memory.interruptMask()) != 0u;
-            if (!pending)
+            if (!interruptDeliverable(cpu))
                 return false;
             cpu.cop0[13] |= 0x400u;
             cpuCore.raiseException(cpu, 0u, cpu.pc, false);
@@ -457,6 +466,47 @@ namespace ps2x::iop::detail
             const uint64_t start = totalInstructions;
             while (!cpu.stopped && !cpu.yielded && totalInstructions - start < instructionBudget)
             {
+                // Instruksi biasa dijalankan sekaligus sampai kejadian berikutnya; sisanya lewat step() satu per satu.
+                if (kCepat && !interruptDeliverable(cpu))
+                {
+                    uint64_t n = instructionBudget - (totalInstructions - start);
+                    if (!servicingDmaInterrupts && earliestDmaInterrupt != UINT64_MAX)
+                        n = std::min(n, earliestDmaInterrupt > totalCycles ? earliestDmaInterrupt - totalCycles : 0u);
+                    if (!servicingGuestCallbacks && !pendingGuestCallbacks.empty())
+                        n = std::min(n, pendingGuestCallbacks.begin()->first > totalCycles ? pendingGuestCallbacks.begin()->first - totalCycles : 0u);
+#if defined(PS2X_SIM)
+                    static const bool banding = std::getenv("IOP_BANDING") != nullptr; static uint32_t acak = 1;
+                    std::vector<uint8_t> ramLama; CpuState cpuLama;
+                    if (banding && ((acak = acak * 1664525u + 1013904223u) >> 26) == 0u) { ramLama.assign(memory.ramData(), memory.ramData() + kRamSize); cpuLama = cpu; }
+#endif
+                    if (const uint32_t jalan = cpuCore.runFast(cpu, static_cast<uint32_t>(n)))
+                    {
+#if defined(PS2X_SIM)
+                        if (!ramLama.empty())
+                        {
+                            static uint64_t cocok, beda, ins;
+                            std::vector<uint8_t> ramCepat(memory.ramData(), memory.ramData() + kRamSize);
+                            std::memcpy(memory.ramData(), ramLama.data(), kRamSize);
+                            for (uint32_t i = 0; i < jalan; ++i) (void)cpuCore.executeInstruction(cpuLama);
+                            auto nilai = [](CpuState &c, uint32_t g) { return c.pendingLoad && c.pendingLoadReg == g ? c.pendingLoadValue : c.gpr[g]; };
+                            bool sama = cpu.pc == cpuLama.pc && cpu.hi == cpuLama.hi && cpu.lo == cpuLama.lo && cpu.branchPending == cpuLama.branchPending && (!cpu.branchPending || cpu.branchTarget == cpuLama.branchTarget) && !std::memcmp(ramCepat.data(), memory.ramData(), kRamSize);
+                            for (uint32_t g = 1; g < 32; ++g) sama &= nilai(cpu, g) == nilai(cpuLama, g);
+                            ++(sama ? cocok : beda); ins += jalan;
+                            if (!sama && beda < 10) { std::fprintf(stderr, "[banding] beda: n=%u pc %x/%x\n", jalan, cpu.pc, cpuLama.pc); for (uint32_t g = 1; g < 32; ++g) if (nilai(cpu, g) != nilai(cpuLama, g)) std::fprintf(stderr, "  r%u %x/%x\n", g, nilai(cpu, g), nilai(cpuLama, g)); }
+                            if ((cocok + beda) % 20000 == 0) std::fprintf(stderr, "[banding] cocok=%llu beda=%llu instruksi=%llu\n", (unsigned long long)cocok, (unsigned long long)beda, (unsigned long long)ins);
+                            std::memcpy(memory.ramData(), ramCepat.data(), kRamSize);
+                        }
+#endif
+                        totalInstructions += jalan;
+                        totalCycles += jalan;
+                        if (!servicingDmaInterrupts && totalCycles >= earliestDmaInterrupt)
+                            servicePendingDmaInterrupts();
+                        if (!servicingGuestCallbacks && !pendingGuestCallbacks.empty())
+                            servicePendingGuestCallbacks();
+                        if (totalInstructions - start >= instructionBudget || cpu.stopped || cpu.yielded || jalan == n)
+                            continue;
+                    }
+                }
                 if (!step(cpu))
                     break;
                 if (!servicingDmaInterrupts && totalCycles >= earliestDmaInterrupt)
@@ -709,6 +759,10 @@ namespace ps2x::iop::detail
                 servicePendingDmaInterrupts();
                 if (spu2Output.size() >= kFlushFrames * 2u)
                 {
+#if defined(PS2X_SIM)
+                    for (const int16_t x : spu2Output) g_iopSidik = (g_iopSidik ^ static_cast<uint16_t>(x)) * 0x100000001B3ull;
+                    g_iopSidik += totalInstructions;
+#endif
                     host.audioOutput(spu2Output.data(), spu2Output.size() / 2u);
                     spu2Output.clear();
                 }

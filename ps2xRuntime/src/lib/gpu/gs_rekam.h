@@ -2,6 +2,8 @@
 #pragma once
 #include <cstdint>
 #include <memory>
+#include <new>
+#include <utility>
 #include <vector>
 
 struct GpVertex            // 28 byte
@@ -14,14 +16,16 @@ struct GpVertex            // 28 byte
     uint32_t kabut;
 };
 
-enum : uint8_t { CAMPUR_MATI, CAMPUR_BIASA, CAMPUR_TAMBAH };          // (Cs-Cd)*As+Cd ; Cs*As+Cd
+enum : uint8_t { CAMPUR_MATI, CAMPUR_BIASA, CAMPUR_TAMBAH, CAMPUR_TETAP, CAMPUR_TAMBAH_TETAP };   // (Cs-Cd)*As+Cd ; Cs*As+Cd ; sama dengan FIX
+enum : uint8_t { TULIS_SEMUA = 1, TULIS_ALFA = 2, TULIS_WARNA = 3 };  // GpKunciPipa::alfaTulis (FBMSK)
+enum : uint8_t { KH_FBA = 1, KH_DATE0 = 2, KH_DATE1 = 4, KH_KLEM = 8, KH_ALFA16 = 16, KH_DARI_TARGET = 32 };   // GpKunciPipa::khusus
 enum : uint8_t { Z_MATI, Z_SELALU, Z_GEQUAL, Z_GREATER };
 
 struct GpKunciPipa
 {
     uint8_t campur, zUji, zTulis, alfaTulis;
     uint8_t tme, tfx, tcc, kabut;
-    uint8_t atst, aref, garis, cadang;
+    uint8_t atst, aref, garis, khusus;
     bool operator==(const GpKunciPipa &o) const = default;
 };
 
@@ -34,6 +38,9 @@ struct GpGambar
     uint8_t sampler;       // bit0 clamp U, bit1 clamp V, bit2 linear, bit3 mip
     uint16_t x0, y0, x1, y1;                                          // gunting (x1,y1 eksklusif)
     uint32_t fogcol;
+    uint8_t tetap;         // FIX untuk CAMPUR_*TETAP, 128 = 1
+    uint16_t klem[4];      // REGION_CLAMP: u min, u maks, v min, v maks (texel); dipakai bila KH_KLEM
+    uint16_t texW, texH;
     uint64_t tekstur;      // kunci isi; 0 = tanpa; bit63 = target gambar nomor (kunci & 0xFF)
     uint32_t awal, jumlah; // indeks
 };
@@ -41,10 +48,17 @@ struct GpGambar
 struct GpTekstur { uint64_t kunci; uint16_t w, h; uint8_t mip; uint32_t awal; };   // awal: byte di GpFrame::piksel (RGBA8)
 struct GpTarget { uint32_t fbp, zbp; uint16_t w, h; };
 
+// vector yang tidak mengisi nol saat resize(): isinya selalu langsung ditulis penuh.
+template <class T> struct TanpaNol : std::allocator<T>
+{
+    template <class U> struct rebind { using other = TanpaNol<U>; };
+    template <class U> void construct(U *p) noexcept { ::new (static_cast<void *>(p)) U; }
+    template <class U, class... A> void construct(U *p, A &&...a) { ::new (static_cast<void *>(p)) U(std::forward<A>(a)...); }
+};
 struct GpFrame
 {
-    std::vector<GpVertex> titik;
-    std::vector<uint32_t> indeks;
+    std::vector<GpVertex, TanpaNol<GpVertex>> titik;
+    std::vector<uint32_t, TanpaNol<uint32_t>> indeks;
     std::vector<GpGambar> gambar;
     std::vector<GpTekstur> tekstur;
     std::vector<uint8_t> piksel;
@@ -71,6 +85,8 @@ public:
     ~GsRekam();
     void paket(const uint8_t *data, uint32_t ukuran, bool dariVu1 = false);
     void register_(uint8_t reg, uint64_t nilai);
+    void salinVram(uint8_t *ke);                                       // simulasi: isi VRAM 4 MB saat ini
+    void isiVram(const uint8_t *dari);
     uint32_t bacaBalik(uint8_t *tujuan, uint32_t maks);
     // Ambil frame yang terkumpul; dispfb menentukan target yang ditampilkan. null bila tidak ada gambar baru.
     std::unique_ptr<GpFrame> selesai(uint64_t dispfb, uint64_t display);

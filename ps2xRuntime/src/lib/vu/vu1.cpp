@@ -222,11 +222,11 @@ L1af0_0:
 {/*1b28*/ V t=BERSIH(MULV(v30,BC(v1,3))); v4=LD(((uint32_t)(i4+1)&0x3ffu)); v30=t; s0=TANDA(t,15);}
 {/*1b30*/ V t=BERSIH(MULV(v29,BC(v1,3))); v29=t; s1=TANDA(t,15);}
 {/*1b38*/ V t=BERSIH(MULV(v28,BC(v1,3))); i5=LDW(((uint32_t)(i13+0)&0x3ffu),3); v28=t; s2=TANDA(t,15);}
-{/*1b40*/ V t=BERSIH(v31); i8=LDW(((uint32_t)(i6+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
+{/*1b40*/ V t=v31; i8=LDW(((uint32_t)(i6+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
 sv=s0;
-{/*1b48*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); v6=LD(((uint32_t)(i6+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1b48*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); v6=LD(((uint32_t)(i6+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1b50*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*1b50*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 sv=s2;
 {/*1b58*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v5=BL(v5,t,3); s2=TANDA(t,3);}
 sv=s3;
@@ -291,7 +291,7 @@ sv=s0;
 {/*13c8*/}
 {/*13d0*/}
 sv=s0;
-{/*13d8*/ V t=BERSIH(ADDV(v5,BC(v5,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*13d8*/ V t=ADDV(v5,BC(v5,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 {/*13e0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v5,2)))); v5=BL(v5,t,1); s1=TANDA(t,1);}
 {/*13e8*/}
 {/*13f0*/}
@@ -313,39 +313,39 @@ sv=s0;
 if(sy) goto L1398_1;
 goto L1450_0;
 L14b8_0:
-{/*14b8*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v18,0)))); i7=(int16_t)(i6+0); acc=t; s0=TANDA(t,15);}
-{/*14c0*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v18,1)))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*14b8*/ V t=ADDV(acc,MULV(v12,BC(v18,0))); i7=(int16_t)(i6+0); acc=t; s0=TANDA(t,15);}
+{/*14c0*/ V t=ADDV(acc,MULV(v13,BC(v18,1))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*14c8*/ V t=MAXV(v17,BC(v0,0)); i6=(int16_t)(i5+0); v18=t;}
-{/*14d0*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v19,2)))); i5=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*14d0*/ V t=ADDV(acc,MULV(v14,BC(v19,2))); i5=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*14d8*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v19,3)))); v1=LD(((uint32_t)(i6+2)&0x3ffu)); v20=t; s0=TANDA(t,15);}
 sv=s1;
-{/*14e0*/ V t=BERSIH(MULV(v8,BC(v16,0))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
-{/*14e8*/ V t=BERSIH(ADDV(acc,MULV(v9,BC(v16,1)))); v19=v19; acc=t; s3=TANDA(t,15);}
+{/*14e0*/ V t=MULV(v8,BC(v16,0)); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
+{/*14e8*/ V t=ADDV(acc,MULV(v9,BC(v16,1))); v19=v19; acc=t; s3=TANDA(t,15);}
 sv=s2;
 {/*14f0*/ sy=i3!=i6; V t=BERSIH(ADDV(acc,MULV(v10,BC(v16,2)))); v17=t; s2=TANDA(t,15);}
 sv=s0;
-{/*14f8*/ V t=BERSIH(v1); ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s0=TANDA(t,15);}
+{/*14f8*/ V t=v1; ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s0=TANDA(t,15);}
 sv=s1;
 if(sy) goto L14b8_1;
 goto L1500_0;
 L15a0_0:
-{/*15a0*/ V t=BERSIH(MULV(v24,BC(v2,0))); i2=(int16_t)(i3+0); acc=t; s0=TANDA(t,15);}
-{/*15a8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v2,1)))); i3=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
-{/*15b0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v2,2)))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
+{/*15a0*/ V t=MULV(v24,BC(v2,0)); i2=(int16_t)(i3+0); acc=t; s0=TANDA(t,15);}
+{/*15a8*/ V t=ADDV(acc,MULV(v25,BC(v2,1))); i3=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
+{/*15b0*/ V t=ADDV(acc,MULV(v26,BC(v2,2))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
 {/*15b8*/ V t=BERSIH(ADDV(acc,v23)); v3=t; s3=TANDA(t,15);}
 sv=s0;
 {/*15c0*/ V t=BERSIH(SUBV(acc,v23)); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*15c8*/ V t=BERSIH(MULV(v28,BC(v4,0))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*15c8*/ V t=MULV(v28,BC(v4,0)); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
-{/*15d0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*15d0*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*15d8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*15d8*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*15e0*/ V t=BERSIH(SUBV(acc,MULV(v16,BC(v21,0)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*15e0*/ V t=SUBV(acc,MULV(v16,BC(v21,0))); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
-{/*15e8*/ V t=BERSIH(SUBV(acc,MULV(v17,BC(v21,1)))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*15e8*/ V t=SUBV(acc,MULV(v17,BC(v21,1))); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
 {/*15f0*/ V t=BERSIH(SUBV(acc,MULV(v18,BC(v21,2)))); v5=BL(v5,t,7); s2=TANDA(t,7);}
 sv=s3;
@@ -353,30 +353,30 @@ sv=s3;
 sv=s0;
 {/*1600*/ V t=MINV(v22,BC(v0,0)); v21=BL(v21,t,7);}
 sv=s1;
-{/*1608*/ V t=BERSIH(v9); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1608*/ V t=v9; acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s2;
-{/*1610*/ sy=i4!=i2; V t=BERSIH(ADDV(acc,MULV(v6,v8))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1610*/ sy=i4!=i2; V t=ADDV(acc,MULV(v6,v8)); acc=BL(acc,t,7); s1=TANDA(t,7);}
 {/*1618*/ V t=BERSIH(ADDV(acc,MULV(v5,v8))); i1=(int16_t)(i2+0); v7=BL(v7,t,7); s2=TANDA(t,7);}
 if(sy) goto L15a0_1;
 goto L1620_0;
 L16c0_0:
-{/*16c0*/ V t=BERSIH(MULV(v24,BC(v2,0))); i2=(int16_t)(i3+0); acc=t; s0=TANDA(t,15);}
+{/*16c0*/ V t=MULV(v24,BC(v2,0)); i2=(int16_t)(i3+0); acc=t; s0=TANDA(t,15);}
 sv=s2;
-{/*16c8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v2,1)))); i3=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
-{/*16d0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v2,2)))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
+{/*16c8*/ V t=ADDV(acc,MULV(v25,BC(v2,1))); i3=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
+{/*16d0*/ V t=ADDV(acc,MULV(v26,BC(v2,2))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
 {/*16d8*/ V t=BERSIH(ADDV(acc,v23)); v3=t; s3=TANDA(t,15);}
 sv=s0;
 {/*16e0*/ V t=BERSIH(SUBV(acc,v23)); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*16e8*/ V t=BERSIH(MULV(v28,BC(v4,0))); v8=BL(v8,v4,8); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*16e8*/ V t=MULV(v28,BC(v4,0)); v8=BL(v8,v4,8); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
-{/*16f0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*16f0*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*16f8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*16f8*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*1700*/ V t=BERSIH(SUBV(acc,MULV(v16,BC(v21,0)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1700*/ V t=SUBV(acc,MULV(v16,BC(v21,0))); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
-{/*1708*/ V t=BERSIH(SUBV(acc,MULV(v17,BC(v21,1)))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1708*/ V t=SUBV(acc,MULV(v17,BC(v21,1))); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
 {/*1710*/ V t=BERSIH(SUBV(acc,MULV(v18,BC(v21,2)))); v5=BL(v5,t,7); s2=TANDA(t,7);}
 sv=s3;
@@ -384,9 +384,9 @@ sv=s3;
 sv=s0;
 {/*1720*/ V t=MINV(v22,BC(v0,0)); v21=BL(v21,t,7);}
 sv=s1;
-{/*1728*/ V t=BERSIH(v9); v4=BL(v4,v3,8); acc=t; s0=TANDA(t,15);}
+{/*1728*/ V t=v9; v4=BL(v4,v3,8); acc=t; s0=TANDA(t,15);}
 sv=s2;
-{/*1730*/ sy=i4!=i2; V t=BERSIH(ADDV(acc,MULV(v6,v8))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1730*/ sy=i4!=i2; V t=ADDV(acc,MULV(v6,v8)); acc=BL(acc,t,7); s1=TANDA(t,7);}
 {/*1738*/ V t=BERSIH(ADDV(acc,MULV(v5,v8))); i1=(int16_t)(i2+0); v7=t; s2=TANDA(t,15);}
 if(sy) goto L16c0_1;
 goto L1740_0;
@@ -398,8 +398,8 @@ L1778_0:
 {/*1798*/ V t=ITOF(v4,0.000244140625f); v4=BL(v4,t,3);}
 {/*17a0*/}
 {/*17a8*/}
-{/*17b0*/ V t=BERSIH(v31); acc=BL(acc,t,3); s0=TANDA(t,3);}
-{/*17b8*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*17b0*/ V t=v31; acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*17b8*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 {/*17c0*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v5=BL(v5,t,3); s2=TANDA(t,3);}
 {/*17c8*/}
 sv=s0;
@@ -426,17 +426,17 @@ sv=s2;
 sv=s0;
 {/*1898*/}
 {/*18a0*/ V t=BERSIH(MULV(v4,v4)); v7=BL(v7,t,7); s0=TANDA(t,7);}
-{/*18a8*/ V t=BERSIH(MULV(v16,BC(v4,0))); acc=BL(acc,t,7); s1=TANDA(t,7);}
-{/*18b0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*18a8*/ V t=MULV(v16,BC(v4,0)); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*18b0*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=BL(acc,t,7); s2=TANDA(t,7);}
 {/*18b8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); v4=BL(v4,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*18c0*/ V t=BERSIH(ADDV(v7,BC(v7,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*18c0*/ V t=ADDV(v7,BC(v7,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
 {/*18c8*/ V t=BERSIH(ADDV(acc,MULV(v31,BC(v7,2)))); v7=BL(v7,t,1); s1=TANDA(t,1);}
 sv=s2;
-{/*18d0*/ V t=BERSIH(MULV(v16,BC(v5,0))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*18d0*/ V t=MULV(v16,BC(v5,0)); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*18d8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*18d8*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
 {/*18e0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v5=BL(v5,t,7); s0=TANDA(t,7);}
 sv=s1;
@@ -466,10 +466,10 @@ sv=s0;
 {/*1970*/ V t=BERSIH(MULV(v10,v8)); v9=BL(v9,t,7); s0=TANDA(t,7);}
 {/*1978*/}
 {/*1980*/}
-{/*1988*/ V t=BERSIH(v8); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1988*/ V t=v8; acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s0;
-{/*1990*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,2)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
-{/*1998*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,1)))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*1990*/ V t=SUBV(acc,MULV(v5,BC(v9,2))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1998*/ V t=SUBV(acc,MULV(v5,BC(v9,1))); acc=BL(acc,t,7); s2=TANDA(t,7);}
 {/*19a0*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,0)))); v11=BL(v11,t,7); s3=TANDA(t,7);}
 sv=s1;
 {/*19a8*/}
@@ -478,7 +478,7 @@ sv=s0;
 sv=s2;
 {/*19b8*/}
 sv=s3;
-{/*19c0*/ V t=BERSIH(SUBV(v0,v28)); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*19c0*/ V t=SUBV(v0,v28); acc=BL(acc,t,7); s0=TANDA(t,7);}
 {/*19c8*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v28,2)))); v12=BL(v12,t,7); s1=TANDA(t,7);}
 {/*19d0*/}
 {/*19d8*/}
@@ -490,7 +490,7 @@ sv=s1;
 {/*19f8*/}
 {/*1a00*/}
 sv=s0;
-{/*1a08*/ V t=BERSIH(ADDV(v12,BC(v12,0))); acc=BL(acc,t,4); s0=TANDA(t,4);}
+{/*1a08*/ V t=ADDV(v12,BC(v12,0)); acc=BL(acc,t,4); s0=TANDA(t,4);}
 {/*1a10*/ V t=BERSIH(ADDV(acc,MULV(v31,BC(v12,1)))); v12=BL(v12,t,4); s1=TANDA(t,4);}
 {/*1a18*/}
 {/*1a20*/}
@@ -509,7 +509,7 @@ sv=s1;
 {/*1a78*/}
 {/*1a80*/}
 {/*1a88*/}
-{/*1a90*/ V t=BERSIH(ADDV(v29,v0)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1a90*/ V t=ADDV(v29,v0); acc=BL(acc,t,3); s0=TANDA(t,3);}
 q=qn;
 {/*1a98*/ V t=BERSIH(ADDV(acc,MULV(v11,VSET(q)))); v11=BL(v11,t,3); s1=TANDA(t,3);}
 {/*1aa0*/}
@@ -525,35 +525,35 @@ sv=s1;
 if(sy) goto L1880_1;
 goto L1ae0_0;
 L1b60_0:
-{/*1b60*/ V t=BERSIH(v31); i10=LDW(((uint32_t)(i8+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
+{/*1b60*/ V t=v31; i10=LDW(((uint32_t)(i8+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
 sv=s0;
-{/*1b68*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v6,2)))); v8=LD(((uint32_t)(i8+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1b68*/ V t=ADDV(acc,MULV(v30,BC(v6,2))); v8=LD(((uint32_t)(i8+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1b70*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v6,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*1b70*/ V t=ADDV(acc,MULV(v29,BC(v6,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 sv=s2;
 {/*1b78*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v6,0)))); STM(((uint32_t)(i4+3)&0x3ffu),v5,3); v7=BL(v7,t,3); s2=TANDA(t,3);}
 sv=s3;
-{/*1b80*/ V t=BERSIH(v31); i4=LDW(((uint32_t)(i10+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
+{/*1b80*/ V t=v31; i4=LDW(((uint32_t)(i10+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
 sv=s0;
-{/*1b88*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v8,2)))); v10=LD(((uint32_t)(i10+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1b88*/ V t=ADDV(acc,MULV(v30,BC(v8,2))); v10=LD(((uint32_t)(i10+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1b90*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v8,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*1b90*/ V t=ADDV(acc,MULV(v29,BC(v8,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 sv=s2;
 {/*1b98*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v8,0)))); STM(((uint32_t)(i6+3)&0x3ffu),v7,3); v9=BL(v9,t,3); s2=TANDA(t,3);}
 sv=s3;
-{/*1ba0*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
+{/*1ba0*/ V t=v31; i6=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
 sv=s0;
-{/*1ba8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v10,2)))); v4=LD(((uint32_t)(i4+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1ba8*/ V t=ADDV(acc,MULV(v30,BC(v10,2))); v4=LD(((uint32_t)(i4+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1bb0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v10,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*1bb0*/ V t=ADDV(acc,MULV(v29,BC(v10,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 sv=s2;
 {/*1bb8*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v10,0)))); STM(((uint32_t)(i8+3)&0x3ffu),v9,3); v11=BL(v11,t,3); s2=TANDA(t,3);}
 sv=s3;
-{/*1bc0*/ V t=BERSIH(v31); i8=LDW(((uint32_t)(i6+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
+{/*1bc0*/ V t=v31; i8=LDW(((uint32_t)(i6+3)&0x3ffu),2); acc=BL(acc,t,3); s3=TANDA(t,3);}
 sv=s0;
-{/*1bc8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); v6=LD(((uint32_t)(i6+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1bc8*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); v6=LD(((uint32_t)(i6+1)&0x3ffu)); acc=BL(acc,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1bd0*/ sy=i5!=i4; V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*1bd0*/ sy=i5!=i4; V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 sv=s2;
 {/*1bd8*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); STM(((uint32_t)(i10+3)&0x3ffu),v11,3); v5=BL(v5,t,3); s2=TANDA(t,3);}
 sv=s3;
@@ -827,7 +827,7 @@ L1398_1:
 {/*13c8*/}
 {/*13d0*/}
 sv=s0;
-{/*13d8*/ V t=BERSIH(ADDV(v5,BC(v5,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*13d8*/ V t=ADDV(v5,BC(v5,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 {/*13e0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v5,2)))); v5=BL(v5,t,1); s1=TANDA(t,1);}
 {/*13e8*/}
 {/*13f0*/}
@@ -853,22 +853,22 @@ L1450_0:
 {/*1458*/}
 pc=0x1460; goto selesai;
 L14b8_1:
-{/*14b8*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v18,0)))); i7=(int16_t)(i6+0); acc=t; s1=TANDA(t,15);}
+{/*14b8*/ V t=ADDV(acc,MULV(v12,BC(v18,0))); i7=(int16_t)(i6+0); acc=t; s1=TANDA(t,15);}
 sv=s3;
-{/*14c0*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v18,1)))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*14c0*/ V t=ADDV(acc,MULV(v13,BC(v18,1))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s2;
 {/*14c8*/ V t=MAXV(v17,BC(v0,0)); i6=(int16_t)(i5+0); v18=t;}
 sv=s0;
-{/*14d0*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v19,2)))); i5=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*14d0*/ V t=ADDV(acc,MULV(v14,BC(v19,2))); i5=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*14d8*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v19,3)))); v1=LD(((uint32_t)(i6+2)&0x3ffu)); v20=t; s1=TANDA(t,15);}
 sv=s3;
-{/*14e0*/ V t=BERSIH(MULV(v8,BC(v16,0))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
-{/*14e8*/ V t=BERSIH(ADDV(acc,MULV(v9,BC(v16,1)))); v19=v19; acc=t; s3=TANDA(t,15);}
+{/*14e0*/ V t=MULV(v8,BC(v16,0)); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
+{/*14e8*/ V t=ADDV(acc,MULV(v9,BC(v16,1))); v19=v19; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*14f0*/ sy=i3!=i6; V t=BERSIH(ADDV(acc,MULV(v10,BC(v16,2)))); v17=t; s0=TANDA(t,15);}
 sv=s1;
-{/*14f8*/ V t=BERSIH(v1); ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s1=TANDA(t,15);}
+{/*14f8*/ V t=v1; ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s1=TANDA(t,15);}
 sv=s2;
 if(sy) goto L14b8_2;
 goto L1500_1;
@@ -880,25 +880,25 @@ sv=s2;
 sv=s0;
 pc=0x1510; goto selesai;
 L15a0_1:
-{/*15a0*/ V t=BERSIH(MULV(v24,BC(v2,0))); i2=(int16_t)(i3+0); acc=t; s3=TANDA(t,15);}
+{/*15a0*/ V t=MULV(v24,BC(v2,0)); i2=(int16_t)(i3+0); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*15a8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v2,1)))); i3=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*15a8*/ V t=ADDV(acc,MULV(v25,BC(v2,1))); i3=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*15b0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v2,2)))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
+{/*15b0*/ V t=ADDV(acc,MULV(v26,BC(v2,2))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*15b8*/ V t=BERSIH(ADDV(acc,v23)); v3=t; s2=TANDA(t,15);}
 sv=s3;
 {/*15c0*/ V t=BERSIH(SUBV(acc,v23)); v22=t; s3=TANDA(t,15);}
 sv=s0;
-{/*15c8*/ V t=BERSIH(MULV(v28,BC(v4,0))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*15c8*/ V t=MULV(v28,BC(v4,0)); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
-{/*15d0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*15d0*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
-{/*15d8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*15d8*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*15e0*/ V t=BERSIH(SUBV(acc,MULV(v16,BC(v21,0)))); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*15e0*/ V t=SUBV(acc,MULV(v16,BC(v21,0))); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*15e8*/ V t=BERSIH(SUBV(acc,MULV(v17,BC(v21,1)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*15e8*/ V t=SUBV(acc,MULV(v17,BC(v21,1))); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
 {/*15f0*/ V t=BERSIH(SUBV(acc,MULV(v18,BC(v21,2)))); v5=BL(v5,t,7); s1=TANDA(t,7);}
 sv=s2;
@@ -906,9 +906,9 @@ sv=s2;
 sv=s3;
 {/*1600*/ V t=MINV(v22,BC(v0,0)); v21=BL(v21,t,7);}
 sv=s0;
-{/*1608*/ V t=BERSIH(v9); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1608*/ V t=v9; acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
-{/*1610*/ sy=i4!=i2; V t=BERSIH(ADDV(acc,MULV(v6,v8))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1610*/ sy=i4!=i2; V t=ADDV(acc,MULV(v6,v8)); acc=BL(acc,t,7); s1=TANDA(t,7);}
 {/*1618*/ V t=BERSIH(ADDV(acc,MULV(v5,v8))); i1=(int16_t)(i2+0); v7=BL(v7,t,7); s2=TANDA(t,7);}
 if(sy) goto L15a0_1;
 goto L1620_0;
@@ -920,25 +920,25 @@ sv=s1;
 sv=s2;
 pc=0x1630; goto selesai;
 L16c0_1:
-{/*16c0*/ V t=BERSIH(MULV(v24,BC(v2,0))); i2=(int16_t)(i3+0); acc=t; s3=TANDA(t,15);}
+{/*16c0*/ V t=MULV(v24,BC(v2,0)); i2=(int16_t)(i3+0); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*16c8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v2,1)))); i3=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*16c8*/ V t=ADDV(acc,MULV(v25,BC(v2,1))); i3=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*16d0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v2,2)))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
+{/*16d0*/ V t=ADDV(acc,MULV(v26,BC(v2,2))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*16d8*/ V t=BERSIH(ADDV(acc,v23)); v3=t; s2=TANDA(t,15);}
 sv=s3;
 {/*16e0*/ V t=BERSIH(SUBV(acc,v23)); v22=t; s3=TANDA(t,15);}
 sv=s0;
-{/*16e8*/ V t=BERSIH(MULV(v28,BC(v4,0))); v8=BL(v8,v4,8); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*16e8*/ V t=MULV(v28,BC(v4,0)); v8=BL(v8,v4,8); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
-{/*16f0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*16f0*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); v6=BL(v6,LD(((uint32_t)(i2+2)&0x3ffu)),7); acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s2;
-{/*16f8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*16f8*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); ST(((uint32_t)(i1+2)&0x3ffu),v7); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*1700*/ V t=BERSIH(SUBV(acc,MULV(v16,BC(v21,0)))); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*1700*/ V t=SUBV(acc,MULV(v16,BC(v21,0))); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*1708*/ V t=BERSIH(SUBV(acc,MULV(v17,BC(v21,1)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1708*/ V t=SUBV(acc,MULV(v17,BC(v21,1))); acc=BL(acc,t,7); s0=TANDA(t,7);}
 sv=s1;
 {/*1710*/ V t=BERSIH(SUBV(acc,MULV(v18,BC(v21,2)))); v5=BL(v5,t,7); s1=TANDA(t,7);}
 sv=s2;
@@ -946,9 +946,9 @@ sv=s2;
 sv=s3;
 {/*1720*/ V t=MINV(v22,BC(v0,0)); v21=BL(v21,t,7);}
 sv=s0;
-{/*1728*/ V t=BERSIH(v9); v4=BL(v4,v3,8); acc=t; s0=TANDA(t,15);}
+{/*1728*/ V t=v9; v4=BL(v4,v3,8); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1730*/ sy=i4!=i2; V t=BERSIH(ADDV(acc,MULV(v6,v8))); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1730*/ sy=i4!=i2; V t=ADDV(acc,MULV(v6,v8)); acc=BL(acc,t,7); s1=TANDA(t,7);}
 {/*1738*/ V t=BERSIH(ADDV(acc,MULV(v5,v8))); i1=(int16_t)(i2+0); v7=t; s2=TANDA(t,15);}
 if(sy) goto L16c0_1;
 goto L1740_0;
@@ -967,8 +967,8 @@ L1778_1:
 {/*1798*/ V t=ITOF(v4,0.000244140625f); v4=BL(v4,t,3);}
 {/*17a0*/}
 {/*17a8*/}
-{/*17b0*/ V t=BERSIH(v31); acc=BL(acc,t,3); s0=TANDA(t,3);}
-{/*17b8*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=BL(acc,t,3); s1=TANDA(t,3);}
+{/*17b0*/ V t=v31; acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*17b8*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=BL(acc,t,3); s1=TANDA(t,3);}
 {/*17c0*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v5=BL(v5,t,3); s2=TANDA(t,3);}
 {/*17c8*/}
 sv=s0;
@@ -997,17 +997,17 @@ L1880_1:
 {/*1890*/}
 {/*1898*/}
 {/*18a0*/ V t=BERSIH(MULV(v4,v4)); v7=BL(v7,t,7); s0=TANDA(t,7);}
-{/*18a8*/ V t=BERSIH(MULV(v16,BC(v4,0))); acc=BL(acc,t,7); s1=TANDA(t,7);}
-{/*18b0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*18a8*/ V t=MULV(v16,BC(v4,0)); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*18b0*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=BL(acc,t,7); s2=TANDA(t,7);}
 {/*18b8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); v4=BL(v4,t,7); s3=TANDA(t,7);}
 sv=s0;
-{/*18c0*/ V t=BERSIH(ADDV(v7,BC(v7,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*18c0*/ V t=ADDV(v7,BC(v7,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
 {/*18c8*/ V t=BERSIH(ADDV(acc,MULV(v31,BC(v7,2)))); v7=BL(v7,t,1); s1=TANDA(t,1);}
 sv=s2;
-{/*18d0*/ V t=BERSIH(MULV(v16,BC(v5,0))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*18d0*/ V t=MULV(v16,BC(v5,0)); acc=BL(acc,t,7); s2=TANDA(t,7);}
 sv=s3;
-{/*18d8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); acc=BL(acc,t,7); s3=TANDA(t,7);}
+{/*18d8*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); acc=BL(acc,t,7); s3=TANDA(t,7);}
 sv=s0;
 {/*18e0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v5=BL(v5,t,7); s0=TANDA(t,7);}
 sv=s1;
@@ -1037,10 +1037,10 @@ sv=s0;
 {/*1970*/ V t=BERSIH(MULV(v10,v8)); v9=BL(v9,t,7); s0=TANDA(t,7);}
 {/*1978*/}
 {/*1980*/}
-{/*1988*/ V t=BERSIH(v8); acc=BL(acc,t,7); s1=TANDA(t,7);}
+{/*1988*/ V t=v8; acc=BL(acc,t,7); s1=TANDA(t,7);}
 sv=s0;
-{/*1990*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,2)))); acc=BL(acc,t,7); s0=TANDA(t,7);}
-{/*1998*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,1)))); acc=BL(acc,t,7); s2=TANDA(t,7);}
+{/*1990*/ V t=SUBV(acc,MULV(v5,BC(v9,2))); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*1998*/ V t=SUBV(acc,MULV(v5,BC(v9,1))); acc=BL(acc,t,7); s2=TANDA(t,7);}
 {/*19a0*/ V t=BERSIH(SUBV(acc,MULV(v5,BC(v9,0)))); v11=BL(v11,t,7); s3=TANDA(t,7);}
 sv=s1;
 {/*19a8*/}
@@ -1049,7 +1049,7 @@ sv=s0;
 sv=s2;
 {/*19b8*/}
 sv=s3;
-{/*19c0*/ V t=BERSIH(SUBV(v0,v28)); acc=BL(acc,t,7); s0=TANDA(t,7);}
+{/*19c0*/ V t=SUBV(v0,v28); acc=BL(acc,t,7); s0=TANDA(t,7);}
 {/*19c8*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v28,2)))); v12=BL(v12,t,7); s1=TANDA(t,7);}
 {/*19d0*/}
 {/*19d8*/}
@@ -1061,7 +1061,7 @@ sv=s1;
 {/*19f8*/}
 {/*1a00*/}
 sv=s0;
-{/*1a08*/ V t=BERSIH(ADDV(v12,BC(v12,0))); acc=BL(acc,t,4); s0=TANDA(t,4);}
+{/*1a08*/ V t=ADDV(v12,BC(v12,0)); acc=BL(acc,t,4); s0=TANDA(t,4);}
 {/*1a10*/ V t=BERSIH(ADDV(acc,MULV(v31,BC(v12,1)))); v12=BL(v12,t,4); s1=TANDA(t,4);}
 {/*1a18*/}
 {/*1a20*/}
@@ -1080,7 +1080,7 @@ sv=s1;
 {/*1a78*/}
 {/*1a80*/}
 {/*1a88*/}
-{/*1a90*/ V t=BERSIH(ADDV(v29,v0)); acc=BL(acc,t,3); s0=TANDA(t,3);}
+{/*1a90*/ V t=ADDV(v29,v0); acc=BL(acc,t,3); s0=TANDA(t,3);}
 q=qn;
 {/*1a98*/ V t=BERSIH(ADDV(acc,MULV(v11,VSET(q)))); v11=BL(v11,t,3); s1=TANDA(t,3);}
 {/*1aa0*/}
@@ -1114,26 +1114,26 @@ L01d0_0:
 if(sy) goto L0190_1;
 goto L01f0_0;
 L02b8_0:
-{/*02b8*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s0=TANDA(t,15);}
-{/*02c0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s1=TANDA(t,15);}
+{/*02b8*/ V t=MULV(v6,BC(v24,0)); acc=t; s0=TANDA(t,15);}
+{/*02c0*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s1=TANDA(t,15);}
 {/*02c8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v16=t; s2=TANDA(t,15);}
-{/*02d0*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s3=TANDA(t,15);}
+{/*02d0*/ V t=MULV(v6,BC(v25,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*02d8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s0=TANDA(t,15);}
+{/*02d8*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*02e0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v17=t; s1=TANDA(t,15);}
 sv=s2;
-{/*02e8*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s2=TANDA(t,15);}
+{/*02e8*/ V t=MULV(v6,BC(v26,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*02f0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s3=TANDA(t,15);}
+{/*02f0*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*02f8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v18=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0300*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s1=TANDA(t,15);}
+{/*0300*/ V t=MULV(v6,BC(v27,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0308*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s2=TANDA(t,15);}
+{/*0308*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0310*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s3=TANDA(t,15);}
+{/*0310*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0318*/ jt=((uint32_t)i1*8u)&0x3fffu; i15=101;}
 sv=s1;
@@ -1160,7 +1160,7 @@ L1c48_0:
 {/*1c88*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1c90*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*1c98*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
-{/*1ca0*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ca0*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*1ca8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*1cb0*/}
 {/*1cb8*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -1170,7 +1170,7 @@ sv=s1;
 {/*1cc8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 {/*1cd0*/ V t=MAXV(v5,BC(v0,0)); ST(496u,v4); v5=t;}
 sv=s2;
-{/*1cd8*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*1cd8*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L1ce0_0;
 L1f08_0:
@@ -1185,7 +1185,7 @@ L1f08_0:
 {/*1f48*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1f50*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*1f58*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*1f60*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*1f60*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*1f68*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*1f70*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*1f78*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -1193,7 +1193,7 @@ sv=s0;
 {/*1f80*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*1f88*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*1f90*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1f90*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*1f98*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -1216,7 +1216,7 @@ L2220_0:
 {/*2268*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 sv=s0;
 {/*2270*/ V t=FTOI(v19,1.0f); ST(496u,v4); v19=t;}
-{/*2278*/ V t=BERSIH(v31); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*2278*/ V t=v31; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 {/*2280*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2288*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
 {/*2290*/ i12=(int16_t)(0+496);}
@@ -1225,7 +1225,7 @@ sv=s0;
 sv=s1;
 {/*22a0*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; ST(((uint32_t)(i12+517)&0x3ffu),v19);}
 {/*22a8*/ ST(((uint32_t)(i12+520)&0x3ffu),v19);}
-{/*22b0*/ V t=BERSIH(v29); ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
+{/*22b0*/ V t=v29; ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*22b8*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+2)&0x3ffu),v19); v4=t; s0=TANDA(t,15);}
@@ -1237,7 +1237,7 @@ sv=s1;
 sv=s0;
 {/*22d8*/ V t=MAXV(v4,BC(v0,0)); ST(((uint32_t)(i12+5)&0x3ffu),v19); v4=BL(v4,t,8);}
 sv=s2;
-{/*22e0*/ V t=BERSIH(v31); ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
+{/*22e0*/ V t=v31; ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
 {/*22e8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); qn=vuBagi(LN(v0,3),LN(v11,2)); v25=t; s1=TANDA(t,15);}
 {/*22f0*/ V t=BERSIH(MULV(v28,v11)); ST(((uint32_t)(i12+11)&0x3ffu),v19); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*22f8*/ V t=MINV(v4,VSET(ir)); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v4=BL(v4,t,8);}
@@ -1263,12 +1263,12 @@ sv=s0;
 {/*2560*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 {/*2568*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*2570*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
-{/*2578*/ V t=BERSIH(v29); ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
+{/*2578*/ V t=v29; ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*2580*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+517)&0x3ffu),v18); v4=t; s0=TANDA(t,15);}
 {/*2588*/ V t=BERSIH(MULV(v20,VSET(q))); ST(((uint32_t)(i12+520)&0x3ffu),v18); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2590*/ V t=BERSIH(v31); ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
+{/*2590*/ V t=v31; ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*2598*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v26=t; s1=TANDA(t,15);}
 sv=s0;
@@ -1281,8 +1281,8 @@ sv=s1;
 {/*25b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+5)&0x3ffu),v18);}
 {/*25c0*/ V t=MINV(v4,VSET(ir)); ST(((uint32_t)(i12+8)&0x3ffu),v18); v4=BL(v4,t,8);}
 sv=s0;
-{/*25c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*25d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*25c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*25d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*25d8*/ V t=BERSIH(MULV(v28,v11)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*25e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -1300,7 +1300,7 @@ L2810_0:
 {/*2850*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2858*/ v6=LD(1006u);}
 {/*2860*/ v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8);}
-{/*2868*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2868*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*2870*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2878*/}
 {/*2880*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -1310,7 +1310,7 @@ sv=s1;
 {/*2890*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2898*/ ST(496u,v4);}
 sv=s2;
-{/*28a0*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*28a0*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L28a8_0;
 L2ae0_0:
@@ -1327,7 +1327,7 @@ L2ae0_0:
 {/*2b30*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2b38*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*2b40*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*2b48*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*2b48*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*2b50*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*2b58*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*2b60*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -1335,7 +1335,7 @@ sv=s0;
 {/*2b68*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*2b70*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*2b78*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*2b78*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*2b80*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -1402,7 +1402,7 @@ L0610_0:
 {/*0630*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*0638*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*0640*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*0648*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0648*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0650_0;
 L0888_0:
 {/*0888*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1412,7 +1412,7 @@ L0888_0:
 {/*08a8*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*08b0*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*08b8*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*08c0*/ V t=BERSIH(v19); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*08c0*/ V t=v19; i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 goto L08c8_0;
 L0bf8_0:
 {/*0bf8*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1422,7 +1422,7 @@ L0bf8_0:
 {/*0c18*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*0c20*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*0c28*/ V t=ITOF(v2,0.000244140625f); i11=LDW(((uint32_t)(i2+1)&0x3ffu),3); v3=t;}
-{/*0c30*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0c30*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0c38_0;
 L1060_0:
 {/*1060*/ v8=BL(v8,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1432,8 +1432,8 @@ L1060_0:
 {/*1080*/ V t=ITOF(v8,0.0625f); v10=BL(v10,t,7);}
 {/*1088*/ v9=BL(v9,LD(((uint32_t)(i4+1)&0x3ffu)),7);}
 {/*1090*/}
-{/*1098*/ V t=BERSIH(v19); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
-{/*10a0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1098*/ V t=v19; i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
+{/*10a0*/ V t=ADDV(acc,MULV(v18,BC(v10,2))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*10a8*/ V t=ITOF(v9,0.000244140625f); v11=BL(v11,t,7);}
 goto L10b0_0;
 L1118_0:
@@ -1444,7 +1444,7 @@ L1118_0:
 {/*1138*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1140*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*1148*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1150*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1150*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1158_0;
 L1218_0:
 {/*1218*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1454,7 +1454,7 @@ L1218_0:
 {/*1238*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1240*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*1248*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1250*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1250*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1258_0;
 L0708_0:
 {/*0708*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1465,26 +1465,26 @@ L0708_0:
 {/*0730*/}
 {/*0738*/}
 {/*0740*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
-{/*0748*/ V t=BERSIH(MULV(v6,BC(v20,0))); acc=t; s0=TANDA(t,15);}
-{/*0750*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); acc=t; s1=TANDA(t,15);}
+{/*0748*/ V t=MULV(v6,BC(v20,0)); acc=t; s0=TANDA(t,15);}
+{/*0750*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); acc=t; s1=TANDA(t,15);}
 {/*0758*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0760*/ V t=BERSIH(MULV(v6,BC(v21,0))); acc=t; s3=TANDA(t,15);}
+{/*0760*/ V t=MULV(v6,BC(v21,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0768*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0768*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0770*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0778*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0778*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0780*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0780*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0788*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0790*/ V t=BERSIH(MULV(v6,BC(v23,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*0790*/ V t=MULV(v6,BC(v23,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0798*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0798*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*07a0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*07a0*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*07a8*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
@@ -1494,7 +1494,7 @@ sv=s2;
 sv=s3;
 {/*07c0*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s0;
-{/*07c8*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*07c8*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L07d0_0;
 L09c8_0:
 {/*09c8*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1505,52 +1505,52 @@ L09c8_0:
 {/*09f0*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*09f8*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0a00*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0a08*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0a10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0a08*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0a10*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0a18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0a20*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0a20*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a28*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0a28*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0a30*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a38*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0a38*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a40*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0a40*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a48*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a50*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0a50*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a58*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a58*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a60*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0a60*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a68*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a70*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0a70*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a78*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0a80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a88*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0a88*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a90*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0a90*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0a98*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0aa0*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0aa0*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0aa8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0aa8*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ab0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ab8*/ V t=BERSIH(MULV(v6,BC(v27,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0ab8*/ V t=MULV(v6,BC(v27,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ac0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ac0*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ac8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0ac8*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ad0*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
@@ -1560,7 +1560,7 @@ sv=s3;
 sv=s0;
 {/*0ae8*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*0af0*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0af0*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0af8_0;
 L0d80_0:
 {/*0d80*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1571,78 +1571,78 @@ L0d80_0:
 {/*0da8*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*0db0*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0db8*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0dc0*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0dc8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0dc0*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0dc8*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0dd0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0dd8*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0dd8*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0de0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0de0*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0de8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0df0*/ V t=BERSIH(MULV(v6,BC(v22,0))); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0df0*/ V t=MULV(v6,BC(v22,0)); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0df8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0df8*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e00*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e08*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0e08*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e10*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0e18*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e20*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e28*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0e28*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e30*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e30*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0e38*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e40*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0e40*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e48*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0e48*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0e50*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e58*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0e58*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e60*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0e60*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e68*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e70*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s2=TANDA(t,15);}
+{/*0e70*/ V t=MULV(v6,BC(v27,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e78*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s0=TANDA(t,15);}
+{/*0e80*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e88*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e90*/ V t=BERSIH(MULV(v6,BC(v28,0))); acc=t; s2=TANDA(t,15);}
+{/*0e90*/ V t=MULV(v6,BC(v28,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e98*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v28,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e98*/ V t=ADDV(acc,MULV(v7,BC(v28,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0ea0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v28,2)))); v28=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ea8*/ V t=BERSIH(MULV(v6,BC(v29,0))); acc=t; s1=TANDA(t,15);}
+{/*0ea8*/ V t=MULV(v6,BC(v29,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0eb0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v29,1)))); acc=t; s2=TANDA(t,15);}
+{/*0eb0*/ V t=ADDV(acc,MULV(v7,BC(v29,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0eb8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v29,2)))); v29=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ec0*/ V t=BERSIH(MULV(v6,BC(v30,0))); acc=t; s0=TANDA(t,15);}
+{/*0ec0*/ V t=MULV(v6,BC(v30,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ec8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v30,1)))); acc=t; s1=TANDA(t,15);}
+{/*0ec8*/ V t=ADDV(acc,MULV(v7,BC(v30,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ed0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v30,2)))); v30=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ed8*/ V t=BERSIH(MULV(v6,BC(v31,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ed8*/ V t=MULV(v6,BC(v31,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ee0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v31,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0ee0*/ V t=ADDV(acc,MULV(v7,BC(v31,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ee8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v31,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0ee8*/ V t=ADDV(acc,MULV(v8,BC(v31,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ef0*/ V t=BERSIH(ADDV(acc,v9)); v31=t; s2=TANDA(t,15);}
 sv=s3;
@@ -1652,7 +1652,7 @@ sv=s0;
 sv=s1;
 {/*0f08*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*0f10*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0f10*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0f18_0;
 L0578_1:
 {/*0578*/ v8=BL(v8,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1670,7 +1670,7 @@ L0610_1:
 {/*0630*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*0638*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*0640*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*0648*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0648*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0650_0;
 L0888_1:
 {/*0888*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1680,7 +1680,7 @@ L0888_1:
 {/*08a8*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*08b0*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*08b8*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*08c0*/ V t=BERSIH(v19); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*08c0*/ V t=v19; i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 goto L08c8_0;
 L0bf8_1:
 {/*0bf8*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1690,7 +1690,7 @@ L0bf8_1:
 {/*0c18*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*0c20*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*0c28*/ V t=ITOF(v2,0.000244140625f); i11=LDW(((uint32_t)(i2+1)&0x3ffu),3); v3=t;}
-{/*0c30*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0c30*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0c38_0;
 L1060_1:
 {/*1060*/ v8=BL(v8,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1700,8 +1700,8 @@ L1060_1:
 {/*1080*/ V t=ITOF(v8,0.0625f); v10=BL(v10,t,7);}
 {/*1088*/ v9=BL(v9,LD(((uint32_t)(i4+1)&0x3ffu)),7);}
 {/*1090*/}
-{/*1098*/ V t=BERSIH(v19); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
-{/*10a0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1098*/ V t=v19; i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
+{/*10a0*/ V t=ADDV(acc,MULV(v18,BC(v10,2))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*10a8*/ V t=ITOF(v9,0.000244140625f); v11=BL(v11,t,7);}
 goto L10b0_0;
 L1118_1:
@@ -1712,7 +1712,7 @@ L1118_1:
 {/*1138*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1140*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*1148*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1150*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1150*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1158_0;
 L1218_1:
 {/*1218*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -1722,7 +1722,7 @@ L1218_1:
 {/*1238*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1240*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*1248*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1250*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1250*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1258_0;
 L0708_1:
 {/*0708*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1733,26 +1733,26 @@ L0708_1:
 {/*0730*/}
 {/*0738*/}
 {/*0740*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
-{/*0748*/ V t=BERSIH(MULV(v6,BC(v20,0))); acc=t; s0=TANDA(t,15);}
-{/*0750*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); acc=t; s1=TANDA(t,15);}
+{/*0748*/ V t=MULV(v6,BC(v20,0)); acc=t; s0=TANDA(t,15);}
+{/*0750*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); acc=t; s1=TANDA(t,15);}
 {/*0758*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0760*/ V t=BERSIH(MULV(v6,BC(v21,0))); acc=t; s3=TANDA(t,15);}
+{/*0760*/ V t=MULV(v6,BC(v21,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0768*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0768*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0770*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0778*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0778*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0780*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0780*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0788*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0790*/ V t=BERSIH(MULV(v6,BC(v23,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*0790*/ V t=MULV(v6,BC(v23,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0798*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0798*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*07a0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*07a0*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*07a8*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
@@ -1762,7 +1762,7 @@ sv=s2;
 sv=s3;
 {/*07c0*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s0;
-{/*07c8*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*07c8*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L07d0_0;
 L09c8_1:
 {/*09c8*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1773,52 +1773,52 @@ L09c8_1:
 {/*09f0*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*09f8*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0a00*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0a08*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0a10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0a08*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0a10*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0a18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0a20*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0a20*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a28*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0a28*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0a30*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a38*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0a38*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a40*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0a40*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a48*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a50*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0a50*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a58*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a58*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a60*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0a60*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a68*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a70*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0a70*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a78*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0a80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a88*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0a88*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a90*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0a90*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0a98*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0aa0*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0aa0*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0aa8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0aa8*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ab0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ab8*/ V t=BERSIH(MULV(v6,BC(v27,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0ab8*/ V t=MULV(v6,BC(v27,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ac0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ac0*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ac8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0ac8*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ad0*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
@@ -1828,7 +1828,7 @@ sv=s3;
 sv=s0;
 {/*0ae8*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*0af0*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0af0*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0af8_0;
 L0d80_1:
 {/*0d80*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -1839,78 +1839,78 @@ L0d80_1:
 {/*0da8*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*0db0*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0db8*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0dc0*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0dc8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0dc0*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0dc8*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0dd0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0dd8*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0dd8*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0de0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0de0*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0de8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0df0*/ V t=BERSIH(MULV(v6,BC(v22,0))); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0df0*/ V t=MULV(v6,BC(v22,0)); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0df8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0df8*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e00*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e08*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0e08*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e10*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0e18*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e20*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e28*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0e28*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e30*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e30*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0e38*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e40*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0e40*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e48*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0e48*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0e50*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e58*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0e58*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e60*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0e60*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e68*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e70*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s2=TANDA(t,15);}
+{/*0e70*/ V t=MULV(v6,BC(v27,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e78*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s0=TANDA(t,15);}
+{/*0e80*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e88*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e90*/ V t=BERSIH(MULV(v6,BC(v28,0))); acc=t; s2=TANDA(t,15);}
+{/*0e90*/ V t=MULV(v6,BC(v28,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e98*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v28,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e98*/ V t=ADDV(acc,MULV(v7,BC(v28,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0ea0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v28,2)))); v28=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ea8*/ V t=BERSIH(MULV(v6,BC(v29,0))); acc=t; s1=TANDA(t,15);}
+{/*0ea8*/ V t=MULV(v6,BC(v29,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0eb0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v29,1)))); acc=t; s2=TANDA(t,15);}
+{/*0eb0*/ V t=ADDV(acc,MULV(v7,BC(v29,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0eb8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v29,2)))); v29=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ec0*/ V t=BERSIH(MULV(v6,BC(v30,0))); acc=t; s0=TANDA(t,15);}
+{/*0ec0*/ V t=MULV(v6,BC(v30,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ec8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v30,1)))); acc=t; s1=TANDA(t,15);}
+{/*0ec8*/ V t=ADDV(acc,MULV(v7,BC(v30,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ed0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v30,2)))); v30=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ed8*/ V t=BERSIH(MULV(v6,BC(v31,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ed8*/ V t=MULV(v6,BC(v31,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ee0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v31,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0ee0*/ V t=ADDV(acc,MULV(v7,BC(v31,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ee8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v31,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0ee8*/ V t=ADDV(acc,MULV(v8,BC(v31,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ef0*/ V t=BERSIH(ADDV(acc,v9)); v31=t; s2=TANDA(t,15);}
 sv=s3;
@@ -1920,25 +1920,25 @@ sv=s0;
 sv=s1;
 {/*0f08*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*0f10*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0f10*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0f18_0;
 L14b8_2:
-{/*14b8*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v18,0)))); i7=(int16_t)(i6+0); acc=t; s2=TANDA(t,15);}
+{/*14b8*/ V t=ADDV(acc,MULV(v12,BC(v18,0))); i7=(int16_t)(i6+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*14c0*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v18,1)))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*14c0*/ V t=ADDV(acc,MULV(v13,BC(v18,1))); v16=LD(((uint32_t)(i4+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*14c8*/ V t=MAXV(v17,BC(v0,0)); i6=(int16_t)(i5+0); v18=t;}
 sv=s1;
-{/*14d0*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v19,2)))); i5=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*14d0*/ V t=ADDV(acc,MULV(v14,BC(v19,2))); i5=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s2;
 {/*14d8*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v19,3)))); v1=LD(((uint32_t)(i6+2)&0x3ffu)); v20=t; s1=TANDA(t,15);}
 sv=s3;
-{/*14e0*/ V t=BERSIH(MULV(v8,BC(v16,0))); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
-{/*14e8*/ V t=BERSIH(ADDV(acc,MULV(v9,BC(v16,1)))); v19=v19; acc=t; s3=TANDA(t,15);}
+{/*14e0*/ V t=MULV(v8,BC(v16,0)); i4=LDW(((uint32_t)(i4+3)&0x3ffu),2); acc=t; s2=TANDA(t,15);}
+{/*14e8*/ V t=ADDV(acc,MULV(v9,BC(v16,1))); v19=v19; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*14f0*/ sy=i3!=i6; V t=BERSIH(ADDV(acc,MULV(v10,BC(v16,2)))); v17=t; s0=TANDA(t,15);}
 sv=s1;
-{/*14f8*/ V t=BERSIH(v1); ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s1=TANDA(t,15);}
+{/*14f8*/ V t=v1; ST(((uint32_t)(i7+2)&0x3ffu),v20); acc=t; s1=TANDA(t,15);}
 sv=s2;
 if(sy) goto L14b8_2;
 goto L1500_1;
@@ -2126,7 +2126,7 @@ sv=s1;
 {/*1d00*/ V t=MAXV(v4,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v4=BL(v4,t,8);}
 sv=s2;
 {/*1d08*/ V t=ITOF(v21,0.000244140625f); ST(((uint32_t)(i12+513)&0x3ffu),v6); v21=BL(v21,t,3);}
-{/*1d10*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*1d10*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*1d18*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=t; s0=TANDA(t,15);}
@@ -2138,7 +2138,7 @@ sv=s0;
 {/*1d38*/ V t=MAXV(v8,BC(v0,0)); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); v8=BL(v8,t,8);}
 {/*1d40*/ V t=FTOI(v4,16.0f); v13=LD(((uint32_t)(i6+2)&0x3ffu)); v26=t;}
 sv=s2;
-{/*1d48*/ V t=BERSIH(v31); ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=t; s0=TANDA(t,15);}
+{/*1d48*/ V t=v31; ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*1d50*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v25=t; s1=TANDA(t,15);}
 {/*1d58*/ V t=MINV(v8,VSET(ir)); v23=BL(v23,LD(((uint32_t)(i7+3)&0x3ffu)),3); v8=BL(v8,t,8);}
@@ -2148,12 +2148,12 @@ sv=s0;
 sv=s1;
 {/*1d70*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; v17=LD(((uint32_t)(i7+2)&0x3ffu));}
 {/*1d78*/ V t=FTOI(v8,16.0f); i4=LDW(((uint32_t)(i2+0)&0x3ffu),0); v27=t;}
-{/*1d80*/ V t=BERSIH(v31); i14=i14|i8; acc=t; s1=TANDA(t,15);}
+{/*1d80*/ V t=v31; i14=i14|i8; acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*1d88*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v24=t; s0=TANDA(t,15);}
 cv=c0;
 {/*1d90*/ V t=FTOI(v5,1.0f); i1=(cv&0x3ffffu)!=0; v5=t;}
-{/*1d98*/ V t=BERSIH(v29); i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
+{/*1d98*/ V t=v29; i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
 sv=s1;
 {/*1da0*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(0-i1); v12=t; s1=TANDA(t,15);}
 sv=s0;
@@ -2169,14 +2169,14 @@ sv=s0;
 {/*1dd0*/ V t=BERSIH(MULV(v28,v19)); STW(((uint32_t)(i12+518)&0x3ffu),3,i14); v3=BL(v3,t,3); s0=TANDA(t,3);}
 {/*1dd8*/ V t=ITOF(v23,0.000244140625f); STM(((uint32_t)(i12+518)&0x3ffu),v27,7); v23=BL(v23,t,3);}
 {/*1de0*/ V t=MINV(v12,VSET(ir)); i1=(cv&0x3ffffu)!=0; v12=BL(v12,t,8);}
-{/*1de8*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*1de8*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*1df0*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i8=i8|i6; v16=t; s0=TANDA(t,15);}
 {/*1df8*/ V t=BERSIH(MULV(v23,VSET(q))); i8=i8&i11; v18=BL(v18,t,7); s2=TANDA(t,7);}
 {/*1e00*/ V t=FTOI(v12,16.0f); ST(((uint32_t)(i12+519)&0x3ffu),v14); v26=t;}
 sv=s1;
-{/*1e08*/ V t=BERSIH(v31); ST(((uint32_t)(i12+514)&0x3ffu),v5); acc=t; s1=TANDA(t,15);}
+{/*1e08*/ V t=v31; ST(((uint32_t)(i12+514)&0x3ffu),v5); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*1e10*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v25=t; s0=TANDA(t,15);}
 sv=s2;
@@ -2201,7 +2201,7 @@ q=qn;
 {/*1e88*/ ST(((uint32_t)(i12+523)&0x3ffu),v17);}
 {/*1e90*/ STM(((uint32_t)(i12+524)&0x3ffu),v27,7);}
 {/*1e98*/ i14=i14|i9;}
-{/*1ea0*/ V t=BERSIH(v31); STW(((uint32_t)(i12+524)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
+{/*1ea0*/ V t=v31; STW(((uint32_t)(i12+524)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
 {/*1ea8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v24=t; s1=TANDA(t,15);}
 {/*1eb0*/ V t=BERSIH(MULV(v28,v7)); v11=LD(((uint32_t)(i5+0)&0x3ffu)); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*1eb8*/ V t=ITOF(v20,0.000244140625f); i12=(int16_t)(i12+512); v20=BL(v20,t,3);}
@@ -2211,7 +2211,7 @@ sv=s1;
 {/*1ec8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 sv=s2;
 {/*1ed0*/ sy=i3!=i2; V t=MAXV(v5,BC(v0,0)); v5=t;}
-{/*1ed8*/ V t=BERSIH(v29); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ed8*/ V t=v29; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 if(sy) goto L1ce0_1;
 goto L1ee0_0;
 L1fb8_0:
@@ -2221,19 +2221,19 @@ sv=s0;
 sv=s2;
 {/*1fc8*/ V t=BERSIH(SUBV(v4,v16)); ST(((uint32_t)(i12+513)&0x3ffu),v6); v24=BL(v24,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*1fd0*/ V t=BERSIH(v31); v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3); acc=t; s1=TANDA(t,15);}
+{/*1fd0*/ V t=v31; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3); acc=t; s1=TANDA(t,15);}
 {/*1fd8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); ST(((uint32_t)(i12+514)&0x3ffu),v5); v27=t; s2=TANDA(t,15);}
 {/*1fe0*/ V t=MINV(v4,VSET(ir)); v15=LD(((uint32_t)(i6+0)&0x3ffu)); v4=BL(v4,t,8);}
 q=qn;
 sv=s0;
-{/*1fe8*/ V t=BERSIH(MULV(v24,BC(v25,1))); v13=LD(((uint32_t)(i6+2)&0x3ffu)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*1fe8*/ V t=MULV(v24,BC(v25,1)); v13=LD(((uint32_t)(i6+2)&0x3ffu)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*1ff0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*1ff0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); acc=BL(acc,t,1); s1=TANDA(t,1);}
 sv=s2;
 {/*1ff8*/ V t=MAXV(v9,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v9=t;}
 {/*2000*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
 sv=s0;
-{/*2008*/ V t=BERSIH(v29); i7=LDW(((uint32_t)(i2-1)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
+{/*2008*/ V t=v29; i7=LDW(((uint32_t)(i2-1)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2010*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i1=sv?2:0; v8=t; s1=TANDA(t,15);}
 {/*2018*/ V t=ITOF(v21,0.000244140625f); i8=(int16_t)(i8-i1); v21=BL(v21,t,3);}
@@ -2248,20 +2248,20 @@ cv=c0;
 {/*2048*/ V t=FTOI(v9,1.0f); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v9=t;}
 {/*2050*/ V t=MINV(v8,VSET(ir)); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=BL(v8,t,8);}
 sv=s0;
-{/*2058*/ V t=BERSIH(MULV(v24,BC(v25,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2058*/ V t=MULV(v24,BC(v25,1)); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*2060*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2060*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2068*/ V t=BERSIH(MULV(v28,v15)); ST(((uint32_t)(i12+517)&0x3ffu),v9); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2070*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v27=t;}
 sv=s0;
 {/*2078*/ V t=ITOF(v22,0.000244140625f); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v22=BL(v22,t,3);}
 sv=s1;
-{/*2080*/ V t=BERSIH(v29); i1=sv?2:0; acc=t; s0=TANDA(t,15);}
+{/*2080*/ V t=v29; i1=sv?2:0; acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s2;
 {/*2088*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(i9-i1); v12=t; s1=TANDA(t,15);}
 {/*2090*/ V t=MAXV(v13,BC(v0,0)); i15=(int16_t)LNI(v27,3); v13=t;}
-{/*2098*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s2=TANDA(t,15);}
+{/*2098*/ V t=v31; i9=i9|i5; acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*20a0*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s0=TANDA(t,15);}
 sv=s1;
@@ -2273,9 +2273,9 @@ sv=s0;
 {/*20c0*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; i15=i15|i9;}
 {/*20c8*/ V t=MINV(v12,VSET(ir)); STW(((uint32_t)(i12+518)&0x3ffu),3,i15); v12=BL(v12,t,8);}
 sv=s1;
-{/*20d0*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*20d0*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s2;
-{/*20d8*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); STM(((uint32_t)(i12+519)&0x3ffu),v14,7); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*20d8*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); STM(((uint32_t)(i12+519)&0x3ffu),v14,7); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*20e0*/ V t=MINV(v13,v1); i1=(cv&0x3ffffu)!=0; v13=t;}
 {/*20e8*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -2285,10 +2285,10 @@ sv=s1;
 {/*20f8*/ V t=MAXV(v17,BC(v0,0)); i1=sv?2:0; v17=t;}
 {/*2100*/ V t=FTOI(v13,1.0f); i8=(int16_t)(i8-i1); v13=t;}
 q=qn;
-{/*2108*/ V t=BERSIH(v29); i14=(int16_t)LNI(v26,3); acc=t; s1=TANDA(t,15);}
+{/*2108*/ V t=v29; i14=(int16_t)LNI(v26,3); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*2110*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); STM(((uint32_t)(i12+521)&0x3ffu),v26,7); v16=t; s0=TANDA(t,15);}
-{/*2118*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s2=TANDA(t,15);}
+{/*2118*/ V t=v31; i8=i8|i6; acc=t; s2=TANDA(t,15);}
 {/*2120*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s3=TANDA(t,15);}
 sv=s1;
 {/*2128*/ V t=MINV(v17,v1); i14=i14|i8; v17=t;}
@@ -2301,9 +2301,9 @@ sv=s3;
 {/*2148*/ V t=ITOF(v23,0.000244140625f); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v23=BL(v23,t,3);}
 {/*2150*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s0;
-{/*2158*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2158*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
-{/*2160*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2160*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2168*/ V t=BERSIH(MULV(v23,VSET(q))); i9=(int16_t)(0-i1); v18=BL(v18,t,7); s2=TANDA(t,7);}
 {/*2170*/ V t=FTOI(v16,16.0f); qn=vuBagi(LN(v0,3),LN(v7,2)); v27=t;}
 sv=s0;
@@ -2314,7 +2314,7 @@ sv=s2;
 {/*2188*/ i9=(int16_t)(i9-i1);}
 {/*2190*/ i15=(int16_t)LNI(v27,3);}
 {/*2198*/ STM(((uint32_t)(i12+522)&0x3ffu),v18,7);}
-{/*21a0*/ V t=BERSIH(v31); i9=i9|i7; acc=t; s0=TANDA(t,15);}
+{/*21a0*/ V t=v31; i9=i9|i7; acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*21a8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 {/*21b0*/ V t=MAXV(v5,BC(v0,0)); i15=i15|i9; v5=t;}
@@ -2323,7 +2323,7 @@ sv=s0;
 {/*21c0*/ V t=BERSIH(MULV(v28,v7)); STM(((uint32_t)(i12+524)&0x3ffu),v27,7); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*21c8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+523)&0x3ffu),v17);}
-{/*21d0*/ V t=BERSIH(v29); i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
+{/*21d0*/ V t=v29; i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
 {/*21d8*/ V t=MINV(v5,v1); kirim(kt,data,(uint32_t)i12&0x3ffu); v5=t;}
 sv=s0;
 {/*21e0*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); v9=LD(((uint32_t)(i5+2)&0x3ffu)); v4=t; s0=TANDA(t,15);}
@@ -2338,14 +2338,14 @@ L2300_0:
 sv=s1;
 {/*2308*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; i8=i8|i4;}
 sv=s2;
-{/*2310*/ V t=BERSIH(v29); i8=i8&i11; acc=t; s0=TANDA(t,15);}
+{/*2310*/ V t=v29; i8=i8&i11; acc=t; s0=TANDA(t,15);}
 {/*2318*/ V t=FTOI(v4,16.0f); v15=LD(((uint32_t)(i6+0)&0x3ffu)); v26=t;}
 q=qn;
 {/*2320*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3); v8=t; s1=TANDA(t,15);}
 cv=c0;
 {/*2328*/ v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3);}
 sv=s0;
-{/*2330*/ V t=BERSIH(v31); i1=(cv&0x3ffffu)!=0; acc=t; s0=TANDA(t,15);}
+{/*2330*/ V t=v31; i1=(cv&0x3ffffu)!=0; acc=t; s0=TANDA(t,15);}
 {/*2338*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i14=(int16_t)LNI(v26,3); v24=t; s2=TANDA(t,15);}
 sv=s1;
 {/*2340*/ V t=MAXV(v8,BC(v0,0)); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=BL(v8,t,8);}
@@ -2358,21 +2358,21 @@ sv=s2;
 sv=s1;
 {/*2368*/ STM(((uint32_t)(i12+515)&0x3ffu),v26,7);}
 sv=s0;
-{/*2370*/ V t=BERSIH(v29); v19=LD(((uint32_t)(i7+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*2370*/ V t=v29; v19=LD(((uint32_t)(i7+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 q=qn;
 cv=c0;
 {/*2378*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=i9|i5; v12=t; s1=TANDA(t,15);}
 {/*2380*/ V t=FTOI(v8,16.0f); i9=i9&i11; v27=t;}
 {/*2388*/ V t=BERSIH(MULV(v22,VSET(q))); i1=(cv&0x3ffffu)!=0; v14=BL(v14,t,7); s2=TANDA(t,7);}
 sv=s0;
-{/*2390*/ V t=BERSIH(v31); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=t; s0=TANDA(t,15);}
+{/*2390*/ V t=v31; qn=vuBagi(LN(v0,3),LN(v19,2)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2398*/ V t=MAXV(v12,BC(v0,0)); i8=(int16_t)(0-i1); v12=BL(v12,t,8);}
 {/*23a0*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i14=(int16_t)LNI(v27,3); v25=t; s1=TANDA(t,15);}
 sv=s2;
 {/*23a8*/ V t=BERSIH(MULV(v28,v19)); i8=i8|i6; v3=BL(v3,t,3); s2=TANDA(t,3);}
 sv=s0;
-{/*23b0*/ V t=BERSIH(v29); i8=i8&i11; acc=t; s0=TANDA(t,15);}
+{/*23b0*/ V t=v29; i8=i8&i11; acc=t; s0=TANDA(t,15);}
 {/*23b8*/ V t=MINV(v12,VSET(ir)); v23=BL(v23,LD(((uint32_t)(i7+3)&0x3ffu)),3); v12=BL(v12,t,8);}
 sv=s1;
 {/*23c0*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; i14=i14|i9;}
@@ -2391,7 +2391,7 @@ sv=s1;
 sv=s0;
 {/*2400*/ i9=(int16_t)(0-i1);}
 {/*2408*/ V t=MINV(v16,VSET(ir)); i9=i9|i7; v16=BL(v16,t,8);}
-{/*2410*/ V t=BERSIH(v31); qn=vuBagi(LN(v0,3),LN(v7,2)); acc=t; s0=TANDA(t,15);}
+{/*2410*/ V t=v31; qn=vuBagi(LN(v0,3),LN(v7,2)); acc=t; s0=TANDA(t,15);}
 {/*2418*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); i14=i14|i8; v24=t; s1=TANDA(t,15);}
 {/*2420*/ STW(((uint32_t)(i12+521)&0x3ffu),3,i14);}
 {/*2428*/ V t=MINV(v16,VSET(ir)); i9=i9&i11; v16=BL(v16,t,8);}
@@ -2399,7 +2399,7 @@ sv=s0;
 {/*2430*/ V t=BERSIH(MULV(v28,v7)); i5=LDW(((uint32_t)(i2+1)&0x3ffu),1); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*2438*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; STM(((uint32_t)(i12+519)&0x3ffu),v14,7);}
-{/*2440*/ V t=BERSIH(v29); STM(((uint32_t)(i12+521)&0x3ffu),v26,7); acc=t; s1=TANDA(t,15);}
+{/*2440*/ V t=v29; STM(((uint32_t)(i12+521)&0x3ffu),v26,7); acc=t; s1=TANDA(t,15);}
 q=qn;
 {/*2448*/ V t=FTOI(v16,16.0f); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v27=t;}
 sv=s0;
@@ -2417,7 +2417,7 @@ sv=s1;
 {/*2488*/ i14=i14|i9;}
 {/*2490*/ STW(((uint32_t)(i12+524)&0x3ffu),3,i14);}
 {/*2498*/ V t=MAXV(v4,BC(v0,0)); i12=(int16_t)(i12+512); v4=BL(v4,t,8);}
-{/*24a0*/ V t=BERSIH(v31); kirim(kt,data,(uint32_t)i12&0x3ffu); acc=t; s0=TANDA(t,15);}
+{/*24a0*/ V t=v31; kirim(kt,data,(uint32_t)i12&0x3ffu); acc=t; s0=TANDA(t,15);}
 {/*24a8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); qn=vuBagi(LN(v0,3),LN(v11,2)); v25=t; s1=TANDA(t,15);}
 {/*24b0*/ sy=i3!=i2; V t=BERSIH(MULV(v28,v11)); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*24b8*/ V t=MINV(v4,VSET(ir)); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v4=BL(v4,t,8);}
@@ -2429,11 +2429,11 @@ L25e8_0:
 sv=s1;
 {/*25f0*/ i1=sv?2:0;}
 sv=s2;
-{/*25f8*/ V t=BERSIH(v29); i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
+{/*25f8*/ V t=v29; i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2600*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i14=(int16_t)LNI(v26,3); v8=t; s1=TANDA(t,15);}
 {/*2608*/ V t=BERSIH(MULV(v21,VSET(q))); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v10=BL(v10,t,7); s2=TANDA(t,7);}
-{/*2610*/ V t=BERSIH(v31); i8=i8|i4; acc=t; s3=TANDA(t,15);}
+{/*2610*/ V t=v31; i8=i8|i4; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2618*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); i8=i8&i11; v27=t; s0=TANDA(t,15);}
 sv=s1;
@@ -2446,8 +2446,8 @@ sv=s0;
 {/*2638*/ cw=((cw<<6)|CLIPV(v27,v27))&0xffffffu; c0=cw; STM(((uint32_t)(i12+515)&0x3ffu),v26,7);}
 {/*2640*/ V t=MINV(v8,VSET(ir)); ST(((uint32_t)(i12+516)&0x3ffu),v10); v8=BL(v8,t,8);}
 sv=s1;
-{/*2648*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v15,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*2650*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i4=LDW(((uint32_t)(i2+1)&0x3ffu),0); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2648*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v15,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2650*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i4=LDW(((uint32_t)(i2+1)&0x3ffu),0); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*2658*/ V t=BERSIH(MULV(v28,v15)); i1=(cv&0x3ffffu)!=0; v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2660*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v27=t;}
@@ -2456,11 +2456,11 @@ sv=s0;
 sv=s1;
 {/*2670*/ i1=sv?2:0;}
 sv=s2;
-{/*2678*/ V t=BERSIH(v29); i9=(int16_t)(i9-i1); acc=t; s0=TANDA(t,15);}
+{/*2678*/ V t=v29; i9=(int16_t)(i9-i1); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2680*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i15=(int16_t)LNI(v27,3); v12=t; s1=TANDA(t,15);}
 {/*2688*/ V t=BERSIH(MULV(v22,VSET(q))); i7=LDW(((uint32_t)(i2+0)&0x3ffu),3); v14=BL(v14,t,7); s2=TANDA(t,7);}
-{/*2690*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s3=TANDA(t,15);}
+{/*2690*/ V t=v31; i9=i9|i5; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2698*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s0=TANDA(t,15);}
 sv=s1;
@@ -2473,8 +2473,8 @@ sv=s0;
 {/*26b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; STW(((uint32_t)(i12+518)&0x3ffu),3,i15);}
 {/*26c0*/ V t=MINV(v12,VSET(ir)); STM(((uint32_t)(i12+519)&0x3ffu),v14,7); v12=BL(v12,t,8);}
 sv=s1;
-{/*26c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*26d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); v7=LD(((uint32_t)(i4+0)&0x3ffu)); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*26c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*26d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); v7=LD(((uint32_t)(i4+0)&0x3ffu)); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*26d8*/ V t=BERSIH(MULV(v28,v19)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*26e0*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -2483,11 +2483,11 @@ sv=s0;
 sv=s1;
 {/*26f0*/ i1=sv?2:0;}
 sv=s2;
-{/*26f8*/ V t=BERSIH(v29); i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
+{/*26f8*/ V t=v29; i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2700*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i14=(int16_t)LNI(v26,3); v16=t; s1=TANDA(t,15);}
 {/*2708*/ V t=BERSIH(MULV(v23,VSET(q))); STM(((uint32_t)(i12+521)&0x3ffu),v26,7); v18=BL(v18,t,7); s2=TANDA(t,7);}
-{/*2710*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s3=TANDA(t,15);}
+{/*2710*/ V t=v31; i8=i8|i6; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2718*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s0=TANDA(t,15);}
 sv=s1;
@@ -2500,19 +2500,19 @@ sv=s0;
 {/*2738*/ cw=((cw<<6)|CLIPV(v27,v27))&0xffffffu; c0=cw; qn=vuBagi(LN(v0,3),LN(v7,2));}
 {/*2740*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s1;
-{/*2748*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+1)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2748*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+1)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s2;
-{/*2750*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i2=(int16_t)(i2+1); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2750*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i2=(int16_t)(i2+1); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*2758*/ i1=(cv&0x3ffffu)!=0;}
 {/*2760*/ V t=FTOI(v16,16.0f); i9=(int16_t)(0-i1); v27=t;}
 sv=s0;
-{/*2768*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*2768*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s1;
 {/*2770*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i1=sv?2:0; v4=t; s1=TANDA(t,15);}
 {/*2778*/ V t=BERSIH(MULV(v20,VSET(q))); i9=(int16_t)(i9-i1); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2780*/ V t=BERSIH(v31); i15=(int16_t)LNI(v27,3); acc=t; s3=TANDA(t,15);}
+{/*2780*/ V t=v31; i15=(int16_t)LNI(v27,3); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2788*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); STM(((uint32_t)(i12+524)&0x3ffu),v27,7); v26=t; s0=TANDA(t,15);}
 sv=s1;
@@ -2528,8 +2528,8 @@ sv=s1;
 {/*27b8*/ qn=vuBagi(LN(v0,3),LN(v11,2));}
 {/*27c0*/ i12=(int16_t)(i12+512);}
 cv=c0;
-{/*27c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); kirim(kt,data,(uint32_t)i12&0x3ffu); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*27d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*27c8*/ V t=MULV(v24,BC(v25,1)); kirim(kt,data,(uint32_t)i12&0x3ffu); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*27d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*27d8*/ sy=i3!=i2; V t=BERSIH(MULV(v28,v11)); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*27e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
 sv=s0;
@@ -2545,7 +2545,7 @@ sv=s0;
 sv=s1;
 {/*28c8*/ V t=MAXV(v4,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v4=BL(v4,t,8);}
 {/*28d0*/ STM(((uint32_t)(i12+513)&0x3ffu),v5,8);}
-{/*28d8*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*28d8*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*28e0*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=t; s0=TANDA(t,15);}
@@ -2556,7 +2556,7 @@ sv=s1;
 sv=s0;
 {/*2900*/ V t=MAXV(v8,BC(v0,0)); v21=BL(v21,LD(((uint32_t)(i6+1)&0x3ffu)),8); v8=BL(v8,t,8);}
 {/*2908*/ V t=FTOI(v4,16.0f); STM(((uint32_t)(i12+515)&0x3ffu),v6,7); v26=t;}
-{/*2910*/ V t=BERSIH(v31); STM(((uint32_t)(i12+515)&0x3ffu),v20,8); acc=t; s0=TANDA(t,15);}
+{/*2910*/ V t=v31; STM(((uint32_t)(i12+515)&0x3ffu),v20,8); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2918*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v25=t; s1=TANDA(t,15);}
 {/*2920*/ V t=MINV(v8,VSET(ir)); v22=BL(v22,LD(((uint32_t)(i7+1)&0x3ffu)),8); v8=BL(v8,t,8);}
@@ -2566,12 +2566,12 @@ sv=s0;
 sv=s1;
 {/*2938*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; STM(((uint32_t)(i12+517)&0x3ffu),v6,7);}
 {/*2940*/ V t=FTOI(v8,16.0f); i4=LDW(((uint32_t)(i2+0)&0x3ffu),0); v27=t;}
-{/*2948*/ V t=BERSIH(v31); i14=i14|i8; acc=t; s1=TANDA(t,15);}
+{/*2948*/ V t=v31; i14=i14|i8; acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*2950*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); STW(((uint32_t)(i12+514)&0x3ffu),3,i14); v24=t; s0=TANDA(t,15);}
 cv=c0;
 {/*2958*/ i1=(cv&0x3ffffu)!=0;}
-{/*2960*/ V t=BERSIH(v29); i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
+{/*2960*/ V t=v29; i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
 sv=s1;
 {/*2968*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(0-i1); v12=t; s1=TANDA(t,15);}
 sv=s0;
@@ -2586,14 +2586,14 @@ cv=c0;
 {/*2998*/ V t=BERSIH(MULV(v28,v19)); STW(((uint32_t)(i12+516)&0x3ffu),3,i14); v3=BL(v3,t,3); s0=TANDA(t,3);}
 {/*29a0*/ STM(((uint32_t)(i12+516)&0x3ffu),v27,7);}
 {/*29a8*/ V t=MINV(v12,VSET(ir)); i1=(cv&0x3ffffu)!=0; v12=BL(v12,t,8);}
-{/*29b0*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*29b0*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*29b8*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i8=i8|i6; v16=t; s0=TANDA(t,15);}
 {/*29c0*/ i8=i8&i11;}
 {/*29c8*/ V t=FTOI(v12,16.0f); STM(((uint32_t)(i12+517)&0x3ffu),v21,8); v26=t;}
 sv=s1;
-{/*29d0*/ V t=BERSIH(v31); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=t; s1=TANDA(t,15);}
+{/*29d0*/ V t=v31; STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*29d8*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); STM(((uint32_t)(i12+519)&0x3ffu),v22,8); v25=t; s0=TANDA(t,15);}
 {/*29e0*/ V t=MAXV(v16,BC(v0,0)); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8); v16=BL(v16,t,8);}
@@ -2617,7 +2617,7 @@ q=qn;
 {/*2a50*/ v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2a58*/ STM(((uint32_t)(i12+520)&0x3ffu),v27,7);}
 {/*2a60*/ i14=i14|i9;}
-{/*2a68*/ V t=BERSIH(v31); STW(((uint32_t)(i12+520)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
+{/*2a68*/ V t=v31; STW(((uint32_t)(i12+520)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
 {/*2a70*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v24=t; s1=TANDA(t,15);}
 {/*2a78*/ V t=BERSIH(MULV(v28,v7)); v11=LD(((uint32_t)(i5+0)&0x3ffu)); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2a80*/ i12=(int16_t)(i12+512);}
@@ -2627,7 +2627,7 @@ sv=s1;
 {/*2a90*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw;}
 sv=s2;
 {/*2a98*/ sy=i3!=i2;}
-{/*2aa0*/ V t=BERSIH(v29); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2aa0*/ V t=v29; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 if(sy) goto L28a8_1;
 goto L2aa8_0;
 L2ba0_0:
@@ -2637,19 +2637,19 @@ sv=s0;
 sv=s2;
 {/*2bb0*/ V t=BERSIH(SUBV(v4,v16)); ST(((uint32_t)(i12+513)&0x3ffu),v6); v24=BL(v24,t,3); s0=TANDA(t,3);}
 sv=s1;
-{/*2bb8*/ V t=BERSIH(v31); v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3); acc=t; s1=TANDA(t,15);}
+{/*2bb8*/ V t=v31; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3); acc=t; s1=TANDA(t,15);}
 {/*2bc0*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); ST(((uint32_t)(i12+514)&0x3ffu),v5); v19=t; s2=TANDA(t,15);}
 {/*2bc8*/ V t=MINV(v4,VSET(ir)); v15=LD(((uint32_t)(i6+0)&0x3ffu)); v4=BL(v4,t,8);}
 q=qn;
 sv=s0;
-{/*2bd0*/ V t=BERSIH(MULV(v24,BC(v25,1))); v13=LD(((uint32_t)(i6+2)&0x3ffu)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2bd0*/ V t=MULV(v24,BC(v25,1)); v13=LD(((uint32_t)(i6+2)&0x3ffu)); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*2bd8*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2bd8*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); acc=BL(acc,t,1); s1=TANDA(t,1);}
 sv=s2;
 {/*2be0*/ V t=MAXV(v9,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v9=t;}
 {/*2be8*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v10=t;}
 sv=s0;
-{/*2bf0*/ V t=BERSIH(v29); i7=LDW(((uint32_t)(i2-1)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
+{/*2bf0*/ V t=v29; i7=LDW(((uint32_t)(i2-1)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2bf8*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i1=sv?2:0; v8=t; s1=TANDA(t,15);}
 {/*2c00*/ V t=ITOF(v21,0.000244140625f); i8=(int16_t)(i8-i1); v21=BL(v21,t,3);}
@@ -2755,14 +2755,14 @@ switch(jt){case 0x1d0: goto L01d0_0;case 0x2b8: goto L02b8_0;case 0x328: goto L0
 pc=jt; goto keluar_tafsir;}
 L05a8_0:
 {/*05a8*/ V t=ITOF(v9,0.000244140625f); v8=BL(v8,LD(((uint32_t)(i4+4)&0x3ffu)),7); v11=BL(v11,t,7);}
-{/*05b0*/ V t=BERSIH(v19); v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
-{/*05b8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
-{/*05c0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v10,1)))); STM(((uint32_t)(i1+1)&0x3ffu),v13,7); acc=t; s2=TANDA(t,15);}
+{/*05b0*/ V t=v19; v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*05b8*/ V t=ADDV(acc,MULV(v18,BC(v10,2))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
+{/*05c0*/ V t=ADDV(acc,MULV(v17,BC(v10,1))); STM(((uint32_t)(i1+1)&0x3ffu),v13,7); acc=t; s2=TANDA(t,15);}
 {/*05c8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v10,0)))); i1=(int16_t)(i4+0); v12=t; s3=TANDA(t,15);}
 sv=s0;
-{/*05d0*/ V t=BERSIH(MULV(v16,BC(v11,0))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*05d0*/ V t=MULV(v16,BC(v11,0)); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*05d8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v11,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
+{/*05d8*/ V t=ADDV(acc,MULV(v17,BC(v11,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*05e0*/ sy=i5!=i4; V t=ITOF(v8,0.0625f); v10=BL(v10,t,7);}
 sv=s3;
@@ -2771,35 +2771,35 @@ sv=s0;
 if(sy) goto L05a8_1;
 goto L05f0_0;
 L0650_0:
-{/*0650*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
-{/*0658*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0650*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
+{/*0658*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0660*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0668*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0668*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0670*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0670*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0678*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0680*/ V t=BERSIH(v23); i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
+{/*0680*/ V t=v23; i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0688*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*0688*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0690*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0690*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0698*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*06a0*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*06a0*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*06a8*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*06a8*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*06b0*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*06b8*/ V t=BERSIH(MULV(v8,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*06b8*/ V t=MULV(v8,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*06c0*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*06c8*/ V t=BERSIH(MULV(v9,BC(v3,0))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*06c8*/ V t=MULV(v9,BC(v3,0)); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*06d0*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v7=t; s1=TANDA(t,15);}
 sv=s2;
@@ -2809,57 +2809,57 @@ sv=s3;
 sv=s0;
 {/*06e8*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*06f0*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*06f0*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0650_1;
 goto L06f8_0;
 L08c8_0:
-{/*08c8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*08d0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*08c8*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*08d0*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*08d8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*08e0*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*08e0*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*08e8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*08e8*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*08f0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*08f8*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*08f8*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0900*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0900*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0908*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0908*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0910*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0918*/ V t=BERSIH(MULV(v20,BC(v5,0))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0918*/ V t=MULV(v20,BC(v5,0)); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0920*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0920*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0928*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0930*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0930*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0938*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0938*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0940*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0940*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0948*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0950*/ V t=BERSIH(MULV(v24,BC(v5,0))); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*0950*/ V t=MULV(v24,BC(v5,0)); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0958*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*0958*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0960*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0968*/ V t=BERSIH(MULV(v8,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*0968*/ V t=MULV(v8,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0970*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
+{/*0970*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0978*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0980*/ V t=BERSIH(MULV(v9,BC(v3,0))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0980*/ V t=MULV(v9,BC(v3,0)); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0988*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0988*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0990*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v7=t; s2=TANDA(t,15);}
 sv=s3;
@@ -2869,75 +2869,75 @@ sv=s0;
 sv=s1;
 {/*09a8*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*09b0*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*09b0*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L08c8_1;
 goto L09b8_0;
 L0c38_0:
-{/*0c38*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*0c40*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0c38*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*0c40*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0c48*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c50*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0c50*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0c58*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0c58*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0c60*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0c68*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*0c68*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c70*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0c70*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0c78*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0c78*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0c80*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0c88*/ V t=BERSIH(MULV(v20,BC(v5,0))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0c88*/ V t=MULV(v20,BC(v5,0)); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c90*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0c90*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0c98*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ca0*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0ca0*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ca8*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0ca8*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0cb0*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); acc=t; s0=TANDA(t,15);}
+{/*0cb0*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0cb8*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0cc0*/ V t=BERSIH(MULV(v24,BC(v5,0))); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0cc0*/ V t=MULV(v24,BC(v5,0)); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0cc8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0cc8*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0cd0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0cd8*/ V t=BERSIH(v31); acc=t; s1=TANDA(t,15);}
+{/*0cd8*/ V t=v31; acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ce0*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); acc=t; s2=TANDA(t,15);}
+{/*0ce0*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ce8*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=t; s3=TANDA(t,15);}
+{/*0ce8*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0cf0*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v14=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0cf8*/ V t=BERSIH(MULV(v28,BC(v5,0))); acc=t; s1=TANDA(t,15);}
+{/*0cf8*/ V t=MULV(v28,BC(v5,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d00*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v5,1)))); acc=t; s2=TANDA(t,15);}
+{/*0d00*/ V t=ADDV(acc,MULV(v29,BC(v5,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d08*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v5,2)))); v15=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0d10*/ V t=BERSIH(MULV(v8,BC(v3,0))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0d10*/ V t=MULV(v8,BC(v3,0)); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0d18*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
+{/*0d18*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d20*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); acc=t; s2=TANDA(t,15);}
+{/*0d20*/ V t=ADDV(acc,MULV(v12,BC(v3,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d28*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v3,3)))); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0d30*/ V t=BERSIH(MULV(v9,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0d30*/ V t=MULV(v9,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0d38*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*0d38*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d40*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0d40*/ V t=ADDV(acc,MULV(v13,BC(v3,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d48*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v3,3)))); ST(((uint32_t)(i12-4)&0x3ffu),v6); v7=t; s3=TANDA(t,15);}
 sv=s0;
@@ -2947,62 +2947,62 @@ sv=s1;
 sv=s2;
 {/*0d60*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s3;
-{/*0d68*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*0d68*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0c38_1;
 goto L0d70_0;
 L10b0_0:
-{/*10b0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v10,1)))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s2=TANDA(t,15);}
+{/*10b0*/ V t=ADDV(acc,MULV(v17,BC(v10,1))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*10b8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v10,0)))); v8=BL(v8,LD(((uint32_t)(i4+4)&0x3ffu)),7); v12=t; s0=TANDA(t,15);}
 sv=s1;
 {/*10c0*/ V t=ITOF(v1,1.0f); v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); v2=t;}
-{/*10c8*/ V t=BERSIH(MULV(v16,BC(v11,0))); i4=(int16_t)(i4+4); acc=t; s1=TANDA(t,15);}
+{/*10c8*/ V t=MULV(v16,BC(v11,0)); i4=(int16_t)(i4+4); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*10d0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v11,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
+{/*10d0*/ V t=ADDV(acc,MULV(v17,BC(v11,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*10d8*/ V t=ITOF(v8,0.0625f); i6=(int16_t)(i6+i13); v10=BL(v10,t,7);}
 {/*10e0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v11,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v13=t; s0=TANDA(t,15);}
 sv=s1;
 {/*10e8*/ ST(((uint32_t)(i4-4)&0x3ffu),v12);}
 sv=s2;
-{/*10f0*/ V t=BERSIH(v19); ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s1=TANDA(t,15);}
-{/*10f8*/ sy=i5!=i4; V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); acc=t; s2=TANDA(t,15);}
+{/*10f0*/ V t=v19; ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s1=TANDA(t,15);}
+{/*10f8*/ sy=i5!=i4; V t=ADDV(acc,MULV(v18,BC(v10,2))); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*1100*/ V t=ITOF(v9,0.000244140625f); STM(((uint32_t)(i4-3)&0x3ffu),v13,7); v11=BL(v11,t,7);}
 if(sy) goto L10b0_1;
 goto L1108_0;
 L1158_0:
-{/*1158*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
-{/*1160*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*1158*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1160*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 {/*1168*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1170*/ V t=BERSIH(MULV(v16,BC(v5,0))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*1170*/ V t=MULV(v16,BC(v5,0)); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1178*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s1=TANDA(t,15);}
+{/*1178*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*1180*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); i4=(int16_t)(i4+4); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*1188*/ V t=BERSIH(v23); i12=(int16_t)(i4+0); acc=t; s3=TANDA(t,15);}
+{/*1188*/ V t=v23; i12=(int16_t)(i4+0); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1190*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s0=TANDA(t,15);}
+{/*1190*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1198*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); i6=(int16_t)(i6+i13); acc=t; s1=TANDA(t,15);}
+{/*1198*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); i6=(int16_t)(i6+i13); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*11a0*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*11a8*/ V t=BERSIH(MULV(v20,BC(v5,0))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*11a8*/ V t=MULV(v20,BC(v5,0)); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*11b0*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*11b0*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*11b8*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
 {/*11c0*/ V t=ITOF(v1,1.0f); v1=t;}
 sv=s3;
-{/*11c8*/ V t=BERSIH(MULV(v8,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*11c8*/ V t=MULV(v8,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*11d0*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); v6=t; s0=TANDA(t,15);}
 sv=s1;
-{/*11d8*/ V t=BERSIH(MULV(v9,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*11d8*/ V t=MULV(v9,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 {/*11e0*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v7=t; s3=TANDA(t,15);}
 sv=s2;
 {/*11e8*/ V t=ITOF(v4,0.0625f); ST(((uint32_t)(i12-2)&0x3ffu),v1); v4=BL(v4,t,7);}
@@ -3011,58 +3011,58 @@ sv=s0;
 sv=s1;
 {/*11f8*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s3;
-{/*1200*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*1200*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L1158_0;
 goto L1208_0;
 L1258_0:
-{/*1258*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
-{/*1260*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*1258*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1260*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 {/*1268*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1270*/ V t=BERSIH(MULV(v16,BC(v5,0))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*1270*/ V t=MULV(v16,BC(v5,0)); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1278*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1278*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*1280*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*1288*/ V t=BERSIH(v23); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*1288*/ V t=v23; v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1290*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*1290*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1298*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*1298*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*12a0*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12a8*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*12a8*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*12b0*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
+{/*12b0*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12b8*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); i4=(int16_t)(i4+4); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*12c0*/ V t=BERSIH(v27); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*12c0*/ V t=v27; i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12c8*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s3=TANDA(t,15);}
+{/*12c8*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*12d0*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
+{/*12d0*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12d8*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*12e0*/ V t=BERSIH(MULV(v24,BC(v5,0))); acc=t; s2=TANDA(t,15);}
+{/*12e0*/ V t=MULV(v24,BC(v5,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12e8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*12e8*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*12f0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12f8*/ V t=ITOF(v1,1.0f); v1=t;}
 sv=s2;
-{/*1300*/ V t=BERSIH(MULV(v8,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*1300*/ V t=MULV(v8,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 sv=s3;
-{/*1308*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); acc=t; s2=TANDA(t,15);}
+{/*1308*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*1310*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); v6=t; s0=TANDA(t,15);}
-{/*1318*/ V t=BERSIH(MULV(v9,BC(v3,0))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*1318*/ V t=MULV(v9,BC(v3,0)); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s1;
-{/*1320*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1320*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*1328*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v7=t; s2=TANDA(t,15);}
 sv=s0;
@@ -3072,39 +3072,39 @@ sv=s3;
 sv=s1;
 {/*1340*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*1348*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*1348*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L1258_1;
 goto L1350_0;
 L07d0_0:
-{/*07d0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
-{/*07d8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*07d0*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
+{/*07d8*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*07e0*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*07e8*/ V t=BERSIH(MULV(v16,BC(v5,0))); acc=t; s0=TANDA(t,15);}
+{/*07e8*/ V t=MULV(v16,BC(v5,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*07f0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); acc=t; s1=TANDA(t,15);}
+{/*07f0*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*07f8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0800*/ V t=BERSIH(v23); i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
+{/*0800*/ V t=v23; i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0808*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*0808*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0810*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0810*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0818*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0820*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*0820*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0828*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*0828*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0830*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0838*/ V t=BERSIH(MULV(v8,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0838*/ V t=MULV(v8,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0840*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0848*/ V t=BERSIH(MULV(v9,BC(v3,0))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0848*/ V t=MULV(v9,BC(v3,0)); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0850*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v7=t; s1=TANDA(t,15);}
 sv=s2;
@@ -3114,57 +3114,57 @@ sv=s3;
 sv=s0;
 {/*0868*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*0870*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*0870*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L07d0_0;
 goto L0878_0;
 L0af8_0:
-{/*0af8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*0b00*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0af8*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*0b00*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0b08*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0b10*/ V t=BERSIH(MULV(v16,BC(v5,0))); acc=t; s0=TANDA(t,15);}
+{/*0b10*/ V t=MULV(v16,BC(v5,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0b18*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); acc=t; s1=TANDA(t,15);}
+{/*0b18*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0b20*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0b28*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*0b28*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0b30*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0b30*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0b38*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0b38*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0b40*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0b48*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*0b48*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0b50*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*0b50*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0b58*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0b60*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0b60*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0b68*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0b68*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0b70*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0b70*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0b78*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0b80*/ V t=BERSIH(MULV(v24,BC(v5,0))); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*0b80*/ V t=MULV(v24,BC(v5,0)); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0b88*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*0b88*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0b90*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0b98*/ V t=BERSIH(MULV(v8,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*0b98*/ V t=MULV(v8,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ba0*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
+{/*0ba0*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0ba8*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0bb0*/ V t=BERSIH(MULV(v9,BC(v3,0))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0bb0*/ V t=MULV(v9,BC(v3,0)); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0bb8*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0bb8*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0bc0*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v7=t; s2=TANDA(t,15);}
 sv=s3;
@@ -3174,75 +3174,75 @@ sv=s0;
 sv=s1;
 {/*0bd8*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*0be0*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*0be0*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0af8_0;
 goto L0be8_0;
 L0f18_0:
-{/*0f18*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*0f20*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0f18*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*0f20*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0f28*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0f30*/ V t=BERSIH(MULV(v16,BC(v5,0))); acc=t; s0=TANDA(t,15);}
+{/*0f30*/ V t=MULV(v16,BC(v5,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0f38*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); acc=t; s1=TANDA(t,15);}
+{/*0f38*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0f40*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0f48*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*0f48*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0f50*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0f50*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0f58*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0f58*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0f60*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0f68*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*0f68*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0f70*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*0f70*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0f78*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0f80*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0f80*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0f88*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0f88*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0f90*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); acc=t; s0=TANDA(t,15);}
+{/*0f90*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0f98*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0fa0*/ V t=BERSIH(MULV(v24,BC(v5,0))); acc=t; s2=TANDA(t,15);}
+{/*0fa0*/ V t=MULV(v24,BC(v5,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0fa8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*0fa8*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0fb0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0fb8*/ V t=BERSIH(v31); acc=t; s1=TANDA(t,15);}
+{/*0fb8*/ V t=v31; acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0fc0*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); acc=t; s2=TANDA(t,15);}
+{/*0fc0*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0fc8*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=t; s3=TANDA(t,15);}
+{/*0fc8*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0fd0*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v14=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0fd8*/ V t=BERSIH(MULV(v28,BC(v5,0))); acc=t; s1=TANDA(t,15);}
+{/*0fd8*/ V t=MULV(v28,BC(v5,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0fe0*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v5,1)))); acc=t; s2=TANDA(t,15);}
+{/*0fe0*/ V t=ADDV(acc,MULV(v29,BC(v5,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0fe8*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v5,2)))); v15=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ff0*/ V t=BERSIH(MULV(v8,BC(v3,0))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0ff0*/ V t=MULV(v8,BC(v3,0)); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ff8*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
+{/*0ff8*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*1000*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); acc=t; s2=TANDA(t,15);}
+{/*1000*/ V t=ADDV(acc,MULV(v12,BC(v3,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*1008*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v3,3)))); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1010*/ V t=BERSIH(MULV(v9,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*1010*/ V t=MULV(v9,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1018*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*1018*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*1020*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*1020*/ V t=ADDV(acc,MULV(v13,BC(v3,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*1028*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v3,3)))); ST(((uint32_t)(i12-4)&0x3ffu),v6); v7=t; s3=TANDA(t,15);}
 sv=s0;
@@ -3252,7 +3252,7 @@ sv=s1;
 sv=s2;
 {/*1040*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s3;
-{/*1048*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*1048*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0f18_0;
 goto L1050_0;
 L03d0_2:
@@ -3300,7 +3300,7 @@ sv=s0;
 {/*0630*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*0638*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*0640*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*0648*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0648*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0650_0;
 L0888_2:
 {/*0888*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -3311,7 +3311,7 @@ sv=s0;
 {/*08a8*/ V t=ITOF(v4,0.0625f); v4=BL(v4,t,7);}
 {/*08b0*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*08b8*/ V t=ITOF(v2,0.000244140625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v3=t;}
-{/*08c0*/ V t=BERSIH(v19); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*08c0*/ V t=v19; i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 goto L08c8_0;
 L0bf8_2:
 {/*0bf8*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -3322,7 +3322,7 @@ sv=s0;
 {/*0c18*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*0c20*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*0c28*/ V t=ITOF(v2,0.000244140625f); i11=LDW(((uint32_t)(i2+1)&0x3ffu),3); v3=t;}
-{/*0c30*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0c30*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0c38_0;
 L1060_2:
 {/*1060*/ v8=BL(v8,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -3333,8 +3333,8 @@ sv=s0;
 {/*1080*/ V t=ITOF(v8,0.0625f); v10=BL(v10,t,7);}
 {/*1088*/ v9=BL(v9,LD(((uint32_t)(i4+1)&0x3ffu)),7);}
 {/*1090*/}
-{/*1098*/ V t=BERSIH(v19); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
-{/*10a0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1098*/ V t=v19; i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
+{/*10a0*/ V t=ADDV(acc,MULV(v18,BC(v10,2))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*10a8*/ V t=ITOF(v9,0.000244140625f); v11=BL(v11,t,7);}
 goto L10b0_0;
 L1118_2:
@@ -3346,7 +3346,7 @@ sv=s0;
 {/*1138*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1140*/ V t=ITOF(v5,0.000244140625f); v5=BL(v5,t,7);}
 {/*1148*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1150*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1150*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1158_0;
 L1218_2:
 {/*1218*/ v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7);}
@@ -3357,7 +3357,7 @@ sv=s0;
 {/*1238*/ V t=ITOF(v4,0.0625f); i9=LDW(((uint32_t)(i2+1)&0x3ffu),1); v4=BL(v4,t,7);}
 {/*1240*/ V t=ITOF(v5,0.000244140625f); i10=LDW(((uint32_t)(i2+1)&0x3ffu),2); v5=BL(v5,t,7);}
 {/*1248*/ V t=ITOF(v2,0.000244140625f); v3=t;}
-{/*1250*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*1250*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L1258_0;
 L0708_2:
 {/*0708*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -3369,26 +3369,26 @@ sv=s0;
 {/*0730*/}
 {/*0738*/}
 {/*0740*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
-{/*0748*/ V t=BERSIH(MULV(v6,BC(v20,0))); acc=t; s0=TANDA(t,15);}
-{/*0750*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); acc=t; s1=TANDA(t,15);}
+{/*0748*/ V t=MULV(v6,BC(v20,0)); acc=t; s0=TANDA(t,15);}
+{/*0750*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); acc=t; s1=TANDA(t,15);}
 {/*0758*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0760*/ V t=BERSIH(MULV(v6,BC(v21,0))); acc=t; s3=TANDA(t,15);}
+{/*0760*/ V t=MULV(v6,BC(v21,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0768*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0768*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0770*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0778*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0778*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0780*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0780*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0788*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0790*/ V t=BERSIH(MULV(v6,BC(v23,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*0790*/ V t=MULV(v6,BC(v23,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0798*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0798*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*07a0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*07a0*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*07a8*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
@@ -3398,7 +3398,7 @@ sv=s2;
 sv=s3;
 {/*07c0*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s0;
-{/*07c8*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*07c8*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L07d0_0;
 L09c8_2:
 {/*09c8*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -3410,52 +3410,52 @@ sv=s0;
 {/*09f0*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*09f8*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0a00*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0a08*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0a10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0a08*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0a10*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0a18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0a20*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0a20*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a28*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); acc=t; s0=TANDA(t,15);}
+{/*0a28*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0a30*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a38*/ V t=BERSIH(MULV(v6,BC(v22,0))); acc=t; s2=TANDA(t,15);}
+{/*0a38*/ V t=MULV(v6,BC(v22,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a40*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); acc=t; s3=TANDA(t,15);}
+{/*0a40*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a48*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a50*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0a50*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a58*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a58*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0a60*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0a60*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0a68*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a70*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0a70*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0a78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0a78*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0a80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0a88*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0a88*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0a90*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0a90*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0a98*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0aa0*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0aa0*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0aa8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0aa8*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ab0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ab8*/ V t=BERSIH(MULV(v6,BC(v27,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*0ab8*/ V t=MULV(v6,BC(v27,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ac0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ac0*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ac8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0ac8*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0ad0*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
@@ -3465,7 +3465,7 @@ sv=s3;
 sv=s0;
 {/*0ae8*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*0af0*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0af0*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0af8_0;
 L0d80_2:
 {/*0d80*/ i9=LDW(((uint32_t)(i2+1)&0x3ffu),1);}
@@ -3477,78 +3477,78 @@ sv=s0;
 {/*0da8*/ v21=LD(((uint32_t)(i9+1)&0x3ffu));}
 {/*0db0*/ v22=LD(((uint32_t)(i9+2)&0x3ffu));}
 {/*0db8*/ v23=LD(((uint32_t)(i9+3)&0x3ffu));}
-{/*0dc0*/ V t=BERSIH(MULV(v6,BC(v20,0))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
-{/*0dc8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v20,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0dc0*/ V t=MULV(v6,BC(v20,0)); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0dc8*/ V t=ADDV(acc,MULV(v7,BC(v20,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*0dd0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v20,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v20=t; s2=TANDA(t,15);}
-{/*0dd8*/ V t=BERSIH(MULV(v6,BC(v21,0))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0dd8*/ V t=MULV(v6,BC(v21,0)); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0de0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v21,1)))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0de0*/ V t=ADDV(acc,MULV(v7,BC(v21,1))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0de8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v21,2)))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); v21=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0df0*/ V t=BERSIH(MULV(v6,BC(v22,0))); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0df0*/ V t=MULV(v6,BC(v22,0)); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0df8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v22,1)))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0df8*/ V t=ADDV(acc,MULV(v7,BC(v22,1))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e00*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v22,2)))); v22=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e08*/ V t=BERSIH(MULV(v6,BC(v23,0))); acc=t; s1=TANDA(t,15);}
+{/*0e08*/ V t=MULV(v6,BC(v23,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e10*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v23,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e10*/ V t=ADDV(acc,MULV(v7,BC(v23,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e18*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v23,2)))); acc=t; s3=TANDA(t,15);}
+{/*0e18*/ V t=ADDV(acc,MULV(v8,BC(v23,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0e20*/ V t=BERSIH(ADDV(acc,v9)); v23=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e28*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*0e28*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e30*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s2=TANDA(t,15);}
+{/*0e30*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0e38*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v24=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e40*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s0=TANDA(t,15);}
+{/*0e40*/ V t=MULV(v6,BC(v25,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0e48*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*0e48*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0e50*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v25=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e58*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s3=TANDA(t,15);}
+{/*0e58*/ V t=MULV(v6,BC(v26,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e60*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s0=TANDA(t,15);}
+{/*0e60*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e68*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v26=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e70*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s2=TANDA(t,15);}
+{/*0e70*/ V t=MULV(v6,BC(v27,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e78*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e78*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0e80*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s0=TANDA(t,15);}
+{/*0e80*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0e88*/ V t=BERSIH(ADDV(acc,v9)); v27=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0e90*/ V t=BERSIH(MULV(v6,BC(v28,0))); acc=t; s2=TANDA(t,15);}
+{/*0e90*/ V t=MULV(v6,BC(v28,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0e98*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v28,1)))); acc=t; s3=TANDA(t,15);}
+{/*0e98*/ V t=ADDV(acc,MULV(v7,BC(v28,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0ea0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v28,2)))); v28=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ea8*/ V t=BERSIH(MULV(v6,BC(v29,0))); acc=t; s1=TANDA(t,15);}
+{/*0ea8*/ V t=MULV(v6,BC(v29,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0eb0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v29,1)))); acc=t; s2=TANDA(t,15);}
+{/*0eb0*/ V t=ADDV(acc,MULV(v7,BC(v29,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0eb8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v29,2)))); v29=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ec0*/ V t=BERSIH(MULV(v6,BC(v30,0))); acc=t; s0=TANDA(t,15);}
+{/*0ec0*/ V t=MULV(v6,BC(v30,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ec8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v30,1)))); acc=t; s1=TANDA(t,15);}
+{/*0ec8*/ V t=ADDV(acc,MULV(v7,BC(v30,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ed0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v30,2)))); v30=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ed8*/ V t=BERSIH(MULV(v6,BC(v31,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*0ed8*/ V t=MULV(v6,BC(v31,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0ee0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v31,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0ee0*/ V t=ADDV(acc,MULV(v7,BC(v31,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0ee8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v31,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0ee8*/ V t=ADDV(acc,MULV(v8,BC(v31,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0ef0*/ V t=BERSIH(ADDV(acc,v9)); v31=t; s2=TANDA(t,15);}
 sv=s3;
@@ -3558,7 +3558,7 @@ sv=s0;
 sv=s1;
 {/*0f08*/ V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*0f10*/ V t=BERSIH(v19); acc=t; s0=TANDA(t,15);}
+{/*0f10*/ V t=v19; acc=t; s0=TANDA(t,15);}
 goto L0f18_0;
 L1ce0_1:
 {/*1ce0*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); qn=vuBagi(LN(v0,3),LN(v11,2)); v4=t; s1=TANDA(t,15);}
@@ -3571,7 +3571,7 @@ sv=s1;
 {/*1d00*/ V t=MAXV(v4,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v4=BL(v4,t,8);}
 sv=s2;
 {/*1d08*/ V t=ITOF(v21,0.000244140625f); ST(((uint32_t)(i12+513)&0x3ffu),v6); v21=BL(v21,t,3);}
-{/*1d10*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*1d10*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*1d18*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=t; s0=TANDA(t,15);}
@@ -3583,7 +3583,7 @@ sv=s0;
 {/*1d38*/ V t=MAXV(v8,BC(v0,0)); v22=BL(v22,LD(((uint32_t)(i6+3)&0x3ffu)),3); v8=BL(v8,t,8);}
 {/*1d40*/ V t=FTOI(v4,16.0f); v13=LD(((uint32_t)(i6+2)&0x3ffu)); v26=t;}
 sv=s2;
-{/*1d48*/ V t=BERSIH(v31); ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=t; s0=TANDA(t,15);}
+{/*1d48*/ V t=v31; ST(((uint32_t)(i12+516)&0x3ffu),v10); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*1d50*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v25=t; s1=TANDA(t,15);}
 {/*1d58*/ V t=MINV(v8,VSET(ir)); v23=BL(v23,LD(((uint32_t)(i7+3)&0x3ffu)),3); v8=BL(v8,t,8);}
@@ -3593,12 +3593,12 @@ sv=s0;
 sv=s1;
 {/*1d70*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; v17=LD(((uint32_t)(i7+2)&0x3ffu));}
 {/*1d78*/ V t=FTOI(v8,16.0f); i4=LDW(((uint32_t)(i2+0)&0x3ffu),0); v27=t;}
-{/*1d80*/ V t=BERSIH(v31); i14=i14|i8; acc=t; s1=TANDA(t,15);}
+{/*1d80*/ V t=v31; i14=i14|i8; acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*1d88*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v24=t; s0=TANDA(t,15);}
 cv=c0;
 {/*1d90*/ V t=FTOI(v5,1.0f); i1=(cv&0x3ffffu)!=0; v5=t;}
-{/*1d98*/ V t=BERSIH(v29); i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
+{/*1d98*/ V t=v29; i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
 sv=s1;
 {/*1da0*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(0-i1); v12=t; s1=TANDA(t,15);}
 sv=s0;
@@ -3614,14 +3614,14 @@ sv=s0;
 {/*1dd0*/ V t=BERSIH(MULV(v28,v19)); STW(((uint32_t)(i12+518)&0x3ffu),3,i14); v3=BL(v3,t,3); s0=TANDA(t,3);}
 {/*1dd8*/ V t=ITOF(v23,0.000244140625f); STM(((uint32_t)(i12+518)&0x3ffu),v27,7); v23=BL(v23,t,3);}
 {/*1de0*/ V t=MINV(v12,VSET(ir)); i1=(cv&0x3ffffu)!=0; v12=BL(v12,t,8);}
-{/*1de8*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*1de8*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*1df0*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i8=i8|i6; v16=t; s0=TANDA(t,15);}
 {/*1df8*/ V t=BERSIH(MULV(v23,VSET(q))); i8=i8&i11; v18=BL(v18,t,7); s2=TANDA(t,7);}
 {/*1e00*/ V t=FTOI(v12,16.0f); ST(((uint32_t)(i12+519)&0x3ffu),v14); v26=t;}
 sv=s1;
-{/*1e08*/ V t=BERSIH(v31); ST(((uint32_t)(i12+514)&0x3ffu),v5); acc=t; s1=TANDA(t,15);}
+{/*1e08*/ V t=v31; ST(((uint32_t)(i12+514)&0x3ffu),v5); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*1e10*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v25=t; s0=TANDA(t,15);}
 sv=s2;
@@ -3646,7 +3646,7 @@ q=qn;
 {/*1e88*/ ST(((uint32_t)(i12+523)&0x3ffu),v17);}
 {/*1e90*/ STM(((uint32_t)(i12+524)&0x3ffu),v27,7);}
 {/*1e98*/ i14=i14|i9;}
-{/*1ea0*/ V t=BERSIH(v31); STW(((uint32_t)(i12+524)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
+{/*1ea0*/ V t=v31; STW(((uint32_t)(i12+524)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
 {/*1ea8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v24=t; s1=TANDA(t,15);}
 {/*1eb0*/ V t=BERSIH(MULV(v28,v7)); v11=LD(((uint32_t)(i5+0)&0x3ffu)); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*1eb8*/ V t=ITOF(v20,0.000244140625f); i12=(int16_t)(i12+512); v20=BL(v20,t,3);}
@@ -3656,7 +3656,7 @@ sv=s1;
 {/*1ec8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 sv=s2;
 {/*1ed0*/ sy=i3!=i2; V t=MAXV(v5,BC(v0,0)); v5=t;}
-{/*1ed8*/ V t=BERSIH(v29); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ed8*/ V t=v29; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 if(sy) goto L1ce0_1;
 goto L1ee0_0;
 L1ee0_0:
@@ -3686,10 +3686,10 @@ q=qn;
 sv=s1;
 {/*25f0*/ i1=sv?2:0;}
 sv=s2;
-{/*25f8*/ V t=BERSIH(v29); i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
+{/*25f8*/ V t=v29; i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
 {/*2600*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i14=(int16_t)LNI(v26,3); v8=t; s1=TANDA(t,15);}
 {/*2608*/ V t=BERSIH(MULV(v21,VSET(q))); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v10=BL(v10,t,7); s2=TANDA(t,7);}
-{/*2610*/ V t=BERSIH(v31); i8=i8|i4; acc=t; s3=TANDA(t,15);}
+{/*2610*/ V t=v31; i8=i8|i4; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2618*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); i8=i8&i11; v27=t; s0=TANDA(t,15);}
 sv=s1;
@@ -3702,8 +3702,8 @@ sv=s0;
 {/*2638*/ cw=((cw<<6)|CLIPV(v27,v27))&0xffffffu; c0=cw; STM(((uint32_t)(i12+515)&0x3ffu),v26,7);}
 {/*2640*/ V t=MINV(v8,VSET(ir)); ST(((uint32_t)(i12+516)&0x3ffu),v10); v8=BL(v8,t,8);}
 sv=s1;
-{/*2648*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v15,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*2650*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i4=LDW(((uint32_t)(i2+1)&0x3ffu),0); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2648*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v15,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2650*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i4=LDW(((uint32_t)(i2+1)&0x3ffu),0); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*2658*/ V t=BERSIH(MULV(v28,v15)); i1=(cv&0x3ffffu)!=0; v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2660*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v27=t;}
@@ -3712,11 +3712,11 @@ sv=s0;
 sv=s1;
 {/*2670*/ i1=sv?2:0;}
 sv=s2;
-{/*2678*/ V t=BERSIH(v29); i9=(int16_t)(i9-i1); acc=t; s0=TANDA(t,15);}
+{/*2678*/ V t=v29; i9=(int16_t)(i9-i1); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2680*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i15=(int16_t)LNI(v27,3); v12=t; s1=TANDA(t,15);}
 {/*2688*/ V t=BERSIH(MULV(v22,VSET(q))); i7=LDW(((uint32_t)(i2+0)&0x3ffu),3); v14=BL(v14,t,7); s2=TANDA(t,7);}
-{/*2690*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s3=TANDA(t,15);}
+{/*2690*/ V t=v31; i9=i9|i5; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2698*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s0=TANDA(t,15);}
 sv=s1;
@@ -3729,8 +3729,8 @@ sv=s0;
 {/*26b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; STW(((uint32_t)(i12+518)&0x3ffu),3,i15);}
 {/*26c0*/ V t=MINV(v12,VSET(ir)); STM(((uint32_t)(i12+519)&0x3ffu),v14,7); v12=BL(v12,t,8);}
 sv=s1;
-{/*26c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*26d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); v7=LD(((uint32_t)(i4+0)&0x3ffu)); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*26c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*26d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); v7=LD(((uint32_t)(i4+0)&0x3ffu)); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*26d8*/ V t=BERSIH(MULV(v28,v19)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*26e0*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -3739,11 +3739,11 @@ sv=s0;
 sv=s1;
 {/*26f0*/ i1=sv?2:0;}
 sv=s2;
-{/*26f8*/ V t=BERSIH(v29); i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
+{/*26f8*/ V t=v29; i8=(int16_t)(i8-i1); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2700*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i14=(int16_t)LNI(v26,3); v16=t; s1=TANDA(t,15);}
 {/*2708*/ V t=BERSIH(MULV(v23,VSET(q))); STM(((uint32_t)(i12+521)&0x3ffu),v26,7); v18=BL(v18,t,7); s2=TANDA(t,7);}
-{/*2710*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s3=TANDA(t,15);}
+{/*2710*/ V t=v31; i8=i8|i6; acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2718*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s0=TANDA(t,15);}
 sv=s1;
@@ -3756,19 +3756,19 @@ sv=s0;
 {/*2738*/ cw=((cw<<6)|CLIPV(v27,v27))&0xffffffu; c0=cw; qn=vuBagi(LN(v0,3),LN(v7,2));}
 {/*2740*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s1;
-{/*2748*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+1)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2748*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+1)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s2;
-{/*2750*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i2=(int16_t)(i2+1); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2750*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i2=(int16_t)(i2+1); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*2758*/ i1=(cv&0x3ffffu)!=0;}
 {/*2760*/ V t=FTOI(v16,16.0f); i9=(int16_t)(0-i1); v27=t;}
 sv=s0;
-{/*2768*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*2768*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s1;
 {/*2770*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i1=sv?2:0; v4=t; s1=TANDA(t,15);}
 {/*2778*/ V t=BERSIH(MULV(v20,VSET(q))); i9=(int16_t)(i9-i1); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2780*/ V t=BERSIH(v31); i15=(int16_t)LNI(v27,3); acc=t; s3=TANDA(t,15);}
+{/*2780*/ V t=v31; i15=(int16_t)LNI(v27,3); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*2788*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); STM(((uint32_t)(i12+524)&0x3ffu),v27,7); v26=t; s0=TANDA(t,15);}
 sv=s1;
@@ -3784,8 +3784,8 @@ sv=s1;
 {/*27b8*/ qn=vuBagi(LN(v0,3),LN(v11,2));}
 {/*27c0*/ i12=(int16_t)(i12+512);}
 cv=c0;
-{/*27c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); kirim(kt,data,(uint32_t)i12&0x3ffu); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*27d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*27c8*/ V t=MULV(v24,BC(v25,1)); kirim(kt,data,(uint32_t)i12&0x3ffu); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*27d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*27d8*/ sy=i3!=i2; V t=BERSIH(MULV(v28,v11)); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*27e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
 sv=s0;
@@ -3808,7 +3808,7 @@ sv=s0;
 sv=s1;
 {/*28c8*/ V t=MAXV(v4,BC(v0,0)); i1=(cv&0x3ffffu)!=0; v4=BL(v4,t,8);}
 {/*28d0*/ STM(((uint32_t)(i12+513)&0x3ffu),v5,8);}
-{/*28d8*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*28d8*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*28e0*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=t; s0=TANDA(t,15);}
@@ -3819,7 +3819,7 @@ sv=s1;
 sv=s0;
 {/*2900*/ V t=MAXV(v8,BC(v0,0)); v21=BL(v21,LD(((uint32_t)(i6+1)&0x3ffu)),8); v8=BL(v8,t,8);}
 {/*2908*/ V t=FTOI(v4,16.0f); STM(((uint32_t)(i12+515)&0x3ffu),v6,7); v26=t;}
-{/*2910*/ V t=BERSIH(v31); STM(((uint32_t)(i12+515)&0x3ffu),v20,8); acc=t; s0=TANDA(t,15);}
+{/*2910*/ V t=v31; STM(((uint32_t)(i12+515)&0x3ffu),v20,8); acc=t; s0=TANDA(t,15);}
 q=qn;
 {/*2918*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v25=t; s1=TANDA(t,15);}
 {/*2920*/ V t=MINV(v8,VSET(ir)); v22=BL(v22,LD(((uint32_t)(i7+1)&0x3ffu)),8); v8=BL(v8,t,8);}
@@ -3829,12 +3829,12 @@ sv=s0;
 sv=s1;
 {/*2938*/ cw=((cw<<6)|CLIPV(v25,v25))&0xffffffu; c0=cw; STM(((uint32_t)(i12+517)&0x3ffu),v6,7);}
 {/*2940*/ V t=FTOI(v8,16.0f); i4=LDW(((uint32_t)(i2+0)&0x3ffu),0); v27=t;}
-{/*2948*/ V t=BERSIH(v31); i14=i14|i8; acc=t; s1=TANDA(t,15);}
+{/*2948*/ V t=v31; i14=i14|i8; acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*2950*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); STW(((uint32_t)(i12+514)&0x3ffu),3,i14); v24=t; s0=TANDA(t,15);}
 cv=c0;
 {/*2958*/ i1=(cv&0x3ffffu)!=0;}
-{/*2960*/ V t=BERSIH(v29); i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
+{/*2960*/ V t=v29; i14=(int16_t)LNI(v27,3); acc=t; s2=TANDA(t,15);}
 sv=s1;
 {/*2968*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(0-i1); v12=t; s1=TANDA(t,15);}
 sv=s0;
@@ -3849,14 +3849,14 @@ cv=c0;
 {/*2998*/ V t=BERSIH(MULV(v28,v19)); STW(((uint32_t)(i12+516)&0x3ffu),3,i14); v3=BL(v3,t,3); s0=TANDA(t,3);}
 {/*29a0*/ STM(((uint32_t)(i12+516)&0x3ffu),v27,7);}
 {/*29a8*/ V t=MINV(v12,VSET(ir)); i1=(cv&0x3ffffu)!=0; v12=BL(v12,t,8);}
-{/*29b0*/ V t=BERSIH(v29); i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
+{/*29b0*/ V t=v29; i8=(int16_t)(0-i1); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*29b8*/ V t=BERSIH(ADDV(acc,MULV(v3,VSET(q)))); i8=i8|i6; v16=t; s0=TANDA(t,15);}
 {/*29c0*/ i8=i8&i11;}
 {/*29c8*/ V t=FTOI(v12,16.0f); STM(((uint32_t)(i12+517)&0x3ffu),v21,8); v26=t;}
 sv=s1;
-{/*29d0*/ V t=BERSIH(v31); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=t; s1=TANDA(t,15);}
+{/*29d0*/ V t=v31; STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*29d8*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); STM(((uint32_t)(i12+519)&0x3ffu),v22,8); v25=t; s0=TANDA(t,15);}
 {/*29e0*/ V t=MAXV(v16,BC(v0,0)); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8); v16=BL(v16,t,8);}
@@ -3880,7 +3880,7 @@ q=qn;
 {/*2a50*/ v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2a58*/ STM(((uint32_t)(i12+520)&0x3ffu),v27,7);}
 {/*2a60*/ i14=i14|i9;}
-{/*2a68*/ V t=BERSIH(v31); STW(((uint32_t)(i12+520)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
+{/*2a68*/ V t=v31; STW(((uint32_t)(i12+520)&0x3ffu),3,i14); acc=t; s0=TANDA(t,15);}
 {/*2a70*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v24=t; s1=TANDA(t,15);}
 {/*2a78*/ V t=BERSIH(MULV(v28,v7)); v11=LD(((uint32_t)(i5+0)&0x3ffu)); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2a80*/ i12=(int16_t)(i12+512);}
@@ -3890,7 +3890,7 @@ sv=s1;
 {/*2a90*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw;}
 sv=s2;
 {/*2a98*/ sy=i3!=i2;}
-{/*2aa0*/ V t=BERSIH(v29); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2aa0*/ V t=v29; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 if(sy) goto L28a8_1;
 goto L2aa8_0;
 L2aa8_0:
@@ -3916,15 +3916,15 @@ cv=c0;
 {/*2c48*/ V t=FTOI(v9,1.0f); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v9=t;}
 {/*2c50*/ V t=MINV(v8,VSET(ir)); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=BL(v8,t,8);}
 sv=s0;
-{/*2c58*/ V t=BERSIH(MULV(v24,BC(v25,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2c58*/ V t=MULV(v24,BC(v25,1)); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*2c60*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2c60*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2c68*/ V t=BERSIH(MULV(v28,v15)); ST(((uint32_t)(i12+517)&0x3ffu),v9); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2c70*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v10=t;}
 sv=s0;
 {/*2c78*/ V t=ITOF(v22,0.000244140625f); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v22=BL(v22,t,3);}
 sv=s1;
-{/*2c80*/ V t=BERSIH(v29); i1=sv?2:0; acc=t; s0=TANDA(t,15);}
+{/*2c80*/ V t=v29; i1=sv?2:0; acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s2;
 {/*2c88*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(i9-i1); v12=t; s1=TANDA(t,15);}
@@ -3957,15 +3957,15 @@ cv=c2;
 {/*2c48*/ V t=FTOI(v9,1.0f); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v9=t;}
 {/*2c50*/ V t=MINV(v8,VSET(ir)); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=BL(v8,t,8);}
 sv=s0;
-{/*2c58*/ V t=BERSIH(MULV(v24,BC(v25,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2c58*/ V t=MULV(v24,BC(v25,1)); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*2c60*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2c60*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2c68*/ V t=BERSIH(MULV(v28,v15)); ST(((uint32_t)(i12+517)&0x3ffu),v9); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2c70*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v10=t;}
 sv=s0;
 {/*2c78*/ V t=ITOF(v22,0.000244140625f); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v22=BL(v22,t,3);}
 sv=s1;
-{/*2c80*/ V t=BERSIH(v29); i1=sv?2:0; acc=t; s0=TANDA(t,15);}
+{/*2c80*/ V t=v29; i1=sv?2:0; acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s2;
 {/*2c88*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(i9-i1); v12=t; s1=TANDA(t,15);}
@@ -3977,7 +3977,7 @@ sv=s1;
 if(sy) goto L2f08_0;
 goto L2ca8_1;
 L2ca8_0:
-{/*2ca8*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s0=TANDA(t,15);}
+{/*2ca8*/ V t=v31; i9=i9|i5; acc=t; s0=TANDA(t,15);}
 {/*2cb0*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 cv=c0;
 {/*2cb8*/ V t=MAXV(v12,BC(v0,0)); v17=LD(((uint32_t)(i7+2)&0x3ffu)); v12=BL(v12,t,8);}
@@ -3989,9 +3989,9 @@ sv=s1;
 {/*2cd0*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; i14=i14|i9;}
 {/*2cd8*/ V t=MINV(v12,VSET(ir)); STW(((uint32_t)(i12+518)&0x3ffu),3,i14); v12=BL(v12,t,8);}
 sv=s2;
-{/*2ce0*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2ce0*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
 sv=s0;
-{/*2ce8*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2ce8*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
 {/*2cf0*/ V t=MINV(v13,v1); i1=(cv&0x3ffffu)!=0; v13=t;}
 {/*2cf8*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v10=t;}
@@ -4001,7 +4001,7 @@ sv=s0;
 {/*2d08*/ V t=MAXV(v17,BC(v0,0)); i1=sv?2:0; v17=t;}
 {/*2d10*/ V t=FTOI(v13,1.0f); i8=(int16_t)(i8-i1); v13=t;}
 q=qn;
-{/*2d18*/ V t=BERSIH(v29); i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
+{/*2d18*/ V t=v29; i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2d20*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); STM(((uint32_t)(i12+521)&0x3ffu),v10,7); v16=t; s1=TANDA(t,15);}
 {/*2d28*/ sy=0!=i8; V t=BERSIH(ADDV(v0,VSET(q))); v6=BL(v6,t,4); s2=TANDA(t,4);}
@@ -4010,7 +4010,7 @@ sv=s0;
 if(sy) goto L2fd0_0;
 goto L2d38_1;
 L2d38_0:
-{/*2d38*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s0=TANDA(t,15);}
+{/*2d38*/ V t=v31; i8=i8|i6; acc=t; s0=TANDA(t,15);}
 {/*2d40*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s1=TANDA(t,15);}
 cv=c0;
 {/*2d48*/ V t=MINV(v17,v1); i14=i14|i8; v17=t;}
@@ -4023,9 +4023,9 @@ sv=s1;
 {/*2d68*/ V t=ITOF(v23,0.000244140625f); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v23=BL(v23,t,3);}
 {/*2d70*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s0;
-{/*2d78*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2d78*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
-{/*2d80*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2d80*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2d88*/ V t=BERSIH(MULV(v23,BC(v6,2))); i9=(int16_t)(0-i1); v6=BL(v6,t,3); s2=TANDA(t,3);}
 {/*2d90*/ V t=FTOI(v16,16.0f); v10=t;}
 sv=s0;
@@ -4043,7 +4043,7 @@ L2dc8_0:
 {/*2dc8*/ qn=vuBagi(LN(v0,3),LN(v7,2));}
 {/*2dd0*/ STM(((uint32_t)(i12+522)&0x3ffu),v6,7);}
 cv=c0;
-{/*2dd8*/ V t=BERSIH(v31); i9=i9|i7; acc=t; s0=TANDA(t,15);}
+{/*2dd8*/ V t=v31; i9=i9|i7; acc=t; s0=TANDA(t,15);}
 cv=c1;
 {/*2de0*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 {/*2de8*/ V t=MAXV(v5,BC(v0,0)); i14=i14|i9; v5=t;}
@@ -4053,7 +4053,7 @@ sv=s0;
 q=qn;
 sv=s1;
 {/*2e00*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+523)&0x3ffu),v17);}
-{/*2e08*/ V t=BERSIH(v29); i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
+{/*2e08*/ V t=v29; i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
 {/*2e10*/ V t=MINV(v5,v1); kirim(kt,data,(uint32_t)i12&0x3ffu); v5=t;}
 sv=s0;
 {/*2e18*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); v9=LD(((uint32_t)(i5+2)&0x3ffu)); v4=t; s0=TANDA(t,15);}
@@ -4066,15 +4066,15 @@ goto L2e30_0;
 L05a8_1:
 {/*05a8*/ V t=ITOF(v9,0.000244140625f); v8=BL(v8,LD(((uint32_t)(i4+4)&0x3ffu)),7); v11=BL(v11,t,7);}
 sv=s1;
-{/*05b0*/ V t=BERSIH(v19); v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
-{/*05b8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
+{/*05b0*/ V t=v19; v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*05b8*/ V t=ADDV(acc,MULV(v18,BC(v10,2))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*05c0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v10,1)))); STM(((uint32_t)(i1+1)&0x3ffu),v13,7); acc=t; s2=TANDA(t,15);}
+{/*05c0*/ V t=ADDV(acc,MULV(v17,BC(v10,1))); STM(((uint32_t)(i1+1)&0x3ffu),v13,7); acc=t; s2=TANDA(t,15);}
 {/*05c8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v10,0)))); i1=(int16_t)(i4+0); v12=t; s3=TANDA(t,15);}
 sv=s0;
-{/*05d0*/ V t=BERSIH(MULV(v16,BC(v11,0))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*05d0*/ V t=MULV(v16,BC(v11,0)); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*05d8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v11,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
+{/*05d8*/ V t=ADDV(acc,MULV(v17,BC(v11,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*05e0*/ sy=i5!=i4; V t=ITOF(v8,0.0625f); v10=BL(v10,t,7);}
 sv=s3;
@@ -4092,35 +4092,35 @@ sv=s2;
 switch(jt){case 0x1d0: goto L01d0_0;case 0x2b8: goto L02b8_0;case 0x328: goto L0328_0;case 0x1c48: goto L1c48_0;case 0x1f08: goto L1f08_0;case 0x2220: goto L2220_0;case 0x24e8: goto L24e8_0;case 0x2810: goto L2810_0;case 0x2ae0: goto L2ae0_0;case 0x3358: goto L3358_0;case 0x3368: goto L3368_0;case 0x3378: goto L3378_0;default:
 pc=jt; goto keluar_tafsir;}
 L0650_1:
-{/*0650*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
-{/*0658*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0650*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); ST(((uint32_t)(i4+2)&0x3ffu),v1); acc=t; s1=TANDA(t,15);}
+{/*0658*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0660*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0668*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0668*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0670*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0670*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0678*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0680*/ V t=BERSIH(v23); i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
+{/*0680*/ V t=v23; i4=(int16_t)(i4+4); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0688*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
+{/*0688*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); i12=(int16_t)(i4+0); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0690*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0690*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0698*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*06a0*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*06a0*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*06a8*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); acc=t; s0=TANDA(t,15);}
+{/*06a8*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*06b0*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*06b8*/ V t=BERSIH(MULV(v8,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
+{/*06b8*/ V t=MULV(v8,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*06c0*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*06c8*/ V t=BERSIH(MULV(v9,BC(v3,0))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*06c8*/ V t=MULV(v9,BC(v3,0)); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*06d0*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v7=t; s1=TANDA(t,15);}
 sv=s2;
@@ -4130,7 +4130,7 @@ sv=s3;
 sv=s0;
 {/*06e8*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s1;
-{/*06f0*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*06f0*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0650_1;
 goto L06f8_0;
 L06f8_0:
@@ -4139,53 +4139,53 @@ L06f8_0:
 switch(jt){case 0x1d0: goto L01d0_1;case 0x2b8: goto L02b8_1;case 0x328: goto L0328_1;case 0x1c48: goto L1c48_1;case 0x1f08: goto L1f08_1;case 0x2220: goto L2220_1;case 0x24e8: goto L24e8_1;case 0x2810: goto L2810_1;case 0x2ae0: goto L2ae0_1;case 0x3358: goto L3358_1;case 0x3368: goto L3368_1;case 0x3378: goto L3378_1;default:
 pc=jt; goto keluar_tafsir;}
 L08c8_1:
-{/*08c8*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*08d0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*08c8*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*08d0*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*08d8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*08e0*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*08e0*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*08e8*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*08e8*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*08f0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*08f8*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*08f8*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0900*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0900*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0908*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0908*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0910*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0918*/ V t=BERSIH(MULV(v20,BC(v5,0))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0918*/ V t=MULV(v20,BC(v5,0)); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0920*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0920*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0928*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0930*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0930*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0938*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0938*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0940*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0940*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0948*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0950*/ V t=BERSIH(MULV(v24,BC(v5,0))); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*0950*/ V t=MULV(v24,BC(v5,0)); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0958*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*0958*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0960*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0968*/ V t=BERSIH(MULV(v8,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*0968*/ V t=MULV(v8,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0970*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
+{/*0970*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0978*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0980*/ V t=BERSIH(MULV(v9,BC(v3,0))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0980*/ V t=MULV(v9,BC(v3,0)); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0988*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0988*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0990*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v7=t; s2=TANDA(t,15);}
 sv=s3;
@@ -4195,7 +4195,7 @@ sv=s0;
 sv=s1;
 {/*09a8*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*09b0*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*09b0*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L08c8_1;
 goto L09b8_0;
 L09b8_0:
@@ -4204,71 +4204,71 @@ L09b8_0:
 switch(jt){case 0x1d0: goto L01d0_1;case 0x2b8: goto L02b8_1;case 0x328: goto L0328_1;case 0x1c48: goto L1c48_1;case 0x1f08: goto L1f08_1;case 0x2220: goto L2220_1;case 0x24e8: goto L24e8_1;case 0x2810: goto L2810_1;case 0x2ae0: goto L2ae0_1;case 0x3358: goto L3358_1;case 0x3368: goto L3368_1;case 0x3378: goto L3378_1;default:
 pc=jt; goto keluar_tafsir;}
 L0c38_1:
-{/*0c38*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); acc=t; s1=TANDA(t,15);}
-{/*0c40*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); acc=t; s2=TANDA(t,15);}
+{/*0c38*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); acc=t; s1=TANDA(t,15);}
+{/*0c40*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); acc=t; s2=TANDA(t,15);}
 {/*0c48*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c50*/ V t=BERSIH(MULV(v16,BC(v5,0))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0c50*/ V t=MULV(v16,BC(v5,0)); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0c58*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*0c58*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0c60*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0c68*/ V t=BERSIH(v23); acc=t; s3=TANDA(t,15);}
+{/*0c68*/ V t=v23; acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c70*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); acc=t; s0=TANDA(t,15);}
+{/*0c70*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0c78*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*0c78*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*0c80*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0c88*/ V t=BERSIH(MULV(v20,BC(v5,0))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0c88*/ V t=MULV(v20,BC(v5,0)); v26=LD(((uint32_t)(i10+2)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0c90*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*0c90*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0c98*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ca0*/ V t=BERSIH(v27); acc=t; s2=TANDA(t,15);}
+{/*0ca0*/ V t=v27; acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ca8*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); acc=t; s3=TANDA(t,15);}
+{/*0ca8*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0cb0*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); acc=t; s0=TANDA(t,15);}
+{/*0cb0*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*0cb8*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v31=LD(((uint32_t)(i11+3)&0x3ffu)); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0cc0*/ V t=BERSIH(MULV(v24,BC(v5,0))); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0cc0*/ V t=MULV(v24,BC(v5,0)); v30=LD(((uint32_t)(i11+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0cc8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*0cc8*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); v29=LD(((uint32_t)(i11+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0cd0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v28=LD(((uint32_t)(i11+0)&0x3ffu)); v13=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0cd8*/ V t=BERSIH(v31); acc=t; s1=TANDA(t,15);}
+{/*0cd8*/ V t=v31; acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0ce0*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v4,2)))); acc=t; s2=TANDA(t,15);}
+{/*0ce0*/ V t=ADDV(acc,MULV(v30,BC(v4,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0ce8*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v4,1)))); acc=t; s3=TANDA(t,15);}
+{/*0ce8*/ V t=ADDV(acc,MULV(v29,BC(v4,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0cf0*/ V t=BERSIH(ADDV(acc,MULV(v28,BC(v4,0)))); v14=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0cf8*/ V t=BERSIH(MULV(v28,BC(v5,0))); acc=t; s1=TANDA(t,15);}
+{/*0cf8*/ V t=MULV(v28,BC(v5,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d00*/ V t=BERSIH(ADDV(acc,MULV(v29,BC(v5,1)))); acc=t; s2=TANDA(t,15);}
+{/*0d00*/ V t=ADDV(acc,MULV(v29,BC(v5,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d08*/ V t=BERSIH(ADDV(acc,MULV(v30,BC(v5,2)))); v15=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0d10*/ V t=BERSIH(MULV(v8,BC(v3,0))); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
+{/*0d10*/ V t=MULV(v8,BC(v3,0)); i4=(int16_t)(i4+4); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0d18*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
+{/*0d18*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); i12=(int16_t)(i4+0); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d20*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); acc=t; s2=TANDA(t,15);}
+{/*0d20*/ V t=ADDV(acc,MULV(v12,BC(v3,2))); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d28*/ V t=BERSIH(ADDV(acc,MULV(v14,BC(v3,3)))); v6=t; s3=TANDA(t,15);}
 sv=s0;
-{/*0d30*/ V t=BERSIH(MULV(v9,BC(v3,0))); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
+{/*0d30*/ V t=MULV(v9,BC(v3,0)); v4=BL(v4,LD(((uint32_t)(i4+0)&0x3ffu)),7); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0d38*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
+{/*0d38*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),7); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0d40*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*0d40*/ V t=ADDV(acc,MULV(v13,BC(v3,2))); v2=LD(((uint32_t)(i4+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*0d48*/ V t=BERSIH(ADDV(acc,MULV(v15,BC(v3,3)))); ST(((uint32_t)(i12-4)&0x3ffu),v6); v7=t; s3=TANDA(t,15);}
 sv=s0;
@@ -4278,7 +4278,7 @@ sv=s1;
 sv=s2;
 {/*0d60*/ sy=i5!=i4; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s3;
-{/*0d68*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*0d68*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L0c38_1;
 goto L0d70_0;
 L0d70_0:
@@ -4287,22 +4287,22 @@ L0d70_0:
 switch(jt){case 0x1d0: goto L01d0_1;case 0x2b8: goto L02b8_1;case 0x328: goto L0328_1;case 0x1c48: goto L1c48_1;case 0x1f08: goto L1f08_1;case 0x2220: goto L2220_1;case 0x24e8: goto L24e8_1;case 0x2810: goto L2810_1;case 0x2ae0: goto L2ae0_1;case 0x3358: goto L3358_1;case 0x3368: goto L3368_1;case 0x3378: goto L3378_1;default:
 pc=jt; goto keluar_tafsir;}
 L10b0_1:
-{/*10b0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v10,1)))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
+{/*10b0*/ V t=ADDV(acc,MULV(v17,BC(v10,1))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*10b8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v10,0)))); v8=BL(v8,LD(((uint32_t)(i4+4)&0x3ffu)),7); v12=t; s1=TANDA(t,15);}
 sv=s2;
 {/*10c0*/ V t=ITOF(v1,1.0f); v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); v2=t;}
-{/*10c8*/ V t=BERSIH(MULV(v16,BC(v11,0))); i4=(int16_t)(i4+4); acc=t; s2=TANDA(t,15);}
+{/*10c8*/ V t=MULV(v16,BC(v11,0)); i4=(int16_t)(i4+4); acc=t; s2=TANDA(t,15);}
 sv=s0;
-{/*10d0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v11,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s0=TANDA(t,15);}
+{/*10d0*/ V t=ADDV(acc,MULV(v17,BC(v11,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*10d8*/ V t=ITOF(v8,0.0625f); i6=(int16_t)(i6+i13); v10=BL(v10,t,7);}
 {/*10e0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v11,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v13=t; s1=TANDA(t,15);}
 sv=s2;
 {/*10e8*/ ST(((uint32_t)(i4-4)&0x3ffu),v12);}
 sv=s0;
-{/*10f0*/ V t=BERSIH(v19); ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s0=TANDA(t,15);}
-{/*10f8*/ sy=i5!=i4; V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); acc=t; s2=TANDA(t,15);}
+{/*10f0*/ V t=v19; ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s0=TANDA(t,15);}
+{/*10f8*/ sy=i5!=i4; V t=ADDV(acc,MULV(v18,BC(v10,2))); acc=t; s2=TANDA(t,15);}
 sv=s1;
 {/*1100*/ V t=ITOF(v9,0.000244140625f); STM(((uint32_t)(i4-3)&0x3ffu),v13,7); v11=BL(v11,t,7);}
 if(sy) goto L10b0_2;
@@ -4320,54 +4320,54 @@ L1208_0:
 switch(jt){case 0x1d0: goto L01d0_1;case 0x2b8: goto L02b8_1;case 0x328: goto L0328_1;case 0x1c48: goto L1c48_1;case 0x1f08: goto L1f08_1;case 0x2220: goto L2220_1;case 0x24e8: goto L24e8_1;case 0x2810: goto L2810_1;case 0x2ae0: goto L2ae0_1;case 0x3358: goto L3358_1;case 0x3368: goto L3368_1;case 0x3378: goto L3378_1;default:
 pc=jt; goto keluar_tafsir;}
 L1258_1:
-{/*1258*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v4,2)))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
-{/*1260*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v4,1)))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
+{/*1258*/ V t=ADDV(acc,MULV(v18,BC(v4,2))); v23=LD(((uint32_t)(i9+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1260*/ V t=ADDV(acc,MULV(v17,BC(v4,1))); v22=LD(((uint32_t)(i9+2)&0x3ffu)); acc=t; s2=TANDA(t,15);}
 {/*1268*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v4,0)))); v21=LD(((uint32_t)(i9+1)&0x3ffu)); v8=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1270*/ V t=BERSIH(MULV(v16,BC(v5,0))); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*1270*/ V t=MULV(v16,BC(v5,0)); v20=LD(((uint32_t)(i9+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1278*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v5,1)))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1278*/ V t=ADDV(acc,MULV(v17,BC(v5,1))); v27=LD(((uint32_t)(i10+3)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*1280*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v5,2)))); v26=LD(((uint32_t)(i10+2)&0x3ffu)); v9=t; s2=TANDA(t,15);}
 sv=s3;
-{/*1288*/ V t=BERSIH(v23); v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
+{/*1288*/ V t=v23; v25=LD(((uint32_t)(i10+1)&0x3ffu)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*1290*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v4,2)))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
+{/*1290*/ V t=ADDV(acc,MULV(v22,BC(v4,2))); v24=LD(((uint32_t)(i10+0)&0x3ffu)); acc=t; s0=TANDA(t,15);}
 sv=s1;
-{/*1298*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v4,1)))); acc=t; s1=TANDA(t,15);}
+{/*1298*/ V t=ADDV(acc,MULV(v21,BC(v4,1))); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*12a0*/ V t=BERSIH(ADDV(acc,MULV(v20,BC(v4,0)))); v10=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12a8*/ V t=BERSIH(MULV(v20,BC(v5,0))); acc=t; s3=TANDA(t,15);}
+{/*12a8*/ V t=MULV(v20,BC(v5,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*12b0*/ V t=BERSIH(ADDV(acc,MULV(v21,BC(v5,1)))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
+{/*12b0*/ V t=ADDV(acc,MULV(v21,BC(v5,1))); i6=LDW(((uint32_t)(i4+0)&0x3ffu),3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12b8*/ V t=BERSIH(ADDV(acc,MULV(v22,BC(v5,2)))); i4=(int16_t)(i4+4); v11=t; s1=TANDA(t,15);}
 sv=s2;
-{/*12c0*/ V t=BERSIH(v27); i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
+{/*12c0*/ V t=v27; i12=(int16_t)(i4+0); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12c8*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v4,2)))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s3=TANDA(t,15);}
+{/*12c8*/ V t=ADDV(acc,MULV(v26,BC(v4,2))); STW(((uint32_t)(i12-1)&0x3ffu),2,i12); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*12d0*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v4,1)))); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
+{/*12d0*/ V t=ADDV(acc,MULV(v25,BC(v4,1))); i6=(int16_t)(i6+i13); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12d8*/ V t=BERSIH(ADDV(acc,MULV(v24,BC(v4,0)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v12=t; s1=TANDA(t,15);}
 sv=s2;
-{/*12e0*/ V t=BERSIH(MULV(v24,BC(v5,0))); acc=t; s2=TANDA(t,15);}
+{/*12e0*/ V t=MULV(v24,BC(v5,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*12e8*/ V t=BERSIH(ADDV(acc,MULV(v25,BC(v5,1)))); acc=t; s3=TANDA(t,15);}
+{/*12e8*/ V t=ADDV(acc,MULV(v25,BC(v5,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*12f0*/ V t=BERSIH(ADDV(acc,MULV(v26,BC(v5,2)))); v13=t; s0=TANDA(t,15);}
 sv=s1;
 {/*12f8*/ V t=ITOF(v1,1.0f); v1=t;}
 sv=s2;
-{/*1300*/ V t=BERSIH(MULV(v8,BC(v3,0))); acc=t; s1=TANDA(t,15);}
+{/*1300*/ V t=MULV(v8,BC(v3,0)); acc=t; s1=TANDA(t,15);}
 sv=s3;
-{/*1308*/ V t=BERSIH(ADDV(acc,MULV(v10,BC(v3,1)))); acc=t; s2=TANDA(t,15);}
+{/*1308*/ V t=ADDV(acc,MULV(v10,BC(v3,1))); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*1310*/ V t=BERSIH(ADDV(acc,MULV(v12,BC(v3,2)))); v4=BL(v4,LD(((uint32_t)(i12+0)&0x3ffu)),7); v6=t; s0=TANDA(t,15);}
-{/*1318*/ V t=BERSIH(MULV(v9,BC(v3,0))); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
+{/*1318*/ V t=MULV(v9,BC(v3,0)); v5=BL(v5,LD(((uint32_t)(i12+1)&0x3ffu)),7); acc=t; s3=TANDA(t,15);}
 sv=s1;
-{/*1320*/ V t=BERSIH(ADDV(acc,MULV(v11,BC(v3,1)))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1320*/ V t=ADDV(acc,MULV(v11,BC(v3,1))); v2=LD(((uint32_t)(i12+2)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 sv=s2;
 {/*1328*/ V t=BERSIH(ADDV(acc,MULV(v13,BC(v3,2)))); v7=t; s2=TANDA(t,15);}
 sv=s0;
@@ -4377,7 +4377,7 @@ sv=s3;
 sv=s1;
 {/*1340*/ sy=i5!=i12; V t=ITOF(v2,0.000244140625f); v3=t;}
 sv=s2;
-{/*1348*/ V t=BERSIH(v19); STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
+{/*1348*/ V t=v19; STM(((uint32_t)(i12-3)&0x3ffu),v7,7); acc=t; s0=TANDA(t,15);}
 if(sy) goto L1258_1;
 goto L1350_0;
 L1350_0:
@@ -4410,15 +4410,15 @@ cv=c0;
 {/*2c48*/ V t=FTOI(v9,1.0f); STW(((uint32_t)(i12+515)&0x3ffu),3,i14); v9=t;}
 {/*2c50*/ V t=MINV(v8,VSET(ir)); qn=vuBagi(LN(v0,3),LN(v15,2)); v8=BL(v8,t,8);}
 sv=s0;
-{/*2c58*/ V t=BERSIH(MULV(v24,BC(v25,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2c58*/ V t=MULV(v24,BC(v25,1)); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s0=TANDA(t,1);}
 sv=s1;
-{/*2c60*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2c60*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+516)&0x3ffu),v6); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2c68*/ V t=BERSIH(MULV(v28,v15)); ST(((uint32_t)(i12+517)&0x3ffu),v9); v2=BL(v2,t,3); s2=TANDA(t,3);}
 {/*2c70*/ V t=FTOI(v8,16.0f); i9=(int16_t)(0-i1); v10=t;}
 sv=s0;
 {/*2c78*/ V t=ITOF(v22,0.000244140625f); v19=LD(((uint32_t)(i7+0)&0x3ffu)); v22=BL(v22,t,3);}
 sv=s1;
-{/*2c80*/ V t=BERSIH(v29); i1=sv?2:0; acc=t; s0=TANDA(t,15);}
+{/*2c80*/ V t=v29; i1=sv?2:0; acc=t; s0=TANDA(t,15);}
 q=qn;
 sv=s2;
 {/*2c88*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); i9=(int16_t)(i9-i1); v12=t; s1=TANDA(t,15);}
@@ -4442,7 +4442,7 @@ sv=s2;
 if(sy) goto L2ca8_2;
 goto L2f18_0;
 L2ca8_1:
-{/*2ca8*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s0=TANDA(t,15);}
+{/*2ca8*/ V t=v31; i9=i9|i5; acc=t; s0=TANDA(t,15);}
 {/*2cb0*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 sv=s2;
 {/*2cb8*/ V t=MAXV(v12,BC(v0,0)); v17=LD(((uint32_t)(i7+2)&0x3ffu)); v12=BL(v12,t,8);}
@@ -4453,9 +4453,9 @@ sv=s1;
 {/*2cd0*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; i14=i14|i9;}
 {/*2cd8*/ V t=MINV(v12,VSET(ir)); STW(((uint32_t)(i12+518)&0x3ffu),3,i14); v12=BL(v12,t,8);}
 sv=s2;
-{/*2ce0*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2ce0*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
 sv=s0;
-{/*2ce8*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2ce8*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
 {/*2cf0*/ V t=MINV(v13,v1); i1=(cv&0x3ffffu)!=0; v13=t;}
 {/*2cf8*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v10=t;}
@@ -4465,7 +4465,7 @@ sv=s0;
 {/*2d08*/ V t=MAXV(v17,BC(v0,0)); i1=sv?2:0; v17=t;}
 {/*2d10*/ V t=FTOI(v13,1.0f); i8=(int16_t)(i8-i1); v13=t;}
 q=qn;
-{/*2d18*/ V t=BERSIH(v29); i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
+{/*2d18*/ V t=v29; i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2d20*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); STM(((uint32_t)(i12+521)&0x3ffu),v10,7); v16=t; s1=TANDA(t,15);}
 {/*2d28*/ sy=0!=i8; V t=BERSIH(ADDV(v0,VSET(q))); v6=BL(v6,t,4); s2=TANDA(t,4);}
@@ -4500,7 +4500,7 @@ sv=s2;
 if(sy) goto L2d38_2;
 goto L2fe0_0;
 L2d38_1:
-{/*2d38*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s0=TANDA(t,15);}
+{/*2d38*/ V t=v31; i8=i8|i6; acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2d40*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s1=TANDA(t,15);}
 sv=s2;
@@ -4513,9 +4513,9 @@ sv=s1;
 {/*2d68*/ V t=ITOF(v23,0.000244140625f); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v23=BL(v23,t,3);}
 {/*2d70*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s0;
-{/*2d78*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2d78*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
-{/*2d80*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2d80*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2d88*/ V t=BERSIH(MULV(v23,BC(v6,2))); i9=(int16_t)(0-i1); v6=BL(v6,t,3); s2=TANDA(t,3);}
 {/*2d90*/ V t=FTOI(v16,16.0f); v10=t;}
 sv=s0;
@@ -4537,7 +4537,7 @@ goto L30a8_0;
 L2dc8_1:
 {/*2dc8*/ qn=vuBagi(LN(v0,3),LN(v7,2));}
 {/*2dd0*/ STM(((uint32_t)(i12+522)&0x3ffu),v6,7);}
-{/*2dd8*/ V t=BERSIH(v31); i9=i9|i7; acc=t; s0=TANDA(t,15);}
+{/*2dd8*/ V t=v31; i9=i9|i7; acc=t; s0=TANDA(t,15);}
 {/*2de0*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 {/*2de8*/ V t=MAXV(v5,BC(v0,0)); i14=i14|i9; v5=t;}
 {/*2df0*/ V t=ITOF(v20,0.000244140625f); STW(((uint32_t)(i12+524)&0x3ffu),3,i14); v20=BL(v20,t,3);}
@@ -4546,7 +4546,7 @@ sv=s0;
 q=qn;
 sv=s1;
 {/*2e00*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+523)&0x3ffu),v17);}
-{/*2e08*/ V t=BERSIH(v29); i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
+{/*2e08*/ V t=v29; i12=(int16_t)(i12+512); acc=t; s1=TANDA(t,15);}
 {/*2e10*/ V t=MINV(v5,v1); kirim(kt,data,(uint32_t)i12&0x3ffu); v5=t;}
 sv=s0;
 {/*2e18*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); v9=LD(((uint32_t)(i5+2)&0x3ffu)); v4=t; s0=TANDA(t,15);}
@@ -4573,27 +4573,27 @@ sv=s0;
 if(sy) goto L0190_1;
 goto L01f0_0;
 L02b8_1:
-{/*02b8*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s1=TANDA(t,15);}
+{/*02b8*/ V t=MULV(v6,BC(v24,0)); acc=t; s1=TANDA(t,15);}
 sv=s0;
-{/*02c0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s0=TANDA(t,15);}
+{/*02c0*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s0=TANDA(t,15);}
 {/*02c8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v16=t; s2=TANDA(t,15);}
-{/*02d0*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s3=TANDA(t,15);}
+{/*02d0*/ V t=MULV(v6,BC(v25,0)); acc=t; s3=TANDA(t,15);}
 sv=s1;
-{/*02d8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s1=TANDA(t,15);}
+{/*02d8*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*02e0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v17=t; s0=TANDA(t,15);}
 sv=s2;
-{/*02e8*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s2=TANDA(t,15);}
+{/*02e8*/ V t=MULV(v6,BC(v26,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*02f0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s3=TANDA(t,15);}
+{/*02f0*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*02f8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v18=t; s1=TANDA(t,15);}
 sv=s0;
-{/*0300*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s0=TANDA(t,15);}
+{/*0300*/ V t=MULV(v6,BC(v27,0)); acc=t; s0=TANDA(t,15);}
 sv=s2;
-{/*0308*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s2=TANDA(t,15);}
+{/*0308*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0310*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s3=TANDA(t,15);}
+{/*0310*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*0318*/ jt=((uint32_t)i1*8u)&0x3fffu; i15=101;}
 sv=s0;
@@ -4622,7 +4622,7 @@ sv=s0;
 {/*1c88*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1c90*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*1c98*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
-{/*1ca0*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ca0*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*1ca8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*1cb0*/}
 {/*1cb8*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -4632,7 +4632,7 @@ sv=s1;
 {/*1cc8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 {/*1cd0*/ V t=MAXV(v5,BC(v0,0)); ST(496u,v4); v5=t;}
 sv=s2;
-{/*1cd8*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*1cd8*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L1ce0_0;
 L1f08_1:
@@ -4648,7 +4648,7 @@ sv=s0;
 {/*1f48*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1f50*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*1f58*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*1f60*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*1f60*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*1f68*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*1f70*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*1f78*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -4656,7 +4656,7 @@ sv=s0;
 {/*1f80*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*1f88*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*1f90*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1f90*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*1f98*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -4680,7 +4680,7 @@ sv=s0;
 {/*2268*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 sv=s0;
 {/*2270*/ V t=FTOI(v19,1.0f); ST(496u,v4); v19=t;}
-{/*2278*/ V t=BERSIH(v31); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*2278*/ V t=v31; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 {/*2280*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2288*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
 {/*2290*/ i12=(int16_t)(0+496);}
@@ -4689,7 +4689,7 @@ sv=s0;
 sv=s1;
 {/*22a0*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; ST(((uint32_t)(i12+517)&0x3ffu),v19);}
 {/*22a8*/ ST(((uint32_t)(i12+520)&0x3ffu),v19);}
-{/*22b0*/ V t=BERSIH(v29); ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
+{/*22b0*/ V t=v29; ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*22b8*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+2)&0x3ffu),v19); v4=t; s0=TANDA(t,15);}
@@ -4701,7 +4701,7 @@ sv=s1;
 sv=s0;
 {/*22d8*/ V t=MAXV(v4,BC(v0,0)); ST(((uint32_t)(i12+5)&0x3ffu),v19); v4=BL(v4,t,8);}
 sv=s2;
-{/*22e0*/ V t=BERSIH(v31); ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
+{/*22e0*/ V t=v31; ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
 {/*22e8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); qn=vuBagi(LN(v0,3),LN(v11,2)); v25=t; s1=TANDA(t,15);}
 {/*22f0*/ V t=BERSIH(MULV(v28,v11)); ST(((uint32_t)(i12+11)&0x3ffu),v19); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*22f8*/ V t=MINV(v4,VSET(ir)); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v4=BL(v4,t,8);}
@@ -4728,12 +4728,12 @@ sv=s0;
 {/*2560*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 {/*2568*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*2570*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
-{/*2578*/ V t=BERSIH(v29); ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
+{/*2578*/ V t=v29; ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*2580*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+517)&0x3ffu),v18); v4=t; s0=TANDA(t,15);}
 {/*2588*/ V t=BERSIH(MULV(v20,VSET(q))); ST(((uint32_t)(i12+520)&0x3ffu),v18); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2590*/ V t=BERSIH(v31); ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
+{/*2590*/ V t=v31; ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*2598*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v26=t; s1=TANDA(t,15);}
 sv=s0;
@@ -4746,8 +4746,8 @@ sv=s1;
 {/*25b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+5)&0x3ffu),v18);}
 {/*25c0*/ V t=MINV(v4,VSET(ir)); ST(((uint32_t)(i12+8)&0x3ffu),v18); v4=BL(v4,t,8);}
 sv=s0;
-{/*25c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*25d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*25c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*25d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*25d8*/ V t=BERSIH(MULV(v28,v11)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*25e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -4766,7 +4766,7 @@ sv=s0;
 {/*2850*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2858*/ v6=LD(1006u);}
 {/*2860*/ v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8);}
-{/*2868*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2868*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*2870*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2878*/}
 {/*2880*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -4776,7 +4776,7 @@ sv=s1;
 {/*2890*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2898*/ ST(496u,v4);}
 sv=s2;
-{/*28a0*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*28a0*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L28a8_0;
 L2ae0_1:
@@ -4794,7 +4794,7 @@ sv=s0;
 {/*2b30*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2b38*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*2b40*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*2b48*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*2b48*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*2b50*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*2b58*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*2b60*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -4802,7 +4802,7 @@ sv=s0;
 {/*2b68*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*2b70*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*2b78*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*2b78*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*2b80*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -4830,22 +4830,22 @@ sv=s0;
 switch(jt){case 0x2ef8: goto L2ef8_0;case 0x2fc0: goto L2fc0_0;case 0x3088: goto L3088_0;case 0x3150: goto L3150_0;default:
 pc=jt; goto keluar_tafsir;}
 L10b0_2:
-{/*10b0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v10,1)))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s1=TANDA(t,15);}
+{/*10b0*/ V t=ADDV(acc,MULV(v17,BC(v10,1))); i6=LDW(((uint32_t)(i4+4)&0x3ffu),3); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*10b8*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v10,0)))); v8=BL(v8,LD(((uint32_t)(i4+4)&0x3ffu)),7); v12=t; s0=TANDA(t,15);}
 sv=s2;
 {/*10c0*/ V t=ITOF(v1,1.0f); v9=BL(v9,LD(((uint32_t)(i4+5)&0x3ffu)),7); v2=t;}
-{/*10c8*/ V t=BERSIH(MULV(v16,BC(v11,0))); i4=(int16_t)(i4+4); acc=t; s2=TANDA(t,15);}
+{/*10c8*/ V t=MULV(v16,BC(v11,0)); i4=(int16_t)(i4+4); acc=t; s2=TANDA(t,15);}
 sv=s1;
-{/*10d0*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v11,1)))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
+{/*10d0*/ V t=ADDV(acc,MULV(v17,BC(v11,1))); STW(((uint32_t)(i4-1)&0x3ffu),2,i4); acc=t; s1=TANDA(t,15);}
 sv=s0;
 {/*10d8*/ V t=ITOF(v8,0.0625f); i6=(int16_t)(i6+i13); v10=BL(v10,t,7);}
 {/*10e0*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v11,2)))); v1=LD(((uint32_t)(i6+0)&0x3ffu)); v13=t; s0=TANDA(t,15);}
 sv=s2;
 {/*10e8*/ ST(((uint32_t)(i4-4)&0x3ffu),v12);}
 sv=s1;
-{/*10f0*/ V t=BERSIH(v19); ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s1=TANDA(t,15);}
-{/*10f8*/ sy=i5!=i4; V t=BERSIH(ADDV(acc,MULV(v18,BC(v10,2)))); acc=t; s2=TANDA(t,15);}
+{/*10f0*/ V t=v19; ST(((uint32_t)(i4-2)&0x3ffu),v2); acc=t; s1=TANDA(t,15);}
+{/*10f8*/ sy=i5!=i4; V t=ADDV(acc,MULV(v18,BC(v10,2))); acc=t; s2=TANDA(t,15);}
 sv=s0;
 {/*1100*/ V t=ITOF(v9,0.000244140625f); STM(((uint32_t)(i4-3)&0x3ffu),v13,7); v11=BL(v11,t,7);}
 if(sy) goto L10b0_1;
@@ -4865,26 +4865,26 @@ L01d0_2:
 if(sy) goto L0190_1;
 goto L01f0_0;
 L02b8_2:
-{/*02b8*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s0=TANDA(t,15);}
-{/*02c0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s1=TANDA(t,15);}
+{/*02b8*/ V t=MULV(v6,BC(v24,0)); acc=t; s0=TANDA(t,15);}
+{/*02c0*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s1=TANDA(t,15);}
 {/*02c8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v16=t; s2=TANDA(t,15);}
-{/*02d0*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s3=TANDA(t,15);}
+{/*02d0*/ V t=MULV(v6,BC(v25,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*02d8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s0=TANDA(t,15);}
+{/*02d8*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*02e0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v17=t; s1=TANDA(t,15);}
 sv=s2;
-{/*02e8*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s2=TANDA(t,15);}
+{/*02e8*/ V t=MULV(v6,BC(v26,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*02f0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s3=TANDA(t,15);}
+{/*02f0*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*02f8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v18=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0300*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s1=TANDA(t,15);}
+{/*0300*/ V t=MULV(v6,BC(v27,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0308*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s2=TANDA(t,15);}
+{/*0308*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0310*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s3=TANDA(t,15);}
+{/*0310*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0318*/ jt=((uint32_t)i1*8u)&0x3fffu; i15=101;}
 sv=s1;
@@ -4911,7 +4911,7 @@ L1c48_2:
 {/*1c88*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1c90*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*1c98*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
-{/*1ca0*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ca0*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*1ca8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*1cb0*/}
 {/*1cb8*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -4921,7 +4921,7 @@ sv=s1;
 {/*1cc8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 {/*1cd0*/ V t=MAXV(v5,BC(v0,0)); ST(496u,v4); v5=t;}
 sv=s2;
-{/*1cd8*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*1cd8*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L1ce0_0;
 L1f08_2:
@@ -4936,7 +4936,7 @@ L1f08_2:
 {/*1f48*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1f50*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*1f58*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*1f60*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*1f60*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*1f68*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*1f70*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*1f78*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -4944,7 +4944,7 @@ sv=s0;
 {/*1f80*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*1f88*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*1f90*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1f90*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*1f98*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -4967,7 +4967,7 @@ L2220_2:
 {/*2268*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 sv=s0;
 {/*2270*/ V t=FTOI(v19,1.0f); ST(496u,v4); v19=t;}
-{/*2278*/ V t=BERSIH(v31); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*2278*/ V t=v31; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 {/*2280*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2288*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
 {/*2290*/ i12=(int16_t)(0+496);}
@@ -4976,7 +4976,7 @@ sv=s0;
 sv=s1;
 {/*22a0*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; ST(((uint32_t)(i12+517)&0x3ffu),v19);}
 {/*22a8*/ ST(((uint32_t)(i12+520)&0x3ffu),v19);}
-{/*22b0*/ V t=BERSIH(v29); ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
+{/*22b0*/ V t=v29; ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*22b8*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+2)&0x3ffu),v19); v4=t; s0=TANDA(t,15);}
@@ -4988,7 +4988,7 @@ sv=s1;
 sv=s0;
 {/*22d8*/ V t=MAXV(v4,BC(v0,0)); ST(((uint32_t)(i12+5)&0x3ffu),v19); v4=BL(v4,t,8);}
 sv=s2;
-{/*22e0*/ V t=BERSIH(v31); ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
+{/*22e0*/ V t=v31; ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
 {/*22e8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); qn=vuBagi(LN(v0,3),LN(v11,2)); v25=t; s1=TANDA(t,15);}
 {/*22f0*/ V t=BERSIH(MULV(v28,v11)); ST(((uint32_t)(i12+11)&0x3ffu),v19); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*22f8*/ V t=MINV(v4,VSET(ir)); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v4=BL(v4,t,8);}
@@ -5014,12 +5014,12 @@ sv=s0;
 {/*2560*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 {/*2568*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*2570*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
-{/*2578*/ V t=BERSIH(v29); ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
+{/*2578*/ V t=v29; ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*2580*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+517)&0x3ffu),v18); v4=t; s0=TANDA(t,15);}
 {/*2588*/ V t=BERSIH(MULV(v20,VSET(q))); ST(((uint32_t)(i12+520)&0x3ffu),v18); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2590*/ V t=BERSIH(v31); ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
+{/*2590*/ V t=v31; ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*2598*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v26=t; s1=TANDA(t,15);}
 sv=s0;
@@ -5032,8 +5032,8 @@ sv=s1;
 {/*25b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+5)&0x3ffu),v18);}
 {/*25c0*/ V t=MINV(v4,VSET(ir)); ST(((uint32_t)(i12+8)&0x3ffu),v18); v4=BL(v4,t,8);}
 sv=s0;
-{/*25c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*25d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*25c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*25d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*25d8*/ V t=BERSIH(MULV(v28,v11)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*25e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -5051,7 +5051,7 @@ L2810_2:
 {/*2850*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2858*/ v6=LD(1006u);}
 {/*2860*/ v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8);}
-{/*2868*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2868*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*2870*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2878*/}
 {/*2880*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -5061,7 +5061,7 @@ sv=s1;
 {/*2890*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2898*/ ST(496u,v4);}
 sv=s2;
-{/*28a0*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*28a0*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L28a8_0;
 L2ae0_2:
@@ -5078,7 +5078,7 @@ L2ae0_2:
 {/*2b30*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2b38*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*2b40*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*2b48*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*2b48*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*2b50*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*2b58*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*2b60*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -5086,7 +5086,7 @@ sv=s0;
 {/*2b68*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*2b70*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*2b78*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*2b78*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*2b80*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -5116,7 +5116,7 @@ L2e68_0:
 if(sy) goto L2ec8_0;
 goto L2e78_0;
 L2ca8_2:
-{/*2ca8*/ V t=BERSIH(v31); i9=i9|i5; acc=t; s0=TANDA(t,15);}
+{/*2ca8*/ V t=v31; i9=i9|i5; acc=t; s0=TANDA(t,15);}
 {/*2cb0*/ V t=BERSIH(ADDV(acc,MULV(v30,v15))); i9=i9&i11; v26=t; s1=TANDA(t,15);}
 {/*2cb8*/ V t=MAXV(v12,BC(v0,0)); v17=LD(((uint32_t)(i7+2)&0x3ffu)); v12=BL(v12,t,8);}
 {/*2cc0*/ V t=BERSIH(SUBV(v12,v8)); STM(((uint32_t)(i12+518)&0x3ffu),v10,7); v24=BL(v24,t,3); s2=TANDA(t,3);}
@@ -5126,9 +5126,9 @@ sv=s1;
 {/*2cd0*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; i14=i14|i9;}
 {/*2cd8*/ V t=MINV(v12,VSET(ir)); STW(((uint32_t)(i12+518)&0x3ffu),3,i14); v12=BL(v12,t,8);}
 sv=s2;
-{/*2ce0*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2ce0*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v19,2)); acc=BL(acc,t,1); s1=TANDA(t,1);}
 sv=s0;
-{/*2ce8*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2ce8*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); STM(((uint32_t)(i12+519)&0x3ffu),v6,7); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
 {/*2cf0*/ V t=MINV(v13,v1); i1=(cv&0x3ffffu)!=0; v13=t;}
 {/*2cf8*/ V t=FTOI(v12,16.0f); i8=(int16_t)(0-i1); v10=t;}
@@ -5138,7 +5138,7 @@ sv=s0;
 {/*2d08*/ V t=MAXV(v17,BC(v0,0)); i1=sv?2:0; v17=t;}
 {/*2d10*/ V t=FTOI(v13,1.0f); i8=(int16_t)(i8-i1); v13=t;}
 q=qn;
-{/*2d18*/ V t=BERSIH(v29); i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
+{/*2d18*/ V t=v29; i14=(int16_t)LNI(v10,3); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*2d20*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); STM(((uint32_t)(i12+521)&0x3ffu),v10,7); v16=t; s1=TANDA(t,15);}
 {/*2d28*/ sy=0!=i8; V t=BERSIH(ADDV(v0,VSET(q))); v6=BL(v6,t,4); s2=TANDA(t,4);}
@@ -5166,7 +5166,7 @@ L3700_0:
 if(sy) goto L37c8_1;
 goto L3710_0;
 L2d38_2:
-{/*2d38*/ V t=BERSIH(v31); i8=i8|i6; acc=t; s0=TANDA(t,15);}
+{/*2d38*/ V t=v31; i8=i8|i6; acc=t; s0=TANDA(t,15);}
 {/*2d40*/ V t=BERSIH(ADDV(acc,MULV(v30,v19))); i8=i8&i11; v27=t; s1=TANDA(t,15);}
 {/*2d48*/ V t=MINV(v17,v1); i14=i14|i8; v17=t;}
 {/*2d50*/ V t=MAXV(v16,BC(v0,0)); STW(((uint32_t)(i12+521)&0x3ffu),3,i14); v16=BL(v16,t,8);}
@@ -5177,9 +5177,9 @@ sv=s1;
 {/*2d68*/ V t=ITOF(v23,0.000244140625f); v5=LD(((uint32_t)(i4+2)&0x3ffu)); v23=BL(v23,t,3);}
 {/*2d70*/ V t=MINV(v16,VSET(ir)); v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3); v16=BL(v16,t,8);}
 sv=s0;
-{/*2d78*/ V t=BERSIH(MULV(v24,BC(v25,1))); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*2d78*/ V t=MULV(v24,BC(v25,1)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); acc=BL(acc,t,1); s0=TANDA(t,1);}
 cv=c0;
-{/*2d80*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*2d80*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); i1=(cv&0x3ffffu)!=0; acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*2d88*/ V t=BERSIH(MULV(v23,BC(v6,2))); i9=(int16_t)(0-i1); v6=BL(v6,t,3); s2=TANDA(t,3);}
 {/*2d90*/ V t=FTOI(v16,16.0f); v10=t;}
 sv=s0;
@@ -5261,9 +5261,9 @@ L3160_0:
 {/*3190*/ ST(401u,v18);}
 {/*3198*/ ST(405u,v3);}
 {/*31a0*/ i1=(int16_t)(i12+7);}
-{/*31a8*/ V t=BERSIH(v31); STW(945u,0,i1); acc=t; s0=TANDA(t,15);}
+{/*31a8*/ V t=v31; STW(945u,0,i1); acc=t; s0=TANDA(t,15);}
 {/*31b0*/ V t=BERSIH(ADDV(acc,MULV(v30,v14))); i1=(int16_t)(i12+10); v14=t; s1=TANDA(t,15);}
-{/*31b8*/ V t=BERSIH(v31); STW(945u,1,i1); acc=t; s2=TANDA(t,15);}
+{/*31b8*/ V t=v31; STW(945u,1,i1); acc=t; s2=TANDA(t,15);}
 {/*31c0*/ V t=BERSIH(ADDV(acc,MULV(v30,v18))); v18=t; s3=TANDA(t,15);}
 sv=s0;
 {/*31c8*/}
@@ -5390,17 +5390,17 @@ sv=s1;
 {/*38d8*/}
 sv=s0;
 {/*38e0*/ qn=vuBagi(LN(v0,3),LN(v26,0));}
-{/*38e8*/ V t=BERSIH(MULV(v20,BC(v12,0))); acc=t; s0=TANDA(t,15);}
+{/*38e8*/ V t=MULV(v20,BC(v12,0)); acc=t; s0=TANDA(t,15);}
 {/*38f0*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v13,0)))); v24=t; s1=TANDA(t,15);}
-{/*38f8*/ V t=BERSIH(MULV(v21,BC(v12,0))); acc=t; s2=TANDA(t,15);}
+{/*38f8*/ V t=MULV(v21,BC(v12,0)); acc=t; s2=TANDA(t,15);}
 {/*3900*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v13,0)))); v25=t; s3=TANDA(t,15);}
 sv=s0;
-{/*3908*/ V t=BERSIH(MULV(v22,BC(v12,0))); acc=t; s0=TANDA(t,15);}
+{/*3908*/ V t=MULV(v22,BC(v12,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*3910*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v13,0)))); v26=t; s1=TANDA(t,15);}
 q=qn;
 sv=s2;
-{/*3918*/ V t=BERSIH(MULV(v23,BC(v12,0))); acc=t; s2=TANDA(t,15);}
+{/*3918*/ V t=MULV(v23,BC(v12,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*3920*/ V t=BERSIH(ADDV(acc,MULV(v19,BC(v13,0)))); v27=t; s3=TANDA(t,15);}
 sv=s0;
@@ -5508,17 +5508,17 @@ L3898_1:
 {/*38d8*/}
 sv=s0;
 {/*38e0*/ qn=vuBagi(LN(v0,3),LN(v26,0));}
-{/*38e8*/ V t=BERSIH(MULV(v20,BC(v12,0))); acc=t; s0=TANDA(t,15);}
+{/*38e8*/ V t=MULV(v20,BC(v12,0)); acc=t; s0=TANDA(t,15);}
 {/*38f0*/ V t=BERSIH(ADDV(acc,MULV(v16,BC(v13,0)))); v24=t; s1=TANDA(t,15);}
-{/*38f8*/ V t=BERSIH(MULV(v21,BC(v12,0))); acc=t; s2=TANDA(t,15);}
+{/*38f8*/ V t=MULV(v21,BC(v12,0)); acc=t; s2=TANDA(t,15);}
 {/*3900*/ V t=BERSIH(ADDV(acc,MULV(v17,BC(v13,0)))); v25=t; s3=TANDA(t,15);}
 sv=s0;
-{/*3908*/ V t=BERSIH(MULV(v22,BC(v12,0))); acc=t; s0=TANDA(t,15);}
+{/*3908*/ V t=MULV(v22,BC(v12,0)); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*3910*/ V t=BERSIH(ADDV(acc,MULV(v18,BC(v13,0)))); v26=t; s1=TANDA(t,15);}
 q=qn;
 sv=s2;
-{/*3918*/ V t=BERSIH(MULV(v23,BC(v12,0))); acc=t; s2=TANDA(t,15);}
+{/*3918*/ V t=MULV(v23,BC(v12,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
 {/*3920*/ V t=BERSIH(ADDV(acc,MULV(v19,BC(v13,0)))); v27=t; s3=TANDA(t,15);}
 sv=s0;
@@ -5707,26 +5707,26 @@ L01d0_3:
 if(sy) goto L0190_1;
 goto L01f0_0;
 L02b8_3:
-{/*02b8*/ V t=BERSIH(MULV(v6,BC(v24,0))); acc=t; s0=TANDA(t,15);}
-{/*02c0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v24,1)))); acc=t; s1=TANDA(t,15);}
+{/*02b8*/ V t=MULV(v6,BC(v24,0)); acc=t; s0=TANDA(t,15);}
+{/*02c0*/ V t=ADDV(acc,MULV(v7,BC(v24,1))); acc=t; s1=TANDA(t,15);}
 {/*02c8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v24,2)))); v16=t; s2=TANDA(t,15);}
-{/*02d0*/ V t=BERSIH(MULV(v6,BC(v25,0))); acc=t; s3=TANDA(t,15);}
+{/*02d0*/ V t=MULV(v6,BC(v25,0)); acc=t; s3=TANDA(t,15);}
 sv=s0;
-{/*02d8*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v25,1)))); acc=t; s0=TANDA(t,15);}
+{/*02d8*/ V t=ADDV(acc,MULV(v7,BC(v25,1))); acc=t; s0=TANDA(t,15);}
 sv=s1;
 {/*02e0*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v25,2)))); v17=t; s1=TANDA(t,15);}
 sv=s2;
-{/*02e8*/ V t=BERSIH(MULV(v6,BC(v26,0))); acc=t; s2=TANDA(t,15);}
+{/*02e8*/ V t=MULV(v6,BC(v26,0)); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*02f0*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v26,1)))); acc=t; s3=TANDA(t,15);}
+{/*02f0*/ V t=ADDV(acc,MULV(v7,BC(v26,1))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*02f8*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v26,2)))); v18=t; s0=TANDA(t,15);}
 sv=s1;
-{/*0300*/ V t=BERSIH(MULV(v6,BC(v27,0))); acc=t; s1=TANDA(t,15);}
+{/*0300*/ V t=MULV(v6,BC(v27,0)); acc=t; s1=TANDA(t,15);}
 sv=s2;
-{/*0308*/ V t=BERSIH(ADDV(acc,MULV(v7,BC(v27,1)))); acc=t; s2=TANDA(t,15);}
+{/*0308*/ V t=ADDV(acc,MULV(v7,BC(v27,1))); acc=t; s2=TANDA(t,15);}
 sv=s3;
-{/*0310*/ V t=BERSIH(ADDV(acc,MULV(v8,BC(v27,2)))); acc=t; s3=TANDA(t,15);}
+{/*0310*/ V t=ADDV(acc,MULV(v8,BC(v27,2))); acc=t; s3=TANDA(t,15);}
 sv=s0;
 {/*0318*/ jt=((uint32_t)i1*8u)&0x3fffu; i15=101;}
 sv=s1;
@@ -5753,7 +5753,7 @@ L1c48_3:
 {/*1c88*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1c90*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*1c98*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
-{/*1ca0*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*1ca0*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*1ca8*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*1cb0*/}
 {/*1cb8*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -5763,7 +5763,7 @@ sv=s1;
 {/*1cc8*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v21=BL(v21,LD(((uint32_t)(i5+3)&0x3ffu)),3);}
 {/*1cd0*/ V t=MAXV(v5,BC(v0,0)); ST(496u,v4); v5=t;}
 sv=s2;
-{/*1cd8*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*1cd8*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L1ce0_0;
 L1f08_3:
@@ -5778,7 +5778,7 @@ L1f08_3:
 {/*1f48*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*1f50*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*1f58*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*1f60*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*1f60*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*1f68*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*1f70*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*1f78*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -5786,7 +5786,7 @@ sv=s0;
 {/*1f80*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*1f88*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*1f90*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*1f90*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*1f98*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -5809,7 +5809,7 @@ L2220_3:
 {/*2268*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 sv=s0;
 {/*2270*/ V t=FTOI(v19,1.0f); ST(496u,v4); v19=t;}
-{/*2278*/ V t=BERSIH(v31); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*2278*/ V t=v31; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 {/*2280*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2288*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
 {/*2290*/ i12=(int16_t)(0+496);}
@@ -5818,7 +5818,7 @@ sv=s0;
 sv=s1;
 {/*22a0*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; ST(((uint32_t)(i12+517)&0x3ffu),v19);}
 {/*22a8*/ ST(((uint32_t)(i12+520)&0x3ffu),v19);}
-{/*22b0*/ V t=BERSIH(v29); ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
+{/*22b0*/ V t=v29; ST(((uint32_t)(i12+523)&0x3ffu),v19); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*22b8*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+2)&0x3ffu),v19); v4=t; s0=TANDA(t,15);}
@@ -5830,7 +5830,7 @@ sv=s1;
 sv=s0;
 {/*22d8*/ V t=MAXV(v4,BC(v0,0)); ST(((uint32_t)(i12+5)&0x3ffu),v19); v4=BL(v4,t,8);}
 sv=s2;
-{/*22e0*/ V t=BERSIH(v31); ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
+{/*22e0*/ V t=v31; ST(((uint32_t)(i12+8)&0x3ffu),v19); acc=t; s0=TANDA(t,15);}
 {/*22e8*/ V t=BERSIH(ADDV(acc,MULV(v30,v11))); qn=vuBagi(LN(v0,3),LN(v11,2)); v25=t; s1=TANDA(t,15);}
 {/*22f0*/ V t=BERSIH(MULV(v28,v11)); ST(((uint32_t)(i12+11)&0x3ffu),v19); v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*22f8*/ V t=MINV(v4,VSET(ir)); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); v4=BL(v4,t,8);}
@@ -5856,12 +5856,12 @@ sv=s0;
 {/*2560*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 {/*2568*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
 {/*2570*/ i5=LDW(((uint32_t)(i2+0)&0x3ffu),1);}
-{/*2578*/ V t=BERSIH(v29); ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
+{/*2578*/ V t=v29; ST(((uint32_t)(i12+514)&0x3ffu),v18); acc=t; s1=TANDA(t,15);}
 q=qn;
 sv=s0;
 {/*2580*/ V t=BERSIH(ADDV(acc,MULV(v2,VSET(q)))); ST(((uint32_t)(i12+517)&0x3ffu),v18); v4=t; s0=TANDA(t,15);}
 {/*2588*/ V t=BERSIH(MULV(v20,VSET(q))); ST(((uint32_t)(i12+520)&0x3ffu),v18); v6=BL(v6,t,7); s2=TANDA(t,7);}
-{/*2590*/ V t=BERSIH(v31); ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
+{/*2590*/ V t=v31; ST(((uint32_t)(i12+523)&0x3ffu),v18); acc=t; s3=TANDA(t,15);}
 sv=s1;
 {/*2598*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); v26=t; s1=TANDA(t,15);}
 sv=s0;
@@ -5874,8 +5874,8 @@ sv=s1;
 {/*25b8*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw; ST(((uint32_t)(i12+5)&0x3ffu),v18);}
 {/*25c0*/ V t=MINV(v4,VSET(ir)); ST(((uint32_t)(i12+8)&0x3ffu),v18); v4=BL(v4,t,8);}
 sv=s0;
-{/*25c8*/ V t=BERSIH(MULV(v24,BC(v25,1))); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*25d0*/ V t=BERSIH(SUBV(acc,MULV(v25,BC(v24,1)))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*25c8*/ V t=MULV(v24,BC(v25,1)); qn=vuBagi(LN(v0,3),LN(v11,2)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*25d0*/ V t=SUBV(acc,MULV(v25,BC(v24,1))); ST(((uint32_t)(i12+11)&0x3ffu),v18); acc=BL(acc,t,1); s1=TANDA(t,1);}
 cv=c0;
 {/*25d8*/ V t=BERSIH(MULV(v28,v11)); i1=(cv&0x3ffffu)!=0; v3=BL(v3,t,3); s2=TANDA(t,3);}
 {/*25e0*/ V t=FTOI(v4,16.0f); i8=(int16_t)(0-i1); v26=t;}
@@ -5893,7 +5893,7 @@ L2810_3:
 {/*2850*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2858*/ v6=LD(1006u);}
 {/*2860*/ v5=BL(v5,LD(((uint32_t)(i4+1)&0x3ffu)),8);}
-{/*2868*/ V t=BERSIH(v31); i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
+{/*2868*/ V t=v31; i6=LDW(((uint32_t)(i2+0)&0x3ffu),2); acc=t; s0=TANDA(t,15);}
 {/*2870*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v24=t; s1=TANDA(t,15);}
 {/*2878*/}
 {/*2880*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s2=TANDA(t,3);}
@@ -5903,7 +5903,7 @@ sv=s1;
 {/*2890*/ cw=((cw<<6)|CLIPV(v24,v24))&0xffffffu; c0=cw; v20=BL(v20,LD(((uint32_t)(i5+1)&0x3ffu)),8);}
 {/*2898*/ ST(496u,v4);}
 sv=s2;
-{/*28a0*/ V t=BERSIH(v29); ST(1008u,v4); acc=t; s0=TANDA(t,15);}
+{/*28a0*/ V t=v29; ST(1008u,v4); acc=t; s0=TANDA(t,15);}
 q=qn;
 goto L28a8_0;
 L2ae0_3:
@@ -5920,7 +5920,7 @@ L2ae0_3:
 {/*2b30*/ v7=LD(((uint32_t)(i4+0)&0x3ffu));}
 {/*2b38*/ v5=LD(((uint32_t)(i4+2)&0x3ffu));}
 {/*2b40*/ v20=BL(v20,LD(((uint32_t)(i4+3)&0x3ffu)),3);}
-{/*2b48*/ V t=BERSIH(v31); i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
+{/*2b48*/ V t=v31; i12=(int16_t)(0+496); acc=t; s0=TANDA(t,15);}
 {/*2b50*/ V t=BERSIH(ADDV(acc,MULV(v30,v7))); qn=vuBagi(LN(v0,3),LN(v7,2)); v26=t; s1=TANDA(t,15);}
 {/*2b58*/ V t=MAXV(v5,BC(v0,0)); i5=LDW(((uint32_t)(i2+0)&0x3ffu),1); v5=t;}
 {/*2b60*/ V t=ITOF(v20,0.000244140625f); v20=BL(v20,t,3);}
@@ -5928,7 +5928,7 @@ sv=s0;
 {/*2b68*/ V t=BERSIH(MULV(v28,v7)); v2=BL(v2,t,3); s0=TANDA(t,3);}
 sv=s1;
 {/*2b70*/ cw=((cw<<6)|CLIPV(v26,v26))&0xffffffu; c0=cw;}
-{/*2b78*/ V t=BERSIH(v29); v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
+{/*2b78*/ V t=v29; v11=LD(((uint32_t)(i5+0)&0x3ffu)); acc=t; s1=TANDA(t,15);}
 {/*2b80*/ V t=MINV(v5,v1); v5=t;}
 q=qn;
 sv=s0;
@@ -5959,7 +5959,7 @@ L39f8_0:
 {/*3a10*/}
 {/*3a18*/ qn=vuBagi(LN(v0,3),LN(v16,2));}
 {/*3a20*/ V t=BERSIH(MULV(v28,v16)); v26=BL(v26,t,3); s0=TANDA(t,3);}
-{/*3a28*/ V t=BERSIH(v29); acc=t; s1=TANDA(t,15);}
+{/*3a28*/ V t=v29; acc=t; s1=TANDA(t,15);}
 {/*3a30*/ V t=BERSIH(ADDV(v18,BC(v17,3))); v18=t; s2=TANDA(t,15);}
 sv=s0;
 sv=s1;
@@ -5975,8 +5975,8 @@ sv=s1;
 {/*3a60*/ V t=BERSIH(SUBV(v19,v22)); ST(((uint32_t)(i7+0)&0x3ffu),v20); v23=BL(v23,t,3); s0=TANDA(t,3);}
 {/*3a68*/ V t=MINV(v19,VSET(ir)); v19=BL(v19,t,8);}
 sv=s0;
-{/*3a70*/ V t=BERSIH(MULV(v23,BC(v24,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*3a78*/ V t=BERSIH(SUBV(acc,MULV(v24,BC(v23,1)))); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*3a70*/ V t=MULV(v23,BC(v24,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*3a78*/ V t=SUBV(acc,MULV(v24,BC(v23,1))); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*3a80*/ V t=FTOI(v19,16.0f); v25=t;}
 sv=s0;
 {/*3a88*/}
@@ -6075,7 +6075,7 @@ L3b10_0:
 {/*3b28*/}
 {/*3b30*/ qn=vuBagi(LN(v0,3),LN(v16,2));}
 {/*3b38*/ V t=BERSIH(MULV(v28,v16)); v26=BL(v26,t,3); s0=TANDA(t,3);}
-{/*3b40*/ V t=BERSIH(v29); acc=t; s1=TANDA(t,15);}
+{/*3b40*/ V t=v29; acc=t; s1=TANDA(t,15);}
 {/*3b48*/ V t=BERSIH(ADDV(v18,BC(v17,3))); v18=t; s2=TANDA(t,15);}
 sv=s0;
 sv=s1;
@@ -6091,8 +6091,8 @@ sv=s1;
 {/*3b78*/ V t=BERSIH(SUBV(v22,v19)); ST(((uint32_t)(i7+0)&0x3ffu),v20); v24=BL(v24,t,3); s0=TANDA(t,3);}
 {/*3b80*/ V t=MINV(v22,VSET(ir)); v22=BL(v22,t,8);}
 sv=s0;
-{/*3b88*/ V t=BERSIH(MULV(v23,BC(v24,1))); acc=BL(acc,t,1); s0=TANDA(t,1);}
-{/*3b90*/ V t=BERSIH(SUBV(acc,MULV(v24,BC(v23,1)))); acc=BL(acc,t,1); s1=TANDA(t,1);}
+{/*3b88*/ V t=MULV(v23,BC(v24,1)); acc=BL(acc,t,1); s0=TANDA(t,1);}
+{/*3b90*/ V t=SUBV(acc,MULV(v24,BC(v23,1))); acc=BL(acc,t,1); s1=TANDA(t,1);}
 {/*3b98*/ V t=FTOI(v22,16.0f); v25=t;}
 sv=s0;
 {/*3ba0*/}

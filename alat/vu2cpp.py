@@ -210,7 +210,11 @@ def jalan(pc,st):
             elif c in('JR','JALR'): b.append('jt=((uint32_t)%s*8u)&0x%xu;'%(I(is_),MASK))
             if kond: b.append('sy=%s;'%kond)
             if c in('BAL','JALR') and it: akhir+='i%d=%d;'%(it,(pc+16)//8)
-        if par_u: b.append(e_up(p))
+        if par_u:
+            x=e_up(p)
+            # Mode VU membulatkan ke nol, jadi luapan sudah menjadi nilai terbesar; penjepitan cukup pada hasil akhir, bukan akumulator.
+            if p.fmac and getattr(p,'acc',False) and x.startswith('V t=BERSIH('): x='V t='+x[len('V t=BERSIH('):-2]+';'
+            b.append(x)
         if p.un=='CLIP':
             u=p.u; slot=min(set(range(6))-{x[0] for x in cl}); b.append('cw=((cw<<6)|CLIPV(v%d,v%d))&0xffffffu; c%d=cw;'%(u>>11&31,u>>16&31,slot)); cl.append((slot,4))
         if p.viT and p.tunda and p.viT in TUNDA_BACA.get(pc,()):

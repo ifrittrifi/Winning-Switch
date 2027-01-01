@@ -5,8 +5,8 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status di Switch [T] (versi be01b95): boot dan menu 60 vsync/detik, pertandingan 32-41, tidak ada crash. Versi sesudahnya
-mempercepat CPU, melebarkan semua menu, dan menyalakan stik analog; semuanya baru diuji di simulasi [S].
+Status di Switch [T] (versi 663bd7f): menu 60 vsync/detik, pertandingan 44-59, tidak ada crash; selebrasi gol tampil hitam
+dan adegan penonton 24. Versi sesudahnya memperbaiki keduanya dan meringankan CPU; baru diuji di simulasi [S].
 Aturan pengujian: `catatan/ATURAN.md` (selalu Winter + Rain).
 
 ## Memasang

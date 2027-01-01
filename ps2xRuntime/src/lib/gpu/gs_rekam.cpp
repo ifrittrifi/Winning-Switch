@@ -6,6 +6,11 @@
 #include <mutex>
 #include <unordered_map>
 #include <unordered_set>
+#if defined(USE_SSE2NEON)
+#include "sse2neon.h"
+#else
+#include <immintrin.h>
+#endif
 
 namespace
 {
@@ -279,7 +284,25 @@ struct GsRekam::Isi
 
     // ---- CLUT ----
     uint16_t clut[512] = {};
-    uint64_t clutIsi = 0, clutCbp[2] = {~0ull, ~0ull};
+    uint64_t clutVersi = 1, clutMuat = 0, clutCbp[2] = {~0ull, ~0ull};
+    uint64_t clutIsi = 0, clutIsiKunci = ~0ull;
+    // Sidik hanya bagian palet yang dipakai tekstur ini; palet lain yang berubah tidak membuat tekstur dianggap baru.
+    uint64_t sidikClut(uint64_t t0)
+    {
+        const uint32_t psm = t0 >> 20 & 63, cpsm = t0 >> 51 & 15, csm = t0 >> 55 & 1, csa = t0 >> 56 & 31;
+        const bool empat = psm == T4 || psm == T4HL || psm == T4HH, enamBelas = cpsm == CT16 || cpsm == CT16S;
+        const uint32_t dasar = (csa & (enamBelas ? 31u : 15u)) << 4;
+        const uint64_t k = clutVersi << 16 | (empat ? dasar + 1 : 0) | uint64_t(enamBelas) << 12 | uint64_t(csm) << 13;
+        if (k == clutIsiKunci) return clutIsi;
+        clutIsiKunci = k;
+        if (empat)
+        {
+            clutIsi = sidik(reinterpret_cast<const uint8_t *>(clut + dasar), 32, 7);
+            if (!enamBelas) clutIsi = sidik(reinterpret_cast<const uint8_t *>(clut + dasar + 256), 32, clutIsi);
+        }
+        else clutIsi = sidik(reinterpret_cast<const uint8_t *>(clut), sizeof clut, 7);
+        return clutIsi;
+    }
     uint32_t warna[256]; uint64_t warnaKunci = ~0ull;
     void muatClut(uint64_t t0)
     {
@@ -303,6 +326,14 @@ struct GsRekam::Isi
         const uint32_t cw = std::max<uint32_t>(texclut & 63, 1), cou = (texclut >> 6 & 63) << 4, cov = texclut >> 12 & 1023;
         const bool langsung = !csm && u && u->dbp == cbp && u->psm == cpsm && u->x == 0 && u->y == 0 && cpsm != CT24 && u->sisa == u->nblok &&
                               (empat ? u->w >= 8 && u->h >= 2 : u->w >= 16 && u->h >= 16);
+        // Gambar sejenis memuat palet yang sama berulang kali: bila sumber dan tujuannya sama dengan muatan terakhir, lewati.
+        uint64_t kk = 0;
+        if (langsung)
+        {
+            kk = aduk(u->isi ^ (t0 >> 37 << 8 | uint64_t(empat)), 0x51ED27011ull);
+            if (kk == clutMuat) return;
+        }
+        clutMuat = kk;
         if (!langsung) perluDaerah(cpsm, cbp, csm ? cw : 1, csm ? cou : 0, csm ? cov : 0, csm ? 256 : empat ? 8 : 16, csm ? 1 : empat ? 2 : 16);
         for (uint32_t e = akhiran ? dasar : 0; e < n; ++e)
         {
@@ -320,7 +351,7 @@ struct GsRekam::Isi
             clut[t] = uint16_t(v);
             if (!enamBelas) clut[t + 256] = uint16_t(v >> 16);
         }
-        clutIsi = sidik(reinterpret_cast<const uint8_t *>(clut), sizeof clut, 7);
+        ++clutVersi;
         kotor = true;
     }
     void siapkanWarna(uint64_t t0, uint64_t kunci)
@@ -378,7 +409,7 @@ struct GsRekam::Isi
                 if (target[i].fbp * 32 == tbp) return 1ull << 63 | i | uint64_t(w) << 8 | uint64_t(h) << 24;
         const bool palet = psm == T8 || psm == T4 || psm == T8H || psm == T4HL || psm == T4HH;
         const uint64_t ciri = (t0 & 0x3FFFFFFFFull) | (t1 >> 2 & 7) << 60;
-        const uint64_t ciri2 = palet ? clutIsi ^ (t0 >> 51 << 40) ^ texa : psm == CT32 ? 0 : texa;
+        const uint64_t ciri2 = palet ? sidikClut(t0) ^ (t0 >> 51 << 40) ^ texa : psm == CT32 ? 0 : texa;
         if (texKunciLama[0] == ciri && texKunciLama[1] == ciri2 && texKunciLama[2] == versi) return texHasil;
         texKunciLama[0] = ciri; texKunciLama[1] = ciri2; texKunciLama[2] = versi;
 
@@ -471,13 +502,20 @@ struct GsRekam::Isi
             if (a == b && dd == 0) p.campur = CAMPUR_MATI;
             else if (a == 0 && b == 1 && cc == 0 && dd == 1) p.campur = CAMPUR_BIASA;
             else if (a == 0 && b == 2 && cc == 0 && dd == 1) p.campur = CAMPUR_TAMBAH;
+            else if (a == 0 && (b == 1 || b == 2) && cc == 2 && dd == 1)
+            {
+                d.tetap = uint8_t(std::min<uint32_t>(c.alpha >> 32 & 255, 128));
+                p.campur = b == 2 ? CAMPUR_TAMBAH_TETAP : d.tetap == 128 ? CAMPUR_MATI : CAMPUR_TETAP;
+            }
             else { tak("mode alfa", c.alpha); p.campur = CAMPUR_BIASA; }
         }
         if (fbmsk == 0xFFFFFFFFu) { lewati = true; return; }
-        if (fbmsk & 0xFFFFFFu) tak("fbmsk", fbmsk);
-        p.alfaTulis = 1;
+        p.alfaTulis = (fbmsk & 0xFFFFFFu) == 0xFFFFFFu ? TULIS_ALFA : (fbmsk >> 24) == 0xFFu ? TULIS_WARNA : TULIS_SEMUA;
+        if (p.alfaTulis == TULIS_SEMUA && fbmsk) tak("fbmsk", fbmsk);
+        if (fpsm == CT16 || fpsm == CT16S) p.khusus |= KH_ALFA16;
+        if (c.fba & 1) p.khusus |= KH_FBA;
         const uint32_t test = uint32_t(c.test);
-        if (test & 0x4000) tak("DATE", test);
+        if (test & 0x4000) p.khusus |= test & 0x8000 ? KH_DATE1 : KH_DATE0;
         const uint32_t zt = test >> 17 & 3; const bool zte = test >> 16 & 1;
         p.zUji = !zte ? uint8_t(Z_SELALU) : zt == 0 ? 255 : uint8_t(zt);
         p.zTulis = !zmsk;
@@ -503,14 +541,23 @@ struct GsRekam::Isi
         {
             p.tfx = c.tex0 >> 35 & 3; p.tcc = c.tex0 >> 34 & 1;
             const uint32_t wu = c.clamp & 3, wv = c.clamp >> 2 & 3, mmag = c.tex1 >> 5 & 1, mmin = c.tex1 >> 6 & 7;
-            if (wu > 1 || wv > 1) tak("mode region", c.clamp);
+            if (wu > 2 || wv > 2) tak("mode region", c.clamp);
+            d.texW = uint16_t(1u << std::min<uint32_t>(c.tex0 >> 26 & 15, 10)); d.texH = uint16_t(1u << std::min<uint32_t>(c.tex0 >> 30 & 15, 10));
+            if (wu == 2 || wv == 2)
+            {
+                p.khusus |= KH_KLEM;
+                d.klem[0] = wu == 2 ? c.clamp >> 4 & 1023 : 0; d.klem[1] = wu == 2 ? c.clamp >> 14 & 1023 : 2047;
+                d.klem[2] = wv == 2 ? c.clamp >> 24 & 1023 : 0; d.klem[3] = wv == 2 ? c.clamp >> 34 & 1023 : 2047;
+            }
             d.sampler = uint8_t((wu == 1 || wu == 2) | (wv == 1 || wv == 2) << 1 | (mmag || mmin == 1 || (mmin & 4)) << 2 | (mmin >= 2 && (c.tex1 >> 2 & 7) ? 8 : 0));
             d.tekstur = cariTekstur(c.tex0, c.tex1);
+            if (d.tekstur >> 63 && p.tcc) p.khusus |= KH_DARI_TARGET;
             { const uint32_t ps = c.tex0 >> 20 & 63; d.foto = ps == CT32 || ps == CT24 || ps == CT16 || ps == CT16S; }
             skalaU = 1.0f / (16.0f * float(1u << std::min<uint32_t>(c.tex0 >> 26 & 15, 10)));
             skalaV = 1.0f / (16.0f * float(1u << std::min<uint32_t>(c.tex0 >> 30 & 15, 10)));
         }
         if (p.kabut) d.fogcol = uint32_t(fogcol) & 0xFFFFFFu;
+        if (stGanda) { const uint8_t zt2 = pipa2.zTulis, at2 = pipa2.atst; pipa2 = p; pipa2.zTulis = zt2; pipa2.atst = at2; }
         p.garis = (prim & 7) == 1 || (prim & 7) == 2;
         d.jalur = jalur;
         st = d;
@@ -519,7 +566,7 @@ struct GsRekam::Isi
     float skalaU = 1, skalaV = 1;
     bool samaDraw(const GpGambar &a, const GpGambar &b)
     {
-        return a.pipa == b.pipa && a.target == b.target && a.jalur == b.jalur && a.sampler == b.sampler && a.x0 == b.x0 && a.y0 == b.y0 && a.x1 == b.x1 && a.y1 == b.y1 && a.fogcol == b.fogcol && a.tekstur == b.tekstur;
+        return a.pipa == b.pipa && a.target == b.target && a.jalur == b.jalur && a.sampler == b.sampler && a.x0 == b.x0 && a.y0 == b.y0 && a.x1 == b.x1 && a.y1 == b.y1 && a.fogcol == b.fogcol && a.tekstur == b.tekstur && a.tetap == b.tetap && (!(a.pipa.khusus & KH_KLEM) || !std::memcmp(a.klem, b.klem, sizeof a.klem));
     }
     bool barulah = true;                                              // keadaan berubah sejak gambar terakhir
     void tambahIndeks(const uint32_t *i, int n)
@@ -623,6 +670,63 @@ struct GsRekam::Isi
             }
             nAntre = 0;
         }
+    }
+    // Pola utama VU1 (untai segitiga, warna halus; ST, RGBAQ, XYZF2 per titik): satu putaran vektor untuk seluruh paket.
+    // Segitiga yang seluruhnya di satu sisi luar daerah gunting tidak dikirim ke GPU.
+    bool untai(const uint8_t *q, uint32_t n)
+    {
+        if (kotor) { susunKeadaan(); barulah = true; }
+        if ((prim & 0x10F) != 0xCu || stGanda) return false;
+        const uint8_t *akhir = q + size_t(n - 1) * 48;
+        std::memcpy(&cs, akhir, 4); std::memcpy(&ct, akhir + 4, 4); std::memcpy(&cq, akhir + 8, 4); if (cq == 0) cq = 1;
+        cr = akhir[16]; cg = akhir[20]; cb = akhir[24]; ca = akhir[28];
+        if (lewati) return true;
+        GpFrame &f = *frame;
+        const uint32_t dasar = uint32_t(f.titik.size());
+        f.titik.resize(dasar + n);
+        GpVertex *v = f.titik.data() + dasar;
+        const size_t idx0 = f.indeks.size();
+        f.indeks.resize(idx0 + size_t(n) * 3);
+        uint32_t *o = f.indeks.data() + idx0;
+        const __m128 skala = _mm_setr_ps(0.0625f, 0.0625f, skalaZ, 0), geser = _mm_setr_ps(ofx, ofy, 0, 0);
+        const __m128i zBatas = _mm_setr_epi32(0xFFFF, 0xFFFF, int(std::min(zMaks, 0xFFFFFFu)), 0);
+        const float batasX0 = float(st.x0) - 1, batasX1 = float(st.x1) + 1, batasY0 = float(st.y0) - 1, batasY1 = float(st.y1) + 1;
+        uint32_t a = nAntre > 0 ? antre[0] : ~0u, b = nAntre > 1 ? antre[1] : ~0u, ka = 0, kb = 0;   // dua titik sebelumnya dan kode luarnya
+        if (nAntre == 1) { b = a; a = ~0u; }
+        for (uint32_t i = 0; i < n; ++i, q += 48, ++v)
+        {
+            const __m128i w = _mm_loadu_si128(reinterpret_cast<const __m128i *>(q + 16));
+            uint32_t p[4]; std::memcpy(p, q + 32, 16);
+            const uint32_t z = std::min(p[2] >> 4 & 0xFFFFFFu, zMaks);
+            __m128i xyz = _mm_and_si128(_mm_loadu_si128(reinterpret_cast<const __m128i *>(q + 32)), zBatas);
+            xyz = _mm_insert_epi32(xyz, int(z), 2);
+            const __m128 t = _mm_sub_ps(_mm_mul_ps(_mm_cvtepi32_ps(xyz), skala), geser);
+            _mm_storeu_ps(&v->x, t);                                   // x, y, z (kolom ke-4 tertimpa s di bawah)
+            uint64_t stv; std::memcpy(&stv, q, 8); std::memcpy(&v->s, &stv, 8);
+            float qv; std::memcpy(&qv, q + 8, 4); v->q = qv == 0 ? 1.0f : qv;
+            const __m128i c8 = _mm_and_si128(w, _mm_set1_epi32(255));
+            const __m128i c16 = _mm_packs_epi32(c8, c8);
+            const int rgba = _mm_cvtsi128_si32(_mm_packus_epi16(c16, c16));
+            std::memcpy(v->rgba, &rgba, 4);
+            v->kabut = p[3] >> 4 & 255;
+            const uint32_t k = uint32_t(v->x < batasX0) | uint32_t(v->x > batasX1) << 1 | uint32_t(v->y < batasY0) << 2 | uint32_t(v->y > batasY1) << 3;
+            const uint32_t c = dasar + i;
+            o[0] = a; o[1] = b; o[2] = c;
+            o += (a != ~0u && !(p[3] & 0x8000u) && !(ka & kb & k)) ? 3 : 0;
+            a = b; b = c; ka = kb; kb = k;
+        }
+        if (n + nAntre >= 2) { antre[0] = a; antre[1] = b; nAntre = 2; } else { antre[0] = b; nAntre = 1; }
+        const uint32_t m = uint32_t(o - (f.indeks.data() + idx0));
+        f.indeks.resize(idx0 + m);
+        if (!m) return true;
+        if (barulah)
+        {
+            barulah = false;
+            if (f.gambar.empty() || !samaDraw(f.gambar.back(), st)) { st.awal = uint32_t(idx0); st.jumlah = 0; f.gambar.push_back(st); }
+        }
+        f.gambar.back().jumlah += m;
+        g.hitung.segitiga += m / 3;
+        return true;
     }
     void setPrim(uint32_t v)
     {
@@ -882,7 +986,7 @@ struct GsRekam::Isi
         case 0x40: case 0x41: ubah(ctx[r - 0x40].scissor, v); break;
         case 0x42: case 0x43: ubah(ctx[r - 0x42].alpha, v); break;
         case 0x47: case 0x48: ubah(ctx[r - 0x47].test, v); break;
-        case 0x4A: case 0x4B: ctx[r - 0x4A].fba = v; break;
+        case 0x4A: case 0x4B: ubah(ctx[r - 0x4A].fba, v); break;
         case 0x4C: case 0x4D: ubah(ctx[r - 0x4C].frame, v); break;
         case 0x4E: case 0x4F: ubah(ctx[r - 0x4E].zbuf, v); break;
         case 0x50: bitblt = v; break;
@@ -928,8 +1032,8 @@ struct GsRekam::Isi
                 const uint8_t *q = d + o;
                 if (nreg == 3 && (hi & 0xFFF) == 0x412)               // ST, RGBAQ, XYZF2: pola utama VU1
                 {
-                    frame->titik.reserve(frame->titik.size() + ul);
-                    for (uint32_t i = 0; i < ul; ++i, q += 48) { tulisPaket(2, q); tulisPaket(1, q + 16); tulisPaket(4, q + 32); }
+                    if (ul && untai(q, ul)) q += size_t(ul) * 48;
+                    else for (uint32_t i = 0; i < ul; ++i, q += 48) { tulisPaket(2, q); tulisPaket(1, q + 16); tulisPaket(4, q + 32); }
                 }
                 else
                 {
@@ -957,9 +1061,17 @@ struct GsRekam::Isi
 
 GsRekam::GsRekam(const GsKait &k) : p(std::make_unique<Isi>(*this, k)) {}
 GsRekam::~GsRekam() = default;
-void GsRekam::paket(const uint8_t *d, uint32_t n, bool vu1) { if (p->jalur != uint8_t(vu1)) { p->jalur = vu1; p->kotor = true; } p->paket(d, n); }
+#if defined(PS2X_SIM)
+FILE *g_gsPita;                                                       // rekaman masukan GS untuk diputar ulang
+static void pita(uint32_t jenis, const void *d, uint32_t n) { if (!g_gsPita) return; const uint32_t k[2] = {jenis, n}; std::fwrite(k, 4, 2, g_gsPita); std::fwrite(d, 1, n, g_gsPita); }
+#else
+#define pita(a, b, c) (void)0
+#endif
+void GsRekam::paket(const uint8_t *d, uint32_t n, bool vu1) { pita(vu1, d, n); if (p->jalur != uint8_t(vu1)) { p->jalur = vu1; p->kotor = true; } p->paket(d, n); }
 FILE *g_gsCatat;
-void GsRekam::register_(uint8_t r, uint64_t v) { p->tulisReg(r, v); }
+void GsRekam::register_(uint8_t r, uint64_t v) { { const uint64_t k[2] = {r, v}; pita(2, k, 16); (void)k; } p->tulisReg(r, v); }
+void GsRekam::salinVram(uint8_t *ke) { for (uint32_t i = 0; i < 16384; ++i) p->perluBlok(i); std::memcpy(ke, p->vram.data(), p->vram.size()); }
+void GsRekam::isiVram(const uint8_t *d) { std::memcpy(p->vram.data(), d, p->vram.size()); for (uint32_t i = 0; i < 16384; ++i) p->isiBlok[i] = sidik(d + i * 256, 256, i); ++p->versi; }
 uint32_t GsRekam::bacaBalik(uint8_t *o, uint32_t m)
 {
     const uint32_t n = uint32_t(std::min<size_t>(m, p->balik.size() - p->balikPos));
@@ -969,6 +1081,7 @@ uint32_t GsRekam::bacaBalik(uint8_t *o, uint32_t m)
 }
 std::unique_ptr<GpFrame> GsRekam::selesai(uint64_t dispfb, uint64_t display)
 {
+    { const uint64_t k[2] = {dispfb, display}; pita(3, k, 16); (void)k; }
     {
         std::lock_guard<std::mutex> l(p->kunciLupa);
         for (uint64_t k : p->lupa) p->adaTekstur.erase(k);

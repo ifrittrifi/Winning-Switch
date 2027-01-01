@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <mutex>
@@ -17,7 +18,7 @@
     X(vkAllocateDescriptorSets) X(vkFreeDescriptorSets) X(vkUpdateDescriptorSets) X(vkCreateSampler) X(vkCmdPipelineBarrier) \
     X(vkCmdCopyBufferToImage) X(vkCmdCopyImageToBuffer) X(vkCmdBeginRenderPass) X(vkCmdEndRenderPass) X(vkCmdBindPipeline) X(vkCmdBindDescriptorSets) \
     X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdDrawIndexed) \
-    X(vkCmdBlitImage) X(vkCmdClearColorImage) X(vkCmdClearDepthStencilImage) X(vkCmdPushConstants) \
+    X(vkCmdBlitImage) X(vkCmdCopyImage) X(vkCmdSetBlendConstants) X(vkCmdClearColorImage) X(vkCmdClearDepthStencilImage) X(vkCmdPushConstants) \
     X(vkCreatePipelineCache) X(vkGetPipelineCacheData)
 
 GpuHitung g_gpuHitung;
@@ -146,7 +147,7 @@ struct Tekstur { Gambar g; uint64_t dipakai = 0; VkDescriptorSet set[16] = {}; V
 std::unordered_map<uint64_t, Tekstur> tekstur;
 Gambar putih; VkDescriptorSet setPutih;
 std::vector<VkDescriptorPool> kolam;
-struct TargetG { uint32_t fbp, w, h; Gambar warna, dalam; VkFramebuffer fb; VkDescriptorSet set[16]; bool dibaca; };
+struct TargetG { uint32_t fbp, w, h; Gambar warna, dalam; VkFramebuffer fb; VkDescriptorSet set[16]; bool dibaca; Gambar salin; VkDescriptorSet setSalin[16]; bool salinSiap; };
 std::vector<TargetG> target;
 std::vector<std::pair<uint64_t, Gambar>> sampah;
 struct Slot { Penyangga titik, indeks, unggah; } slot[GPU_SLOT];
@@ -193,10 +194,10 @@ constexpr VkPipelineStageFlags S_COLOR = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTP
 VkPipeline buatPipa(const GpKunciPipa &k)
 {
     VkPipelineShaderStageCreateInfo st[2]{};
-    const int32_t sc[7] = {k.tme, k.tfx, k.tcc, k.kabut, k.atst ? k.atst : 1, k.aref, k.campur};
-    VkSpecializationMapEntry me[7];
-    for (uint32_t i = 0; i < 7; ++i) me[i] = {i, i * 4, 4};
-    VkSpecializationInfo si{7, me, sizeof sc, sc};
+    const int32_t sc[8] = {k.tme, k.tfx, k.tcc, k.kabut, k.atst ? k.atst : 1, k.aref, k.campur, k.khusus};
+    VkSpecializationMapEntry me[8];
+    for (uint32_t i = 0; i < 8; ++i) me[i] = {i, i * 4, 4};
+    VkSpecializationInfo si{8, me, sizeof sc, sc};
     for (int i = 0; i < 2; ++i)
     {
         st[i].sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
@@ -215,14 +216,15 @@ VkPipeline buatPipa(const GpKunciPipa &k)
     VkPipelineDepthStencilStateCreateInfo ds{VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO};
     ds.depthTestEnable = k.zTulis || k.zUji > Z_SELALU; ds.depthWriteEnable = k.zTulis;
     ds.depthCompareOp = k.zUji == Z_GEQUAL ? VK_COMPARE_OP_GREATER_OR_EQUAL : k.zUji == Z_GREATER ? VK_COMPARE_OP_GREATER : VK_COMPARE_OP_ALWAYS;
-    VkPipelineColorBlendAttachmentState ba{}; ba.colorWriteMask = 15;
+    VkPipelineColorBlendAttachmentState ba{}; ba.colorWriteMask = k.alfaTulis == TULIS_ALFA ? 8 : k.alfaTulis == TULIS_WARNA ? 7 : 15;
     ba.blendEnable = k.campur != CAMPUR_MATI;
-    ba.srcColorBlendFactor = k.campur == CAMPUR_TAMBAH ? VK_BLEND_FACTOR_ONE : VK_BLEND_FACTOR_SRC_ALPHA;
-    ba.dstColorBlendFactor = k.campur == CAMPUR_TAMBAH ? VK_BLEND_FACTOR_ONE : VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+    const bool tetap = k.campur == CAMPUR_TETAP || k.campur == CAMPUR_TAMBAH_TETAP;
+    ba.srcColorBlendFactor = tetap ? VK_BLEND_FACTOR_CONSTANT_ALPHA : k.campur == CAMPUR_TAMBAH ? VK_BLEND_FACTOR_ONE : VK_BLEND_FACTOR_SRC_ALPHA;
+    ba.dstColorBlendFactor = k.campur == CAMPUR_TETAP ? VK_BLEND_FACTOR_ONE_MINUS_CONSTANT_ALPHA : k.campur == CAMPUR_TAMBAH || tetap ? VK_BLEND_FACTOR_ONE : VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
     ba.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE; ba.dstAlphaBlendFactor = VK_BLEND_FACTOR_ZERO;
     VkPipelineColorBlendStateCreateInfo cb{VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO}; cb.attachmentCount = 1; cb.pAttachments = &ba;
-    const VkDynamicState dy[2] = {VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR};
-    VkPipelineDynamicStateCreateInfo di{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO}; di.dynamicStateCount = 2; di.pDynamicStates = dy;
+    const VkDynamicState dy[3] = {VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR, VK_DYNAMIC_STATE_BLEND_CONSTANTS};
+    VkPipelineDynamicStateCreateInfo di{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO}; di.dynamicStateCount = 3; di.pDynamicStates = dy;
     VkGraphicsPipelineCreateInfo pi{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
     pi.stageCount = 2; pi.pStages = st; pi.pVertexInputState = &vi; pi.pInputAssemblyState = &ia; pi.pViewportState = &vp; pi.pRasterizationState = &rs;
     pi.pMultisampleState = &ms; pi.pDepthStencilState = &ds; pi.pColorBlendState = &cb; pi.pDynamicState = &di; pi.layout = tata; pi.renderPass = pass;
@@ -240,12 +242,15 @@ VkPipeline cariPipa(const GpKunciPipa &k)
     auto it = pipa.find(k);
     if (it != pipa.end()) return it->second;
     adaBaru = true;
+#if defined(PS2X_SIM)
+    if (std::getenv("CATAT_PIPA")) std::fprintf(stderr, "PIPA {%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d},\n", k.campur, k.zUji, k.zTulis, k.tme, k.tfx, k.tcc, k.kabut, k.atst, k.aref, k.khusus, k.alfaTulis == TULIS_SEMUA ? 0 : k.alfaTulis);
+#endif
     return pipa[k] = buatPipa(k);
 }
 bool pastikanTarget(const GpTarget &t, size_t i, VkCommandBuffer cmd)
 {
     if (i < target.size() && target[i].fbp == t.fbp && target[i].w == t.w) return true;
-    while (target.size() > i) { auto &x = target.back(); sampah.push_back({detak, x.warna}); sampah.push_back({detak, x.dalam}); target.pop_back(); }
+    while (target.size() > i) { auto &x = target.back(); sampah.push_back({detak, x.warna}); sampah.push_back({detak, x.dalam}); if (x.salin.g) sampah.push_back({detak, x.salin}); target.pop_back(); }
     TargetG n{}; n.fbp = t.fbp; n.w = t.w; n.h = t.h;
     const uint32_t S = uint32_t(opsi.skala);
     if (!buatGambar(n.warna, n.w * S, n.h * S, 1, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
@@ -276,6 +281,20 @@ void keTulis(VkCommandBuffer cmd, TargetG &t)
     if (!t.dibaca) return;
     t.dibaca = false;
     halang(cmd, t.warna.g, L_BACA, L_COLOR, S_FRAG | S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+}
+// Salinan sebagian target, untuk gambar yang membaca target yang sedang ditulisnya (DATE, tekstur = target sendiri).
+bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
+{
+    if (!t.salin.g && !buatGambar(t.salin, t.warna.w, t.warna.h, 1, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
+    halang(cmd, t.warna.g, t.dibaca ? L_BACA : L_COLOR, L_SRC, S_COLOR | S_FRAG | S_TRF, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    halang(cmd, t.salin.g, t.salinSiap ? L_BACA : VK_IMAGE_LAYOUT_UNDEFINED, L_DST, S_FRAG | S_TRF, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
+    VkImageCopy c{}; c.srcSubresource = c.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    c.srcOffset = c.dstOffset = {r.offset.x, r.offset.y, 0}; c.extent = {r.extent.width, r.extent.height, 1};
+    vkCmdCopyImage_(cmd, t.warna.g, L_SRC, t.salin.g, L_DST, 1, &c);
+    halang(cmd, t.salin.g, L_DST, L_BACA, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_FRAG, VK_ACCESS_SHADER_READ_BIT);
+    halang(cmd, t.warna.g, L_SRC, L_COLOR, S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    t.dibaca = false; t.salinSiap = true;
+    return true;
 }
 bool unggah(VkCommandBuffer cmd, Slot &s, const GpFrame &f)
 {
@@ -354,8 +373,9 @@ bool gpuMulai(const GpuAlat &a, const GpuOpsi &o)
     VkDescriptorSetLayoutBinding lb{0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
     VkDescriptorSetLayoutCreateInfo dl{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; dl.bindingCount = 1; dl.pBindings = &lb;
     OK(vkCreateDescriptorSetLayout_(a.device, &dl, nullptr, &tataSet));
-    const VkPushConstantRange pc{VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32};
-    VkPipelineLayoutCreateInfo pi{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; pi.setLayoutCount = 1; pi.pSetLayouts = &tataSet; pi.pushConstantRangeCount = 1; pi.pPushConstantRanges = &pc;
+    const VkPushConstantRange pc{VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 48};
+    const VkDescriptorSetLayout dua[2] = {tataSet, tataSet};
+    VkPipelineLayoutCreateInfo pi{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; pi.setLayoutCount = 2; pi.pSetLayouts = dua; pi.pushConstantRangeCount = 1; pi.pPushConstantRanges = &pc;
     OK(vkCreatePipelineLayout_(a.device, &pi, nullptr, &tata));
     VkShaderModuleCreateInfo sm{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
     sm.codeSize = sizeof spv_gs_vert; sm.pCode = spv_gs_vert; OK(vkCreateShaderModule_(a.device, &sm, nullptr, &modV));
@@ -383,13 +403,13 @@ bool gpuMulai(const GpuAlat &a, const GpuOpsi &o)
 void gpuSiapkanPipa()
 {
     // Semua kombinasi keadaan yang terlihat pada survei menu + dua pertandingan (lihat catatan/survei-gs.md).
-    static const struct { uint8_t campur, zUji, zTulis, tme, tfx, tcc, kabut, atst; } k[] = {
+    static const struct { uint8_t campur, zUji, zTulis, tme, tfx, tcc, kabut, atst, aref, khusus, tulis; } k[] = {
 #include "pipa_dikenal.inc"
     };
     for (const auto &x : k)
     {
         GpKunciPipa p{};
-        p.campur = x.campur; p.zUji = x.zUji; p.zTulis = x.zTulis; p.alfaTulis = 1; p.tme = x.tme; p.tfx = x.tfx; p.tcc = x.tcc; p.kabut = x.kabut; p.atst = x.atst;
+        p.campur = x.campur; p.zUji = x.zUji; p.zTulis = x.zTulis; p.alfaTulis = x.tulis ? x.tulis : uint8_t(TULIS_SEMUA); p.aref = x.aref; p.khusus = x.khusus; p.tme = x.tme; p.tfx = x.tfx; p.tcc = x.tcc; p.kabut = x.kabut; p.atst = x.atst;
         cariPipa(p);
     }
 }
@@ -436,17 +456,30 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         const VkDeviceSize nol = 0;
         vkCmdBindVertexBuffers_(cmd, 0, 1, &s.titik.b, &nol);
         vkCmdBindIndexBuffer_(cmd, s.indeks.b, 0, VK_INDEX_TYPE_UINT32);
-        int kini = -1; VkPipeline pk = VK_NULL_HANDLE; VkDescriptorSet sk = VK_NULL_HANDLE; VkRect2D gk{}; uint32_t fk = ~0u;
+        int kini = -1; VkPipeline pk = VK_NULL_HANDLE; VkDescriptorSet sk = VK_NULL_HANDLE; VkRect2D gk{}; uint32_t fk = ~0u; int bk = -1; uint16_t kk[4]{};
         for (const auto &d : f->gambar)
         {
             if (!d.jumlah || d.target >= target.size()) continue;
             const bool dariTarget = d.tekstur >> 63;
             const int it = dariTarget ? int(d.tekstur & 0xFF) : -1;
-            if (dariTarget && (it == int(d.target) || it >= int(target.size()))) continue;
-            if (kini != d.target || (dariTarget && !target[it].dibaca))
+            if (dariTarget && it >= int(target.size())) continue;
+            const bool sendiri = dariTarget && it == int(d.target), perluSalin = sendiri || (d.pipa.khusus & (KH_DATE0 | KH_DATE1));
+            if (kini != d.target || perluSalin || (dariTarget && !target[it].dibaca))
             {
                 if (kini >= 0) vkCmdEndRenderPass_(cmd);
-                if (dariTarget) keBaca(cmd, target[it]);
+                if (perluSalin)
+                {
+                    auto &x = target[d.target];
+                    float a = float(x.w), b = float(x.h), c = 0, e = 0;
+                    if (sendiri) { a = b = 0; c = float(x.w); e = float(x.h); }
+                    else for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f->titik[f->indeks[i]]; a = std::min(a, v.x); b = std::min(b, v.y); c = std::max(c, v.x); e = std::max(e, v.y); }
+                    a = std::max({a - 1, float(d.x0), 0.0f}); b = std::max({b - 1, float(d.y0), 0.0f}); c = std::min({c + 2, float(d.x1), float(x.w)}); e = std::min({e + 2, float(d.y1), float(x.h)});
+                    kini = -1;
+                    if (c <= a || e <= b) continue;
+                    const VkRect2D r{{int32_t(a) * opsi.skala, int32_t(b) * opsi.skala}, {uint32_t(int32_t(c) - int32_t(a)) * uint32_t(opsi.skala), uint32_t(int32_t(e) - int32_t(b)) * uint32_t(opsi.skala)}};
+                    if (!salinTarget(cmd, x, r)) return false;
+                }
+                if (dariTarget && !sendiri) keBaca(cmd, target[it]);
                 kini = d.target;
                 TargetG &t = target[kini];
                 keTulis(cmd, t);
@@ -456,7 +489,10 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 ++g_gpuHitung.pass;
                 const VkViewport vp{0, 0, float(t.warna.w), float(t.warna.h), 0, 1};
                 vkCmdSetViewport_(cmd, 0, 1, &vp);
-                pk = VK_NULL_HANDLE; sk = VK_NULL_HANDLE; fk = ~0u; gk = {};
+                pk = VK_NULL_HANDLE; sk = VK_NULL_HANDLE; fk = ~0u; gk = {}; bk = -1;
+                VkDescriptorSet s1 = setPutih;
+                if (perluSalin && (d.pipa.khusus & (KH_DATE0 | KH_DATE1))) { if (!t.setSalin[0]) setBaru(t.setSalin[0], nullptr, t.salin.v, sampler[0]); s1 = t.setSalin[0]; }
+                vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 1, 1, &s1, 0, nullptr);
             }
             const TargetG &t = target[kini];
             VkRect2D g;
@@ -469,7 +505,8 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             if (!p) continue;
             if (p != pk) { pk = p; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p); }
             VkDescriptorSet ds = setPutih;
-            if (dariTarget) { auto &x = target[it]; if (!x.set[d.sampler & 15]) setBaru(x.set[d.sampler & 15], nullptr, x.warna.v, sampler[d.sampler & 15]); ds = x.set[d.sampler & 15]; }
+            if (sendiri) { auto &x = target[it]; const int k = d.sampler & 7; if (!x.setSalin[k]) setBaru(x.setSalin[k], nullptr, x.salin.v, sampler[k]); ds = x.setSalin[k]; }
+            else if (dariTarget) { auto &x = target[it]; if (!x.set[d.sampler & 15]) setBaru(x.set[d.sampler & 15], nullptr, x.warna.v, sampler[d.sampler & 15]); ds = x.set[d.sampler & 15]; }
             else if (d.tekstur)
             {
                 const auto x = tekstur.find(d.tekstur);
@@ -482,13 +519,18 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 }
             }
             if (ds != sk) { sk = ds; vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 0, 1, &ds, 0, nullptr); }
-            if (fk != d.fogcol)
+            if ((d.pipa.campur == CAMPUR_TETAP || d.pipa.campur == CAMPUR_TAMBAH_TETAP || bk < 0) && bk != d.tetap) { bk = d.tetap; const float b = float(bk) / 128.0f, x[4] = {b, b, b, b}; vkCmdSetBlendConstants_(cmd, x); }
+            const bool klem = d.pipa.khusus & KH_KLEM;
+            if (fk != d.fogcol || (klem && std::memcmp(kk, d.klem, sizeof kk)))
             {
                 // Pusat piksel GS ada di koordinat bulat: geser setengah piksel GS agar ubin 2D tetap sejajar di semua skala.
-                const float c[8] = {2.0f / float(t.w), 2.0f / float(t.h), -1.0f + 1.0f / float(t.w), -1.0f + 1.0f / float(t.h),
-                                    float(d.fogcol & 255) / 255.0f, float(d.fogcol >> 8 & 255) / 255.0f, float(d.fogcol >> 16 & 255) / 255.0f, 0};
+                const float tw = float(std::max<uint16_t>(d.texW, 1)), th = float(std::max<uint16_t>(d.texH, 1));
+                std::memcpy(kk, d.klem, sizeof kk);
+                const float c[12] = {2.0f / float(t.w), 2.0f / float(t.h), -1.0f + 1.0f / float(t.w), -1.0f + 1.0f / float(t.h),
+                                    float(d.fogcol & 255) / 255.0f, float(d.fogcol >> 8 & 255) / 255.0f, float(d.fogcol >> 16 & 255) / 255.0f, 0,
+                                    (d.klem[0] + 0.5f) / tw, (d.klem[2] + 0.5f) / th, (d.klem[1] + 0.5f) / tw, (d.klem[3] + 0.5f) / th};
                 fk = d.fogcol;
-                vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32, c);
+                vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 48, c);
             }
             vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
             ++g_gpuHitung.gambar;

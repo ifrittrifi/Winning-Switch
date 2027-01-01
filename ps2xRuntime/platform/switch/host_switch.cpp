@@ -137,6 +137,7 @@ struct Kiriman { std::unique_ptr<GpFrame> f; int baca = -1; std::vector<uint8_t>
 static std::mutex g_kunciF; static std::condition_variable g_adaF, g_selesaiF;
 static std::deque<Kiriman> g_antreF;
 static bool g_bacaSelesai;
+void iopHitung(uint64_t &kerja, uint64_t &tunggu);   // ns, kumulatif
 extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX; extern uint64_t g_lemparEe;
 void gsSinyal(void *, uint32_t, uint64_t);
 void kirimFrame(std::unique_ptr<GpFrame> f)
@@ -378,7 +379,7 @@ static void utama()
     if (s.profil) utasBuat("profil", UTAS_SUARA, profilPutar);
 
     const u64 frek = armGetSystemTickFreq();
-    u64 kirimLog = armGetSystemTick(), status = kirimLog, maju = kirimLog, tahan = 0, tampil = 0, tampilLama = 0, rekamPuncak = 0;
+    u64 kirimLog = armGetSystemTick(), status = kirimLog, maju = kirimLog, tahan = 0, tampil = 0, tampilLama = 0, rekamPuncak = 0, layarTunggu = 0;
     JalurHitung jl{};
     bool lapor = false;
     std::vector<uint64_t> buang;
@@ -396,9 +397,12 @@ static void utama()
                 (unsigned long long)gameVsync(), (tampil - tampilLama) / d, (j.kerjaNs - jl.kerjaNs) / 1e6 / std::max<u64>(1, tampil - tampilLama), (j.tungguNs - jl.tungguNs) / 1e6 / std::max<u64>(1, tampil - tampilLama),
                 rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), (unsigned long long)g_lemparEe, gamePc());
             static u64 tikLama[6];
-            const int urut[4] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA}; double ms[4];
-            for (int i = 0; i < 4; ++i) { const u64 x = utasTik(urut[i]); ms[i] = (x - tikLama[urut[i]]) * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama); tikLama[urut[i]] = x; }
-            fprintf(stderr, "[cpu] ms per vsync: ee=%.1f gs=%.1f iop=%.1f suara=%.2f\n", ms[0], ms[1], ms[2], ms[3]);
+            const int urut[5] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA, UTAS_TAMPIL}; double ms[5];
+            static uint64_t iopLama; uint64_t iopKerja = 0, iopTunggu = 0; iopHitung(iopKerja, iopTunggu);
+            for (int i = 0; i < 5; ++i) { const u64 x = utasTik(urut[i]); ms[i] = (x - tikLama[urut[i]]) * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama); tikLama[urut[i]] = x; }
+            fprintf(stderr, "[cpu] ms per vsync: ee=%.1f gs=%.1f iop=%.1f suara=%.2f tampil=%.1f | menunggu: ee->iop=%.1f layar/gpu=%.1f\n", ms[0], ms[1], ms[2], ms[3], ms[4],
+                (iopTunggu - iopLama) / 1e6 / std::max<u64>(1, tampil - tampilLama), layarTunggu * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama));
+            iopLama = iopTunggu; layarTunggu = 0;
             status = kini; jl = j; tampilLama = tampil; rekamPuncak = 0;
         }
         if (henti)
@@ -435,9 +439,10 @@ static void utama()
         }
         else
         {
-            MesaBo2Frame f; int b;
+            MesaBo2Frame f; int b; const u64 mulaiTunggu = armGetSystemTick();
             while ((b = mesabo2_begin_frame(&vk, &f)) != 0) { fprintf(stderr, "[gpu] begin_frame=%d\n", b); svcSleepThread(5000000); }   // isi frame tidak boleh hilang
             const u64 a = armGetSystemTick();
+            layarTunggu += a - mulaiTunggu;
             if (!gpuRekam(f.cmd, f.frame_slot, k.f.get(), f.image, vk.extent, buang)) mesabo2_clear(&vk, &f, 0, 0, 0, 1);
             rekamPuncak = std::max(rekamPuncak, armGetSystemTick() - a);
             mesabo2_end_frame(&vk, &f);
@@ -456,7 +461,7 @@ int main(int, char **)
     std::set_terminate(galatCpp);
     static Thread t;
     if (R_FAILED(threadCreate(&t, [](void *) { utama(); }, nullptr, nullptr, 8 << 20, 0x2C, 0)) || R_FAILED(threadStart(&t))) fprintf(stderr, "[galat] utas utama\n");
-    else threadWaitForExit(&t);
+    else { g_pegangan[UTAS_TAMPIL] = t.handle; threadWaitForExit(&t); }
     fprintf(stderr, "[selesai]\n");
     logKirim();
     if (g_log) fclose(g_log);

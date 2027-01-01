@@ -15,7 +15,7 @@ namespace
 struct Kerja { int jenis; std::vector<uint8_t> d; uint64_t a = 0, b = 0; };   // 0 VIF1, 1 GIF, 2 vsync, 3 berhenti
 std::mutex kunci; std::condition_variable adaKerja, selesai;
 std::deque<Kerja> antre; std::vector<std::vector<uint8_t>> bekas;
-int vsyncTertunda; bool sibuk, aktif;
+int vsyncTertunda; bool sibuk, aktif, tidur = true; size_t byteAntre;
 PS2Memory *memori; std::function<void(std::unique_ptr<GpFrame>)> penerima;
 thread_local bool diJalur;
 uint64_t ns() { return uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()); }
@@ -26,12 +26,12 @@ void putar()
     std::unique_lock<std::mutex> l(kunci);
     for (;;)
     {
-        adaKerja.wait(l, [] { return !antre.empty(); });
+        if (antre.empty()) { tidur = true; byteAntre = 0; adaKerja.wait(l, [] { return !tidur && !antre.empty(); }); }
         Kerja k = std::move(antre.front());
         antre.pop_front();
         sibuk = true;
         l.unlock();
-        if (k.jenis == 3) { l.lock(); sibuk = false; selesai.notify_all(); return; }
+        if (k.jenis == 3) { l.lock(); sibuk = false; tidur = true; selesai.notify_all(); return; }
         const uint64_t t = ns();
         if (k.jenis == 0) memori->processVIF1Data(k.d.data(), uint32_t(k.d.size()));
         else if (k.jenis == 1) memori->submitGifPacket(GifPathId::Path3, k.d.data(), uint32_t(k.d.size()));
@@ -45,11 +45,15 @@ void putar()
         if (antre.empty() || k.jenis == 2) selesai.notify_all();
     }
 }
+// Membangunkan utas itu mahal: kiriman kecil dikumpulkan dulu. Vsync dan siapa pun yang menunggu selalu membangunkan.
+void bangunkan() { if (tidur && !antre.empty()) { tidur = false; adaKerja.notify_one(); } }
 void masuk(Kerja &&k)
 {
     std::lock_guard<std::mutex> l(kunci);
+    byteAntre += k.d.size();
+    const bool segera = k.jenis >= 2 || byteAntre >= 48u << 10 || antre.size() >= 15;
     antre.push_back(std::move(k));
-    if (!sibuk && antre.size() == 1) adaKerja.notify_one();
+    if (segera) bangunkan();
 }
 }
 void jalurMulai(PS2Memory &m, std::function<void(std::unique_ptr<GpFrame>)> t)
@@ -91,6 +95,7 @@ void jalurTunggu()
     if (!jalurAktif()) return;
     std::unique_lock<std::mutex> l(kunci);
     const uint64_t t = ns();
+    bangunkan();
     selesai.wait(l, [] { return antre.empty() && !sibuk; });
     g_jalurHitung.tungguNs += ns() - t;
 }
