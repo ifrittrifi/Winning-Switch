@@ -1,4 +1,5 @@
 #include "config.h"
+#include "cheat.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -10,16 +11,19 @@ Setelan muatSetelan(const char *berkas)
     if (std::FILE *f = std::fopen(berkas, "r"))
     {
         char b[256], k[64], v[64];
+        bool adaCheat = false;
         while (std::fgets(b, sizeof b, f))
         {
             if (char *p = std::strchr(b, '#')) *p = 0;
             if (std::sscanf(b, " %63[a-z_] = %63s", k, v) != 2) continue;
-            if (!std::strcmp(k, "resolution")) s.resolusi = std::clamp(std::atoi(v), 0, 4);
+            if (cheatSetel(k, v)) adaCheat = true;
+            else if (!std::strcmp(k, "resolution")) s.resolusi = std::clamp(std::atoi(v), 0, 4);
             else if (!std::strcmp(k, "widescreen")) s.lebar = ya(v);
             else if (!std::strcmp(k, "fps_counter")) s.fps = ya(v);
             else if (!std::strcmp(k, "profil")) s.profil = ya(v);
         }
         std::fclose(f);
+        if (!adaCheat && (f = std::fopen(berkas, "a"))) { std::fputs(cheatBawaan(), f); std::fclose(f); }   // config.ini versi lama
     }
     else if ((f = std::fopen(berkas, "w")))
     {
@@ -28,8 +32,10 @@ Setelan muatSetelan(const char *berkas)
                    "# true = 16:9 tanpa melar (lapangan terlihat lebih lebar), false = 4:3 asli\nwidescreen = true\n"
                    "# penghitung di kiri atas: 60 = kecepatan penuh\nfps_counter = true\n"
                    "\n[lain]\n# hanya untuk mencari bagian yang berat; membuat game lebih lambat\nprofil = false\n", f);
+        std::fputs(cheatBawaan(), f);
         std::fclose(f);
     }
     std::fprintf(stderr, "[config] resolution=%d widescreen=%d fps_counter=%d profil=%d\n", s.resolusi, s.lebar, s.fps, s.profil);
+    std::fprintf(stderr, "[cheat] wen=%d uang=%d ganti=%d stamina=%g buka=%d\n", g_cheat.wenPoint, g_cheat.uangMasterLeague, g_cheat.gantiTanpaBatas, g_cheat.regenStamina, g_cheat.bukaSemua);
     return s;
 }

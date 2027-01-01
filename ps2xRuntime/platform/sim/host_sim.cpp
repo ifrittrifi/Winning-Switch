@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include "ps2_runtime.h"
 #include "overlay.h"
+#include "cheat.h"
 #include "runtime/ee_scheduler.h"
 #include <cstdio>
 #include <cstdlib>
@@ -130,6 +131,7 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         const bool dua = (g.pmode & 3) == 2;
         gpuSimVsync(dua ? g.dispfb2 : g.dispfb1, dua ? g.display2 : g.display1);
     }
+    cheatVsync(rt.memory().getRDRAM());
     static auto t0 = std::chrono::steady_clock::now(); static uint64_t tik0 = 0;
     if (tik - tik0 >= 600) { auto n = std::chrono::steady_clock::now(); double d = std::chrono::duration<double>(n - t0).count();
         std::printf("[laju] tik=%llu %.1f vsync/detik\n", (unsigned long long)tik, (tik - tik0) / d); std::fflush(stdout); t0 = n; tik0 = tik; }
@@ -163,6 +165,7 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         else if (k == "vujumlah") { extern uint64_t g_vuJumlah[3]; std::printf("rek=%llu lanjut=%llu tolak=%llu\n", (unsigned long long)g_vuJumlah[0], (unsigned long long)g_vuJumlah[1], (unsigned long long)g_vuJumlah[2]); }
         else if (k == "survei") { surveiTulis((std::string(a) + ".txt").c_str()); surveiTrxTulis((std::string(a) + "_trx.txt").c_str()); }
         else if (k == "ipmulai") ipMulai();
+        else if (k == "cheat") { char v[64] = {}; std::sscanf(s, "%*s %*s %63s", v); if (!cheatSetel(a, v)) std::puts("cheat?"); }
         else if (k == "profip") ipSelesai();
         else if (k == "potretgpu") gpuSimPotret(a);
         else if (k == "gpu") gpuSimStatus();

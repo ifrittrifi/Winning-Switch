@@ -43,3 +43,8 @@ const char *overlayNama(uint32_t pc)
         if (g_aktif[i] && pc >= g_modul[i]->awal && pc < g_modul[i]->akhir) return g_modul[i]->nama;
     return "?";
 }
+bool overlayAda(const char *nama)
+{
+    for (unsigned i = 1; i < g_jumlahModul; ++i) if (g_aktif[i] && !std::strcmp(g_modul[i]->nama, nama)) return true;
+    return false;
+}

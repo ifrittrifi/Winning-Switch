@@ -33,6 +33,19 @@ Posisi tombol sama dengan DualShock 2: A = ○ (pilih), B = ✕ (batal), X = △
 - `fps_counter`: 60 = kecepatan penuh.
 - `profil`: mencatat bagian yang berat ke log; membuat game lebih lambat.
 
+## Cheat
+
+Diatur di `config.ini` bagian `[cheat]`, semuanya mati (`false`) secara bawaan. Ubah lalu buka ulang game.
+
+- `wen_point`: 1 - 9999999. WEN Point selalu sebesar nominal ini, jadi tidak berkurang saat belanja.
+- `master_league_money`: 1 - 999999. Uang klub Anda di Master League selalu sebesar nominal ini.
+- `unlimited_substitution`: `true` / `false`. Jatah ganti pemain kembali penuh setiap pergantian selesai, dan pemain yang
+  sudah keluar boleh masuk lagi. Dalam satu kesempatan tetap paling banyak sebesar setelan pertandingan (misalnya 3).
+- `regen_stamina`: 1 - 100. Persen dari stamina maksimum yang diisi tiap 1 detik; `10` = 10%. Berhenti saat jeda.
+- `unlock_everything`: `true` / `false`. Semua isi WE-SHOP terbuka; menjadi permanen bila data opsi disimpan.
+
+Cheat pertandingan hanya berlaku untuk tim yang Anda kendalikan, bukan tim COM.
+
 ## Susunan
 
 | Berkas | Guna |

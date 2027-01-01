@@ -4,6 +4,7 @@
 #include "ps2_runtime.h"
 #include "overlay.h"
 #include "citra.h"
+#include "cheat.h"
 #include "jalur_gs.h"
 #include "gpu/gs_rekam.h"
 #include <atomic>
@@ -52,6 +53,7 @@ uint64_t gameVsync() { return g_vsync; }
 extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
 {
     g_vsync = tik;
+    cheatVsync(rt.memory().getRDRAM());
     auto &g = rt.memory().gs();
     const bool dua = (g.pmode & 3) == 2;
     jalurVsync(dua ? g.dispfb2 : g.dispfb1, dua ? g.display2 : g.display1);   // menunggu bila EE sudah terlalu jauh di depan
