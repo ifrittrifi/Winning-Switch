@@ -18,7 +18,7 @@
     X(vkAllocateDescriptorSets) X(vkFreeDescriptorSets) X(vkUpdateDescriptorSets) X(vkCreateSampler) X(vkCmdPipelineBarrier) \
     X(vkCmdCopyBufferToImage) X(vkCmdCopyImageToBuffer) X(vkCmdBeginRenderPass) X(vkCmdEndRenderPass) X(vkCmdBindPipeline) X(vkCmdBindDescriptorSets) \
     X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdDrawIndexed) \
-    X(vkCmdBlitImage) X(vkCmdCopyImage) X(vkCmdSetBlendConstants) X(vkCmdClearColorImage) X(vkCmdClearDepthStencilImage) X(vkCmdPushConstants) \
+    X(vkCmdBlitImage) X(vkCmdCopyImage) X(vkCmdSetBlendConstants) X(vkCmdClearColorImage) X(vkCmdClearAttachments) X(vkCmdPushConstants) \
     X(vkCreatePipelineCache) X(vkGetPipelineCacheData)
 
 GpuHitung g_gpuHitung;
@@ -139,7 +139,7 @@ bool tumbuh(Penyangga &b, VkDeviceSize perlu, VkBufferUsageFlags guna, bool cach
 }
 
 // ---- sumber daya ----
-VkRenderPass pass; VkDescriptorSetLayout tataSet; VkPipelineLayout tata; VkShaderModule modV, modF; VkPipelineCache cachePipa;
+VkRenderPass pass, passBersih; VkDescriptorSetLayout tataSet; VkPipelineLayout tata; VkShaderModule modV, modF; VkPipelineCache cachePipa;
 VkSampler sampler[16];
 struct Hash { size_t operator()(const GpKunciPipa &k) const { uint64_t a = 0, b = 0; std::memcpy(&a, &k, 8); std::memcpy(&b, reinterpret_cast<const char *>(&k) + 8, 8); a ^= (b + (uint64_t(k.texLW) << 8 | k.texLH)) * 0x9E3779B97F4A7C15ull; a *= 0xFF51AFD7ED558CCDull; return size_t(a ^ a >> 32); } };
 std::unordered_map<GpKunciPipa, VkPipeline, Hash> pipa; std::mutex kunciPipa; bool adaBaru;
@@ -254,19 +254,18 @@ bool pastikanTarget(const GpTarget &t, size_t i, VkCommandBuffer cmd)
     TargetG n{}; n.fbp = t.fbp; n.w = t.w; n.h = t.h;
     const uint32_t S = uint32_t(opsi.skala);
     if (!buatGambar(n.warna, n.w * S, n.h * S, 1, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
-    if (!buatGambar(n.dalam, n.w * S, n.h * S, 1, VK_FORMAT_D32_SFLOAT, VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_DEPTH_BIT)) return false;
+    if (!buatGambar(n.dalam, n.w * S, n.h * S, 1, VK_FORMAT_D32_SFLOAT, VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, VK_IMAGE_ASPECT_DEPTH_BIT)) return false;
     const VkImageView v[2] = {n.warna.v, n.dalam.v};
     VkFramebufferCreateInfo fi{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
     fi.renderPass = pass; fi.attachmentCount = 2; fi.pAttachments = v; fi.width = n.w * S; fi.height = n.h * S; fi.layers = 1;
     OK(vkCreateFramebuffer_(alat.device, &fi, nullptr, &n.fb));
-    halang(cmd, n.warna.g, VK_IMAGE_LAYOUT_UNDEFINED, L_DST, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
-    halang(cmd, n.dalam.g, VK_IMAGE_LAYOUT_UNDEFINED, L_DST, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, VK_IMAGE_ASPECT_DEPTH_BIT);
-    const VkClearColorValue c{}; const VkClearDepthStencilValue z{0, 0};
-    const VkImageSubresourceRange rc{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1}, rz{VK_IMAGE_ASPECT_DEPTH_BIT, 0, 1, 0, 1};
-    vkCmdClearColorImage_(cmd, n.warna.g, L_DST, &c, 1, &rc);
-    vkCmdClearDepthStencilImage_(cmd, n.dalam.g, L_DST, &z, 1, &rz);
-    halang(cmd, n.warna.g, L_DST, L_COLOR, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
-    halang(cmd, n.dalam.g, L_DST, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT, VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT, VK_IMAGE_ASPECT_DEPTH_BIT);
+    // Isi awal lewat render pass yang membersihkan: memori kedalaman tidak boleh menjadi tujuan transfer, sebab NVK lalu mematikan
+    // ZCULL (penolakan piksel tertutup oleh perangkat keras).
+    VkClearValue cv[2]{};
+    VkRenderPassBeginInfo bi{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
+    bi.renderPass = passBersih; bi.framebuffer = n.fb; bi.renderArea.extent = {n.w * S, n.h * S}; bi.clearValueCount = 2; bi.pClearValues = cv;
+    vkCmdBeginRenderPass_(cmd, &bi, VK_SUBPASS_CONTENTS_INLINE);
+    vkCmdEndRenderPass_(cmd);
     target.push_back(n);
     return true;
 }
@@ -370,6 +369,8 @@ bool gpuMulai(const GpuAlat &a, const GpuOpsi &o)
     const VkSubpassDependency dp[2] = {{VK_SUBPASS_EXTERNAL, 0, pl, pl, pa, pa, 0}, {0, VK_SUBPASS_EXTERNAL, pl, pl, pa, pa, 0}};
     VkRenderPassCreateInfo rp{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO}; rp.attachmentCount = 2; rp.pAttachments = at; rp.subpassCount = 1; rp.pSubpasses = &sp; rp.dependencyCount = 2; rp.pDependencies = dp;
     OK(vkCreateRenderPass_(a.device, &rp, nullptr, &pass));
+    for (auto &x : at) { x.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR; x.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED; }
+    OK(vkCreateRenderPass_(a.device, &rp, nullptr, &passBersih));
     VkDescriptorSetLayoutBinding lb{0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
     VkDescriptorSetLayoutCreateInfo dl{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; dl.bindingCount = 1; dl.pBindings = &lb;
     OK(vkCreateDescriptorSetLayout_(a.device, &dl, nullptr, &tataSet));
@@ -429,6 +430,35 @@ void gpuSimpanCache()
     const std::string t = std::string(opsi.cache) + ".tmp";
     if (FILE *f = std::fopen(t.c_str(), "wb")) { const bool ok = std::fwrite(d.data(), 1, d.size(), f) == d.size(); std::fclose(f); if (ok) { std::remove(opsi.cache); std::rename(t.c_str(), opsi.cache); } }
 }
+// Gambar polos yang menutup satu kotak penuh tanpa uji dan tanpa campuran = pembersih layar. Dikerjakan perangkat keras sebagai
+// clear, yang jauh lebih murah daripada menggambar piksel dan memberi ZCULL isi awal.
+bool pembersih(const GpFrame &f, const GpGambar &d, float (&k)[4])
+{
+    const GpKunciPipa &p = d.pipa;
+    if (d.tekstur || p.tme || p.campur != CAMPUR_MATI || p.zUji > Z_SELALU || p.alfaTulis != TULIS_SEMUA || p.atst > 1 || p.kabut || (p.khusus & ~(KH_FBA | KH_ALFA16)) || d.jumlah > 384 || d.jumlah % 6) return false;
+    const GpVertex &a = f.titik[f.indeks[d.awal]];
+    k[0] = k[1] = 1e9f; k[2] = k[3] = -1e9f;
+    float luas = 0;
+    for (uint32_t i = d.awal; i < d.awal + d.jumlah; i += 6)
+    {
+        float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f, l = 0;
+        for (uint32_t j = i; j < i + 6; ++j)
+        {
+            const GpVertex &v = f.titik[f.indeks[j]];
+            if (v.z != a.z || std::memcmp(v.rgba, a.rgba, 4)) return false;
+            x0 = std::min(x0, v.x); y0 = std::min(y0, v.y); x1 = std::max(x1, v.x); y1 = std::max(y1, v.y);
+        }
+        for (uint32_t j = i; j < i + 6; j += 3)
+        {
+            const GpVertex &p0 = f.titik[f.indeks[j]], &p1 = f.titik[f.indeks[j + 1]], &p2 = f.titik[f.indeks[j + 2]];
+            l += std::fabs((p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y)) * 0.5f;
+        }
+        if (std::fabs(l - (x1 - x0) * (y1 - y0)) > 0.01f || y1 - y0 < 1) return false;
+        if (i != d.awal && (y0 != k[1] || y1 != k[3] || x0 != k[2])) return false;   // pita bersebelahan dari kiri ke kanan
+        k[0] = std::min(k[0], x0); k[1] = y0; k[2] = x1; k[3] = y1; luas += l;
+    }
+    return luas > 512.0f * 400.0f;
+}
 bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage layar, VkExtent2D ukuran, std::vector<uint64_t> &dibuang)
 {
     if (!siap) return false;
@@ -471,9 +501,26 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 {
                     auto &x = target[d.target];
                     float a = float(x.w), b = float(x.h), c = 0, e = 0;
-                    if (sendiri) { a = b = 0; c = float(x.w); e = float(x.h); }
+                    if (sendiri)   // hanya bagian yang benar-benar dibaca yang disalin
+                    {
+                        const float tw = float(1u << d.pipa.texLW), th = float(1u << d.pipa.texLH);
+                        bool tahu = (d.pipa.khusus & KH_KLEM) != 0;
+                        for (uint32_t i = d.awal; tahu && i < d.awal + d.jumlah; ++i)
+                        {
+                            const GpVertex &v = f->titik[f->indeks[i]];
+                            if (!(v.q > 0)) { tahu = false; break; }
+                            const float u = v.s / v.q * tw, w = v.t / v.q * th;
+                            a = std::min(a, u); b = std::min(b, w); c = std::max(c, u); e = std::max(e, w);
+                        }
+                        if (tahu) { a = std::min(a, float(d.pipa.klemU)) - 2; b = std::min(b, float(d.pipa.klemV)) - 2; c = std::min(c, float(d.pipa.klemU)) + 2; e = std::min(e, float(d.pipa.klemV)) + 2; }
+                        else { a = b = 0; c = float(x.w); e = float(x.h); }
+                        a = std::max(a, 0.0f); b = std::max(b, 0.0f); c = std::min(c, float(x.w)); e = std::min(e, float(x.h));
+                    }
                     else for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f->titik[f->indeks[i]]; a = std::min(a, v.x); b = std::min(b, v.y); c = std::max(c, v.x); e = std::max(e, v.y); }
-                    a = std::max({a - 1, float(d.x0), 0.0f}); b = std::max({b - 1, float(d.y0), 0.0f}); c = std::min({c + 2, float(d.x1), float(x.w)}); e = std::min({e + 2, float(d.y1), float(x.h)});
+                    if (!sendiri || (d.pipa.khusus & (KH_DATE0 | KH_DATE1)))
+                    {
+                        a = std::max({a - 1, float(d.x0), 0.0f}); b = std::max({b - 1, float(d.y0), 0.0f}); c = std::min({c + 2, float(d.x1), float(x.w)}); e = std::min({e + 2, float(d.y1), float(x.h)});
+                    }
                     kini = -1;
                     if (c <= a || e <= b) continue;
                     const VkRect2D r{{int32_t(a) * opsi.skala, int32_t(b) * opsi.skala}, {uint32_t(int32_t(c) - int32_t(a)) * uint32_t(opsi.skala), uint32_t(int32_t(e) - int32_t(b)) * uint32_t(opsi.skala)}};
@@ -501,6 +548,26 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             if (gx <= uint32_t(g.offset.x) || gy <= uint32_t(g.offset.y)) continue;
             g.extent = {gx - uint32_t(g.offset.x), gy - uint32_t(g.offset.y)};
             if (std::memcmp(&g, &gk, sizeof g)) { gk = g; vkCmdSetScissor_(cmd, 0, 1, &g); }
+            if (float k[4]; pembersih(*f, d, k))
+            {
+                const float s2 = float(opsi.skala);
+                auto tepi = [&](float v) { return v <= 0.5f ? 0 : int32_t(std::lround((v + 0.5f) * s2)); };
+                const int32_t x0 = std::max(tepi(k[0]), g.offset.x), y0 = std::max(tepi(k[1]), g.offset.y);
+                const int32_t x1 = std::min(tepi(k[2]), g.offset.x + int32_t(g.extent.width)), y1 = std::min(tepi(k[3]), g.offset.y + int32_t(g.extent.height));
+                if (x1 <= x0 || y1 <= y0) continue;
+                const GpVertex &v = f->titik[f->indeks[d.awal]];
+                float alfa = std::min(float(v.rgba[3]) / 128.0f, 1.0f);
+                if (d.pipa.khusus & KH_ALFA16) alfa = alfa > 0.998f ? 1.0f : 0.0f;
+                if (d.pipa.khusus & KH_FBA) alfa = 1.0f;
+                VkClearAttachment ca[2]{};
+                ca[0].aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+                ca[0].clearValue.color = {{float(v.rgba[0]) / 255.0f, float(v.rgba[1]) / 255.0f, float(v.rgba[2]) / 255.0f, alfa}};
+                ca[1].aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT; ca[1].clearValue.depthStencil = {v.z, 0};
+                const VkClearRect cr{{{x0, y0}, {uint32_t(x1 - x0), uint32_t(y1 - y0)}}, 0, 1};
+                vkCmdClearAttachments_(cmd, d.pipa.zTulis ? 2 : 1, ca, 1, &cr);
+                ++g_gpuHitung.gambar;
+                continue;
+            }
             const VkPipeline p = cariPipa(d.pipa);
             if (!p) continue;
             if (p != pk) { pk = p; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p); }

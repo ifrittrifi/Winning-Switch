@@ -79,3 +79,14 @@ REGION_CLAMP, dan target yang membaca dirinya sendiri didukung. Dicocokkan denga
   dan dipersempit. Foto selebar layar sekarang selalu penuh.
 - **Belum selesai**: `[memori] baca/tulis ... di 0x447E9A..` dan `0x106200..` sekitar gol pertama. Tidak muncul di simulasi Italia lawan
   Chelsea (Winter + Rain) selama lebih dari 300.000 vsync. Pesannya kini memuat `pc`, `ra`, dan alamat kode pemanggil.
+
+## GPU saat selebrasi
+
+[T] Log kedua dd6b8a3: 47,9 fps pada selebrasi dengan ee=11,2 dan gs=6,4 ms, tetapi menunggu layar/gpu 19 ms. Jadi GPU yang menahan.
+Adegan kabur menggambar sekitar 23 kali luas layar per frame (adegan penonton 8). Yang diubah:
+
+- Memori kedalaman tidak lagi memakai TRANSFER_DST, supaya NVK bisa mengaktifkan ZCULL (log: `ZCULL: NO plane ... TRANSFER_DST?`).
+- Gambar polos pembersih layar menjadi clear perangkat keras (`vkCmdClearAttachments`).
+- Salinan target untuk efek kabur hanya sebesar bagian yang dibaca.
+
+[S] Gambar sama, kecuali kolom dan baris pertama pada adegan kabur yang tidak lagi kemasukan garis hitam. Kecepatan di Switch belum ada.
