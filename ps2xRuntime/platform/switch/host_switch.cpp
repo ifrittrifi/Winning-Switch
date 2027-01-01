@@ -1,6 +1,6 @@
 // World Soccer Winning Eleven 10 untuk Switch: utas, layar (MesaBO2/Vulkan), suara, pad, dan log.
 // Inti 0: layar. Inti 1: CPU PS2. Inti 2: VU1 + daftar gambar + suara.
-// Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/WinningEleven10/WinningEleven10.log
+// Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/Winning-Switch/Winning-Switch.log
 #include <mesabo2/mesabo2.h>
 #include <switch.h>
 #include <sys/iosupport.h>
@@ -24,7 +24,7 @@
 #include "jembatan.h"
 #include "config.h"
 
-#define FOLDER "/switch/WinningEleven10"
+#define FOLDER "/switch/Winning-Switch"
 #ifndef WE_VERSI
 #define WE_VERSI lokal
 #endif
@@ -60,7 +60,7 @@ static ssize_t logTulis(struct _reent *, void *, const char *p, size_t n)
 }
 static void logMulai()
 {
-    g_log = fopen(FOLDER "/WinningEleven10.log", "w");
+    g_log = fopen(FOLDER "/Winning-Switch.log", "w");
     static devoptab_t d{};
     d.name = "log"; d.write_r = logTulis;
     devoptab_list[STD_OUT] = devoptab_list[STD_ERR] = &d;
@@ -68,7 +68,7 @@ static void logMulai()
     setvbuf(stderr, nullptr, _IOLBF, 0);
 }
 
-// ---------- alamat kode: ditulis sebagai jarak dari hostBasis agar cocok dengan WinningEleven10.map.gz ----------
+// ---------- alamat kode: ditulis sebagai jarak dari hostBasis agar cocok dengan Winning-Switch.map.gz ----------
 extern "C" void hostBasis() {}
 static u64 g_kodeAwal, g_kodeAkhir;
 static void cariKode()
@@ -321,20 +321,20 @@ static void utama()
     const bool dock = appletGetOperationMode() == AppletOperationMode_Console;
     fprintf(stderr, "[mulai] memori=%llu MB dock=%d kode=%llu MB\n", (unsigned long long)ram >> 20, dock, (unsigned long long)(g_kodeAkhir - g_kodeAwal) >> 20);
     if (ram < (1400ull << 20))
-        return pesanLayar("Memori tidak cukup: aplikasi ini dibuka lewat Album.\nTahan R saat membuka sebuah game (bukan Album), lalu pilih Winning Eleven 10.");
+        return pesanLayar("Memori tidak cukup: aplikasi ini dibuka lewat Album.\nTahan R saat membuka sebuah game (bukan Album), lalu pilih World Soccer Winning Eleven 10.");
     const std::string iso = cariIso();
-    if (iso.empty()) return pesanLayar("Berkas ISO tidak ditemukan.\nTaruh ISO game (SLPM-66374) di folder /switch/WinningEleven10/ pada kartu SD.");
+    if (iso.empty()) return pesanLayar("Berkas ISO tidak ditemukan.\nTaruh ISO game (SLPM-66374) di folder /switch/Winning-Switch/ pada kartu SD.");
     fprintf(stderr, "[mulai] iso=%s\n", iso.c_str());
 
     MesaBo2Config cfg{};
-    cfg.app_name = "WinningEleven10";
+    cfg.app_name = "Winning-Switch";
     cfg.width = dock ? 1920 : 1280; cfg.height = dock ? 1080 : 720;
     cfg.fps_counter = s.fps;
     MesaBo2Context vk{};
     const int err = mesabo2_init(&cfg, &vk);
     fprintf(stderr, "[gpu] mesabo2_init=%d gpu=%s\n", err, err ? "-" : vk.gpu_name);
     logKirim();
-    if (err) return pesanLayar("Vulkan gagal disiapkan. Lihat WinningEleven10.log.");
+    if (err) return pesanLayar("Vulkan gagal disiapkan. Lihat Winning-Switch.log.");
     GpuOpsi o;
     o.skala = s.resolusi ? s.resolusi : dock ? 3 : 2;
     o.rasio169 = s.lebar;

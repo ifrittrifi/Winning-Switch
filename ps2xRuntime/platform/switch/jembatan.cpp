@@ -73,7 +73,7 @@ bool gameSiap(const char *folder, const char *iso, char *pesan, int n)
     PS2Runtime::configureIoPathsFromElf(elf);
     auto pasang = [&] { auto p = PS2Runtime::getIoPaths(); p.cdImage = iso; p.mcRoot = mc; PS2Runtime::setIoPaths(p); };
     pasang();
-    if (!rt.initialize("WinningEleven10")) { std::snprintf(pesan, n, "Runtime gagal disiapkan."); return false; }
+    if (!rt.initialize("Winning-Switch")) { std::snprintf(pesan, n, "Runtime gagal disiapkan."); return false; }
     overlayMulai();
     if (!rt.loadELF(elf)) { std::snprintf(pesan, n, "ELF gagal dimuat: %s", elf.c_str()); return false; }
     pasang();

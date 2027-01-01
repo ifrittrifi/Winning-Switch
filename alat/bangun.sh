@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Dijalankan di image devkitpro/devkita64.
 #   bangun.sh kompilasi : runtime (lebih dulu, cepat gagal) lalu kode game, jadi objek
-#   bangun.sh tautkan   : objek + MesaBO2 -> WinningEleven10.nro dan .map.gz
+#   bangun.sh tautkan   : objek + MesaBO2 -> Winning-Switch.nro dan .map.gz
 # Lingkungan: REPO, MB (MesaBO2-Switch), MESA_SDK, S2N (sse2neon), OUT, CACHE; PAKAI_CACHE=1 memakai objek lama bila
 # sumber, header, setelan, dan kompilernya sama.
 set -euo pipefail
@@ -10,7 +10,7 @@ export DEVKITPRO=${DEVKITPRO:-/opt/devkitpro}
 DKA=$DEVKITPRO/devkitA64
 GCC=$DKA/bin/aarch64-none-elf-gcc; GXX=$DKA/bin/aarch64-none-elf-g++; NM=$DKA/bin/aarch64-none-elf-nm
 O=$OUT/obj; mkdir -p "$O" "$OUT/log"
-NAMA=WinningEleven10
+NAMA=Winning-Switch
 RT=$REPO/ps2xRuntime; SW=$RT/platform/switch
 
 case "${1:?kompilasi|tautkan}" in

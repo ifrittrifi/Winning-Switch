@@ -12,13 +12,13 @@ Status: dua pertandingan penuh selesai di simulasi PC. **NRO belum diuji di Swit
 1. Ubah CHD menjadi ISO: `chdman extractdvd -i game.chd -o we10.iso`
 2. Salin ke kartu SD:
    ```
-   sdmc:/switch/WinningEleven10/WinningEleven10.nro
-   sdmc:/switch/WinningEleven10/we10.iso      (nama bebas, asal .iso)
+   sdmc:/switch/Winning-Switch/Winning-Switch.nro
+   sdmc:/switch/Winning-Switch/we10.iso      (nama bebas, asal .iso)
    ```
-3. Tahan R saat membuka sebuah game, lalu pilih Winning Eleven 10. Lewat Album memorinya tidak cukup.
+3. Tahan R saat membuka sebuah game, lalu pilih World Soccer Winning Eleven 10. Lewat Album memorinya tidak cukup.
 
 Folder `disc/` (salinan berkas kecil), `memcard/` (simpanan), `pipa.bin` (shader), `config.ini`, dan
-`WinningEleven10.log` dibuat otomatis. Simpanan ada di `memcard/`; jangan dihapus.
+`Winning-Switch.log` dibuat otomatis. Simpanan ada di `memcard/`; jangan dihapus.
 
 ## Kontrol
 
@@ -58,4 +58,4 @@ Cheat pertandingan hanya berlaku untuk tim yang Anda kendalikan, bukan tim COM.
 | `ps2xIOP/` | prosesor IOP (suara, disc, kartu memori) |
 | `catatan/` | catatan teknis dan hasil pengujian |
 
-Workflow (manual): `full-build` dari nol, `no-cache-build` hanya berkas yang berubah. Hasilnya artefak `WinningEleven10`.
+Workflow (manual): `full-build` dari nol, `no-cache-build` hanya berkas yang berubah. Hasilnya artefak `Winning-Switch`.

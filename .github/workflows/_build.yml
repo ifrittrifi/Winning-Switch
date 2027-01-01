@@ -1,7 +1,7 @@
 # Job bersama untuk full-build.yml dan no-cache-build.yml (tidak dijalankan sendiri).
 #  cache=false: semua dikompilasi dari nol, lalu objeknya disimpan.
 #  cache=true : hanya berkas yang berubah dikompilasi ulang.
-# Hasil: WinningEleven10.nro + WinningEleven10.map.gz
+# Hasil: Winning-Switch.nro + Winning-Switch.map.gz
 name: _build
 on:
   workflow_call:
@@ -74,9 +74,9 @@ jobs:
             devkitpro/devkita64:latest bash -c 'dkp-pacman -S --needed --noconfirm switch-zlib switch-libexpat >/dev/null && bash /src/repo/alat/bangun.sh tautkan'
       - uses: actions/upload-artifact@v4
         with:
-          name: WinningEleven10
+          name: Winning-Switch
           path: |
-            ${{ runner.temp }}/out/WinningEleven10.nro
-            ${{ runner.temp }}/out/WinningEleven10.map.gz
+            ${{ runner.temp }}/out/Winning-Switch.nro
+            ${{ runner.temp }}/out/Winning-Switch.map.gz
           if-no-files-found: error
           retention-days: 14
