@@ -246,6 +246,7 @@ for k in E:
         t,pk=HASIL[k,f]; pakai.update(pk)
         t=t.replace('(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime)','(uint8_t* PS2_RESTRICT rdram, R5900Context* PS2_RESTRICT ctx, PS2Runtime* runtime)')
         al=int(f[:-4].rsplit('_0x',1)[1],16)
+        t=re.sub(r'^runtime->handleSyscall\(([^;]*)\);',r'if (__builtin_expect(runtime->handleSyscall(\1), 0)) return;',t,flags=re.M)
         for m_,a_,daftar in TAMBAL:
             if (m_,a_)!=(k,al): continue
             for lama,baru_ in daftar:

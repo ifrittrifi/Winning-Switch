@@ -5,7 +5,8 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status: dua pertandingan penuh selesai di simulasi PC. **NRO belum diuji di Switch.**
+Status: dua pertandingan penuh selesai di simulasi PC. Di Switch: NRO terbuka dan game
+mulai boot [T], tetapi layar game belum pernah tercapai; kecepatannya belum diketahui.
 
 ## Memasang
 

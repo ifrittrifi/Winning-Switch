@@ -129,7 +129,7 @@ struct Kiriman { std::unique_ptr<GpFrame> f; int baca = -1; std::vector<uint8_t>
 static std::mutex g_kunciF; static std::condition_variable g_adaF, g_selesaiF;
 static std::deque<Kiriman> g_antreF;
 static bool g_bacaSelesai;
-extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX;
+extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX; extern uint64_t g_lemparEe;
 void gsSinyal(void *, uint32_t, uint64_t);
 void kirimFrame(std::unique_ptr<GpFrame> f)
 {
@@ -381,9 +381,9 @@ static void utama()
         if (kini - status > 10 * frek)
         {
             const double d = double(kini - status) / frek; const JalurHitung j = g_jalurHitung; const auto &h = rekam.hitung;
-            fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu\n",
+            fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu lempar=%llu pcGame=0x%X\n",
                 (unsigned long long)gameVsync(), (tampil - tampilLama) / d, (j.kerjaNs - jl.kerjaNs) / 1e6 / std::max<u64>(1, tampil - tampilLama), (j.tungguNs - jl.tungguNs) / 1e6 / std::max<u64>(1, tampil - tampilLama),
-                rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus());
+                rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), (unsigned long long)g_lemparEe, gamePc());
             status = kini; jl = j; tampilLama = tampil; rekamPuncak = 0;
         }
         if (henti)

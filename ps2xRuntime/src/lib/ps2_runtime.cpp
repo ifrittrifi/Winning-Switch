@@ -1531,7 +1531,8 @@ void PS2Runtime::handleSyscall(uint8_t *rdram, R5900Context *ctx)
     handleSyscall(rdram, ctx, 0);
 }
 
-void PS2Runtime::handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encodedSyscallId)
+extern bool g_pindahLembut, g_pindahUtas;
+bool PS2Runtime::handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encodedSyscallId)
 {
     if (ctx->in_delay_slot)
     {
@@ -1550,13 +1551,17 @@ void PS2Runtime::handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encod
     simJejakSyscall(*this, syscallId, getRegU32(ctx, 31), getRegU32(ctx, 4));
 #endif
 
+    g_pindahUtas = false;
+    g_pindahLembut = true;
+    struct Tutup { ~Tutup() { g_pindahLembut = false; } } tutup;
     if (ps2_syscalls::dispatchNumericSyscall(syscallId, rdram, ctx, this))
     {
-        return;
+        return g_pindahUtas;
     }
 
     // God help you
     ps2_syscalls::TODO(rdram, ctx, this, encodedSyscallId);
+    return g_pindahUtas;
 }
 
 void PS2Runtime::handleBreak(uint8_t *rdram, R5900Context *ctx)

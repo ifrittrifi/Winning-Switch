@@ -349,7 +349,7 @@ public:
 
 public:
     void handleSyscall(uint8_t *rdram, R5900Context *ctx);
-    void handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encodedSyscallId);
+    bool handleSyscall(uint8_t *rdram, R5900Context *ctx, uint32_t encodedSyscallId);   // true = utas berpindah, pemanggil harus kembali
     void handleBreak(uint8_t *rdram, R5900Context *ctx);
 
     void handleTrap(uint8_t *rdram, R5900Context *ctx);

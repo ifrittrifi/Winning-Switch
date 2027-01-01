@@ -155,7 +155,7 @@ WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
 WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 16));
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967249));
 ctx->pc = 0x106354u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_106354:
 SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
 {
@@ -1191,7 +1191,7 @@ SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 8), 544));
 SET_GPR_U64(ctx, 28, GPR_U64(ctx, 4) | GPR_U64(ctx, 0));
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 60));
 ctx->pc = 0x1001CCu;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1001cc:
 SET_GPR_U64(ctx, 29, GPR_U64(ctx, 2) | GPR_U64(ctx, 0));
 SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)473 << 16));
@@ -1200,7 +1200,7 @@ SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294957056));
 SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 12288));
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 61));
 ctx->pc = 0x1001E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1001e8:
 SET_GPR_U32(ctx, 31, 0x1001F0u);
 PS2_PANGGIL(0x10F6D8u, sub_0010F6D8_0x10f6d8, 0x1001F0u);
@@ -1234,7 +1234,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
 ctx->pc = 0x100228u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_100228:
 ctx->pc = 0x100230u;
 }
@@ -1457,7 +1457,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 128));
 ctx->pc = 0x100520u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_100520:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6480,7 +6480,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
 ctx->pc = 0x104F68u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104f68:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6489,7 +6489,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
 ctx->pc = 0x104F78u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104f78:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6506,7 +6506,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
 ctx->pc = 0x104F88u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104f88:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6515,7 +6515,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
 ctx->pc = 0x104F98u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104f98:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6531,7 +6531,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
 ctx->pc = 0x104FA8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104fa8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6552,7 +6552,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 7));
 ctx->pc = 0x104FB8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104fb8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6561,7 +6561,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
 ctx->pc = 0x104FC8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104fc8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6570,7 +6570,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
 ctx->pc = 0x104FD8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104fd8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6579,7 +6579,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
 ctx->pc = 0x104FE8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104fe8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6588,7 +6588,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 11));
 ctx->pc = 0x104FF8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_104ff8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6597,7 +6597,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 12));
 ctx->pc = 0x105008u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105008:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6613,7 +6613,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 13));
 ctx->pc = 0x105018u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105018:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6630,7 +6630,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
 ctx->pc = 0x105028u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105028:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6639,7 +6639,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
 ctx->pc = 0x105038u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105038:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6655,7 +6655,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
 ctx->pc = 0x105048u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105048:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6671,7 +6671,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
 ctx->pc = 0x105058u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105058:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6687,7 +6687,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
 ctx->pc = 0x105068u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105068:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6703,7 +6703,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 18));
 ctx->pc = 0x105078u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105078:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6719,7 +6719,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 18));
 ctx->pc = 0x105088u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105088:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6735,7 +6735,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 19));
 ctx->pc = 0x105098u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105098:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6751,7 +6751,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 20));
 ctx->pc = 0x1050A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6767,7 +6767,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 21));
 ctx->pc = 0x1050B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6783,7 +6783,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 22));
 ctx->pc = 0x1050C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6801,7 +6801,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 23));
 ctx->pc = 0x1050D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6810,7 +6810,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 252));
 ctx->pc = 0x1050E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6819,7 +6819,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 253));
 ctx->pc = 0x1050F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1050f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6835,7 +6835,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967270));
 ctx->pc = 0x105108u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105108:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6851,7 +6851,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967269));
 ctx->pc = 0x105118u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105118:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6867,7 +6867,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967268));
 ctx->pc = 0x105128u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105128:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6885,7 +6885,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967267));
 ctx->pc = 0x105138u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105138:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6894,7 +6894,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967042));
 ctx->pc = 0x105148u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105148:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6903,7 +6903,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967041));
 ctx->pc = 0x105158u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105158:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6919,7 +6919,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 32));
 ctx->pc = 0x105168u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105168:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6935,7 +6935,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 33));
 ctx->pc = 0x105178u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105178:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6952,7 +6952,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
 ctx->pc = 0x105188u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105188:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6961,7 +6961,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 35));
 ctx->pc = 0x105198u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105198:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6977,7 +6977,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 36));
 ctx->pc = 0x1051A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -6996,7 +6996,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 37));
 ctx->pc = 0x1051B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7005,7 +7005,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967258));
 ctx->pc = 0x1051C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7014,7 +7014,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 39));
 ctx->pc = 0x1051D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7023,7 +7023,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 40));
 ctx->pc = 0x1051E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7040,7 +7040,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 41));
 ctx->pc = 0x1051F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1051f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7049,7 +7049,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967254));
 ctx->pc = 0x105208u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105208:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7068,7 +7068,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 43));
 ctx->pc = 0x105218u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105218:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7077,7 +7077,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967252));
 ctx->pc = 0x105228u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105228:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7086,7 +7086,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 45));
 ctx->pc = 0x105238u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105238:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7095,7 +7095,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967250));
 ctx->pc = 0x105248u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105248:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7111,7 +7111,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 47));
 ctx->pc = 0x105258u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105258:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7127,7 +7127,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 48));
 ctx->pc = 0x105268u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105268:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7143,7 +7143,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967247));
 ctx->pc = 0x105278u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105278:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7159,7 +7159,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 50));
 ctx->pc = 0x105288u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105288:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7175,7 +7175,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 51));
 ctx->pc = 0x105298u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105298:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7193,7 +7193,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967244));
 ctx->pc = 0x1052A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7202,7 +7202,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 53));
 ctx->pc = 0x1052B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7211,7 +7211,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967242));
 ctx->pc = 0x1052C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7227,7 +7227,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 55));
 ctx->pc = 0x1052D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7243,7 +7243,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967240));
 ctx->pc = 0x1052E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7263,7 +7263,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 57));
 ctx->pc = 0x1052F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1052f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7272,7 +7272,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967238));
 ctx->pc = 0x105308u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105308:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7281,7 +7281,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 59));
 ctx->pc = 0x105318u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105318:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7290,7 +7290,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 60));
 ctx->pc = 0x105328u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105328:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7299,7 +7299,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 61));
 ctx->pc = 0x105338u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105338:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7316,7 +7316,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 62));
 ctx->pc = 0x105348u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105348:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7325,7 +7325,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 63));
 ctx->pc = 0x105358u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105358:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7341,7 +7341,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 64));
 ctx->pc = 0x105368u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105368:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7357,7 +7357,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 65));
 ctx->pc = 0x105378u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105378:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7373,7 +7373,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 66));
 ctx->pc = 0x105388u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105388:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7389,7 +7389,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967229));
 ctx->pc = 0x105398u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105398:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7405,7 +7405,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 68));
 ctx->pc = 0x1053A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7421,7 +7421,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 69));
 ctx->pc = 0x1053B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7437,7 +7437,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967226));
 ctx->pc = 0x1053C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7453,7 +7453,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 71));
 ctx->pc = 0x1053D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7470,7 +7470,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967224));
 ctx->pc = 0x1053E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7479,7 +7479,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 73));
 ctx->pc = 0x1053F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1053f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7495,7 +7495,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 74));
 ctx->pc = 0x105408u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105408:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7539,7 +7539,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 75));
 ctx->pc = 0x105418u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105418:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7548,7 +7548,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 76));
 ctx->pc = 0x105428u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105428:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7557,7 +7557,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 77));
 ctx->pc = 0x105438u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105438:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7566,7 +7566,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 78));
 ctx->pc = 0x105448u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105448:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7575,7 +7575,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 79));
 ctx->pc = 0x105458u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105458:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7584,7 +7584,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 80));
 ctx->pc = 0x105468u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105468:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7593,7 +7593,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 81));
 ctx->pc = 0x105478u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105478:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7602,7 +7602,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 82));
 ctx->pc = 0x105488u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105488:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7611,7 +7611,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967213));
 ctx->pc = 0x105498u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105498:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7620,7 +7620,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 84));
 ctx->pc = 0x1054A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7629,7 +7629,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967211));
 ctx->pc = 0x1054B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7638,7 +7638,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 86));
 ctx->pc = 0x1054C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7647,7 +7647,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 87));
 ctx->pc = 0x1054D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7656,7 +7656,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967208));
 ctx->pc = 0x1054E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7665,7 +7665,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 89));
 ctx->pc = 0x1054F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1054f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7674,7 +7674,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967206));
 ctx->pc = 0x105508u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105508:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7683,7 +7683,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 91));
 ctx->pc = 0x105518u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105518:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7692,7 +7692,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 92));
 ctx->pc = 0x105528u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105528:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7701,7 +7701,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967204));
 ctx->pc = 0x105538u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105538:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7710,7 +7710,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 93));
 ctx->pc = 0x105548u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105548:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7719,7 +7719,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967203));
 ctx->pc = 0x105558u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105558:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7728,7 +7728,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 94));
 ctx->pc = 0x105568u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105568:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7737,7 +7737,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967202));
 ctx->pc = 0x105578u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105578:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7746,7 +7746,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 95));
 ctx->pc = 0x105588u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105588:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7755,7 +7755,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967201));
 ctx->pc = 0x105598u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105598:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7764,7 +7764,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 96));
 ctx->pc = 0x1055A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7773,7 +7773,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 97));
 ctx->pc = 0x1055B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7782,7 +7782,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 98));
 ctx->pc = 0x1055C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7791,7 +7791,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 99));
 ctx->pc = 0x1055D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7811,7 +7811,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 100));
 ctx->pc = 0x1055E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7820,7 +7820,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 102));
 ctx->pc = 0x1055F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1055f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7829,7 +7829,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967193));
 ctx->pc = 0x105608u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105608:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7838,7 +7838,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967192));
 ctx->pc = 0x105618u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105618:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7847,7 +7847,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967190));
 ctx->pc = 0x105628u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105628:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7866,7 +7866,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 107));
 ctx->pc = 0x105638u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105638:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7875,7 +7875,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 108));
 ctx->pc = 0x105648u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105648:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7884,7 +7884,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 109));
 ctx->pc = 0x105658u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105658:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7893,7 +7893,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 110));
 ctx->pc = 0x105668u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105668:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7909,7 +7909,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 111));
 ctx->pc = 0x105678u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105678:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7926,7 +7926,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 112));
 ctx->pc = 0x105688u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105688:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7935,7 +7935,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967184));
 ctx->pc = 0x105698u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105698:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7953,7 +7953,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 113));
 ctx->pc = 0x1056A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7962,7 +7962,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967183));
 ctx->pc = 0x1056B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7971,7 +7971,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 114));
 ctx->pc = 0x1056C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7989,7 +7989,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 115));
 ctx->pc = 0x1056D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -7998,7 +7998,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 116));
 ctx->pc = 0x1056E8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056e8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8007,7 +8007,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 117));
 ctx->pc = 0x1056F8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1056f8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8024,7 +8024,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 118));
 ctx->pc = 0x105708u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105708:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8033,7 +8033,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967178));
 ctx->pc = 0x105718u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105718:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8049,7 +8049,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 119));
 ctx->pc = 0x105728u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105728:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8065,7 +8065,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967177));
 ctx->pc = 0x105738u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105738:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8081,7 +8081,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 120));
 ctx->pc = 0x105748u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105748:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8097,7 +8097,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967176));
 ctx->pc = 0x105758u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105758:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8113,7 +8113,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 121));
 ctx->pc = 0x105768u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105768:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8129,7 +8129,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 122));
 ctx->pc = 0x105778u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105778:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8145,7 +8145,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 123));
 ctx->pc = 0x105788u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105788:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8163,7 +8163,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 124));
 ctx->pc = 0x105798u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_105798:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8172,7 +8172,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 125));
 ctx->pc = 0x1057A8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1057a8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8181,7 +8181,7 @@ return;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 126));
 ctx->pc = 0x1057B8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1057b8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8197,7 +8197,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 127));
 ctx->pc = 0x1057C8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1057c8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);
@@ -8213,7 +8213,7 @@ default: break;
 }
 SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 130));
 ctx->pc = 0x1057D8u;
-runtime->handleSyscall(rdram, ctx, 0x0u);
+if (__builtin_expect(runtime->handleSyscall(rdram, ctx, 0x0u), 0)) return;
 label_1057d8:
 {
 const uint32_t jumpTarget = GPR_U32(ctx, 31);

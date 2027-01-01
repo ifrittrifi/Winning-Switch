@@ -169,6 +169,7 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
         else if (k == "profip") ipSelesai();
         else if (k == "potretgpu") gpuSimPotret(a);
         else if (k == "gpu") gpuSimStatus();
+        else if (k == "lempar") { extern uint64_t g_lemparEe; std::printf("lempar=%llu\n", (unsigned long long)g_lemparEe); }
         else if (k == "gscatat") { extern FILE *g_gsCatat; if (g_gsCatat) { std::fclose(g_gsCatat); g_gsCatat = nullptr; } else g_gsCatat = std::fopen(a, "w"); }
         else if (k == "pantau") pantauan(rt.memory().getRDRAM() + std::strtoul(a, nullptr, 0));
         else if (k == "gs") { auto &g = rt.memory().gs(); auto &m = rt.memory();

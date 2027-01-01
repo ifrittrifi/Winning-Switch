@@ -65,7 +65,7 @@ kompilasi)
     n=$(basename "$f").o
     $GXX $GARCH $GINC -std=gnu++20 -O2 -DVK_NO_PROTOTYPES -DWE_VERSI="$VERSI" -c "$f" -o "$O/$n" 2> "$OUT/log/$n.log" || echo "$n" >> "$OUT/gagal.txt"
   done
-  for f in "$SW/emutls.c" "$MB/src/elf_stubs.c"; do $GCC $GARCH $GINC -O2 -c "$f" -o "$O/$(basename "$f").o"; done
+  for f in "$SW/emutls.c" "$SW/cari_fde.c" "$MB/src/elf_stubs.c"; do $GCC $GARCH $GINC -O2 -c "$f" -o "$O/$(basename "$f").o"; done
   lapor
   echo "runtime selesai"
   # header bersama semua kode game
@@ -77,7 +77,7 @@ kompilasi)
 tautkan)
   CHAIN="$MESA_SDK/lib/libvulkan.a $DEVKITPRO/portlibs/switch/lib/libexpat.a $MESA_SDK/lib/libzstd.a $DEVKITPRO/portlibs/switch/lib/libz.a $DEVKITPRO/libnx/lib/libnx.a"
   find "$O" -name '*.o' | sort > "$OUT/objek.rsp"
-  $GXX -specs=$DEVKITPRO/libnx/switch.specs -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -pthread -Wl,-z,notext -Wl,-u,vkGetInstanceProcAddr \
+  $GXX -specs=$DEVKITPRO/libnx/switch.specs -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -pthread -Wl,-z,notext -Wl,-u,vkGetInstanceProcAddr -Wl,--wrap=_Unwind_Find_FDE \
     "@$OUT/objek.rsp" $CHAIN $CHAIN -lstdc++ -lm -o "$OUT/$NAMA.elf"
   "$DEVKITPRO/tools/bin/nacptool" --create "World Soccer Winning Eleven 10" ifrittrifi 0.0.1 "$OUT/$NAMA.nacp"
   IKON="$REPO/icon.jpg"; [ -f "$IKON" ] || IKON="$DEVKITPRO/libnx/default_icon.jpg"

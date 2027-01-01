@@ -10,6 +10,12 @@
 #include <limits>
 #include <stdexcept>
 
+// Pindah utas EE. Pengecualian C++ sangat mahal di Switch (libgcc mencari tabel bingkai pada ~90 MB kode), jadi syscall
+// biasa menandai g_pindahUtas dan kode game kembali sendiri sampai penjadwal; ctx->pc tetap di titik lanjutnya.
+bool g_pindahLembut, g_pindahUtas;
+uint64_t g_lemparEe;
+
+
 #if defined(PS2X_SIM) || defined(__SWITCH__)
 extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik);
 #endif
@@ -574,7 +580,7 @@ int EeScheduler::startThread(int id, uint32_t arg, const R5900Context &caller, b
         m_runtime.guestFree(ownedStack);
     }
     publishSnapshot();
-    throw EeDispatcherTransfer{};
+    { ++g_lemparEe; throw EeDispatcherTransfer{}; }
 }
 
 int EeScheduler::terminateThread(int id, uint32_t &ownedStack, bool interruptSafe)
@@ -696,7 +702,7 @@ void EeScheduler::sleepCurrent()
         setReturnS32(&self->activeContext(), KE_OK);
         return;
     }
-    blockCurrent(EeWaitState{EeWaitReason::Sleep, std::monostate{}});
+    blockCurrentSoft(EeWaitState{EeWaitReason::Sleep, std::monostate{}});
 }
 
 int EeScheduler::wakeupThread(int id, bool interruptSafe)
@@ -863,7 +869,8 @@ void EeScheduler::transferIfRequested(bool interruptSafe)
     m_rescheduleRequested = false;
     m_timeSliceExpired = false;
     publishSnapshot();
-    throw EeDispatcherTransfer{};
+    if (g_pindahLembut) { g_pindahUtas = true; return; }
+    { ++g_lemparEe; throw EeDispatcherTransfer{}; }
 }
 
 int EeScheduler::createSemaphore(int initCount, int maxCount, uint32_t attr, uint32_t option)
@@ -978,7 +985,7 @@ void EeScheduler::waitSemaphore(int id)
     GuestThread *self = currentThread();
     assert(self != nullptr);
     object->waiters.push_back(self->id);
-    blockCurrent(EeWaitState{EeWaitReason::Semaphore, EeSemaphoreWait{id}});
+    blockCurrentSoft(EeWaitState{EeWaitReason::Semaphore, EeSemaphoreWait{id}});
 }
 
 int EeScheduler::createEventFlag(uint32_t initialBits, uint32_t attr, uint32_t option)
@@ -1101,7 +1108,7 @@ void EeScheduler::waitEventFlag(int id, uint32_t bits, uint32_t mode, uint32_t r
         return;
     }
     flag->waiters.push_back(self->id);
-    blockCurrent(EeWaitState{EeWaitReason::EventFlag,
+    blockCurrentSoft(EeWaitState{EeWaitReason::EventFlag,
                              EeEventFlagWait{id, bits, mode, resultAddress}});
 }
 
@@ -1166,7 +1173,7 @@ void EeScheduler::queueInvocation(GuestInvocation invocation)
     invocation.sequence = ++m_invocationSequence;
     owner->invocations.push_back(std::move(invocation));
     publishSnapshot();
-    throw EeDispatcherTransfer{};
+    { ++g_lemparEe; throw EeDispatcherTransfer{}; }
 }
 
 [[noreturn]] void EeScheduler::invokeCurrentSequence(std::vector<GuestInvocation> invocations)
@@ -1185,7 +1192,7 @@ void EeScheduler::queueInvocation(GuestInvocation invocation)
         owner->invocations.push_back(std::move(*it));
     }
     publishSnapshot();
-    throw EeDispatcherTransfer{};
+    { ++g_lemparEe; throw EeDispatcherTransfer{}; }
 }
 
 bool EeScheduler::hasInvocation(GuestInvocationKind kind, uint64_t tag) const
@@ -1732,6 +1739,18 @@ void EeScheduler::removeFromWaitObject(GuestThread &item)
     item.wait = {};
 }
 
+void EeScheduler::blockCurrentSoft(EeWaitState wait)
+{
+    if (!g_pindahLembut) blockCurrent(std::move(wait));
+    GuestThread *self = currentThread();
+    assert(self != nullptr);
+    self->wait = std::move(wait);
+    self->status = self->suspendCount == 0 ? EeThreadStatus::Waiting : EeThreadStatus::WaitingSuspended;
+    m_currentThreadId = 0;
+    publishSnapshot();
+    g_pindahUtas = true;
+}
+
 void EeScheduler::blockCurrent(EeWaitState wait)
 {
     GuestThread *self = currentThread();
@@ -1740,7 +1759,7 @@ void EeScheduler::blockCurrent(EeWaitState wait)
     self->status = self->suspendCount == 0 ? EeThreadStatus::Waiting : EeThreadStatus::WaitingSuspended;
     m_currentThreadId = 0;
     publishSnapshot();
-    throw EeDispatcherTransfer{};
+    { ++g_lemparEe; throw EeDispatcherTransfer{}; }
 }
 
 void EeScheduler::makeReady(GuestThread &item, int result, bool interruptSafe)
