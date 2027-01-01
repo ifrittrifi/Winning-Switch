@@ -5,6 +5,7 @@
 #include "overlay.h"
 #include "citra.h"
 #include "jalur_gs.h"
+#include "gpu/gs_rekam.h"
 #include <atomic>
 #include <cstdio>
 #include <cstring>

@@ -18,15 +18,20 @@ kompilasi)
   CACHE=${CACHE:-$OUT/cache}; mkdir -p "$CACHE"
   VERSI=${GITHUB_SHA:-lokal}; VERSI=${VERSI:0:7}
   dkp-pacman -S --needed --noconfirm switch-zlib switch-libexpat >/dev/null
-  command -v clang++ >/dev/null || { apt-get update -qq && apt-get install -y -qq clang >/dev/null; }
+  # clang bawaan image (14) tidak bisa membaca <chrono> C++20 milik GCC 15
+  CLANGPP=
+  cari_clang() { for v in 21 20 19 18 17 16; do command -v clang++-$v >/dev/null && { CLANGPP=clang++-$v; return 0; }; done; return 1; }
+  cari_clang || { apt-get update -qq; for v in 19 18 17 16; do apt-get install -y -qq clang-$v >/dev/null 2>&1 && break; done; cari_clang; } \
+    || { . /etc/os-release; echo "tidak ada clang baru di $PRETTY_NAME"; apt-cache search '^clang-[0-9]*$'; exit 1; }
+  echo "kompiler: $($CLANGPP --version | head -1)"
   inc=""
   while read -r d; do inc="$inc -isystem $d"; done < <("$GXX" -E -x c++ - -v </dev/null 2>&1 \
     | sed -n '/#include <...> search starts here:/,/End of search list./p' | grep '^ ' | sed 's/^ //' \
     | grep -vE '/gcc/aarch64-none-elf/[0-9.]+/include(-fixed)?$')
   DEF="-D__SWITCH__ -D_GNU_SOURCE -DUSE_SSE2NEON -DPS2X_HAS_FFMPEG=0 -DPS2_RUNTIME_LOGS=0"
   INC="-I$RT/platform/sim -I$RT/include -I$RT/src/lib -I$RT/src/lib/Kernel -I$REPO/ps2xIOP/include -I$REPO/ps2xIOP/src -I$REPO/rekompilasi -I$S2N"
-  export CLANG="clang++ --target=aarch64-none-elf --sysroot=$DKA/aarch64-none-elf -mcpu=cortex-a57+crypto -fPIE -femulated-tls $inc $DEF $INC -std=c++20 -O2 -fno-fast-math -ffp-contract=off -fno-strict-aliasing -w"
-  KOMPILER=$(clang++ --version | head -1; "$GXX" --version | head -1)
+  export CLANG="$CLANGPP --target=aarch64-none-elf --sysroot=$DKA/aarch64-none-elf -mcpu=cortex-a57+crypto -fPIE -femulated-tls $inc $DEF $INC -std=c++20 -O2 -fno-fast-math -ffp-contract=off -fno-strict-aliasing -w"
+  KOMPILER=$($CLANGPP --version | head -1; "$GXX" --version | head -1)
   H_RT=$( { echo "$KOMPILER $CLANG"; cd "$REPO" && find ps2xRuntime ps2xIOP -name '*.h' -o -name '*.inc' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
   H_GM=$( { echo "$KOMPILER $CLANG"; cd "$REPO" && find ps2xRuntime/include rekompilasi -name '*.h' | sort | xargs sha256sum; } | sha256sum | cut -c1-64)
   export O OUT CACHE H_RT H_GM REPO PAKAI_CACHE=${PAKAI_CACHE:-0}
