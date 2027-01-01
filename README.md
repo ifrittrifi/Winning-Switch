@@ -9,7 +9,14 @@ Status: dua pertandingan penuh selesai di simulasi PC. **NRO belum diuji di Swit
 
 ## Memasang
 
-1. Ubah CHD menjadi ISO: `chdman extractdvd -i game.chd -o we10.iso`
+1. Ubah CHD menjadi ISO di Termux dengan `alat/chd2iso.py` (simpan dulu ke folder Download):
+   ```
+   termux-setup-storage
+   pkg install -y python
+   python /storage/emulated/0/Download/chd2iso.py
+   ```
+   Bawaannya membaca `GAMES/PS2/World Soccer Winning Eleven 10.chd` dan menulis `Winning-Switch/we10.iso`. CHD ini berjenis
+   CD, jadi `chdman extractdvd` tidak bisa dipakai.
 2. Salin ke kartu SD:
    ```
    sdmc:/switch/Winning-Switch/Winning-Switch.nro
