@@ -1,4 +1,0 @@
-#!/bin/bash
-# dari nol ke layar formasi lalu simpan. ATURAN MUTLAK: Season = Winter, Weather = Rain (potretnya cuaca.ppm)
-cd /home/claude/s; ./mulai.sh >/dev/null 2>&1; export T=280; B="tekan BULAT 6"
-python3 k.py tunggu "gambar 0" "jalan 1400" "$B" "jalan 1200" "tekan START 6" "jalan 900" "$B" "jalan 200" "$B" "jalan 300" "$B" "jalan 300" "$B" "jalan 400" "$B" "jalan 150" "$B" "jalan 150" "tekan KANAN 4" "jalan 20" "$B" "jalan 300" "$B" "jalan 300" "tekan ATAS 4" "jalan 20" "tekan ATAS 4" "jalan 20" "tekan KANAN 4" "jalan 20" "tekan KANAN 4" "jalan 20" "tekan ATAS 4" "jalan 20" "tekan KANAN 4" "jalan 20" "tekan KANAN 4" "jalan 20" "gambar 1" "jalan 3" "potret cuaca.ppm" "gambar 0" "tekan BAWAH 4" "jalan 20" "tekan BAWAH 4" "jalan 20" "tekan BAWAH 4" "jalan 20" "$B" "jalan 300" simpan | tail -1

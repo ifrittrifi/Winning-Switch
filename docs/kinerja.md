@@ -1,0 +1,81 @@
+# Kinerja
+
+- [T] Versi 76d5902 di Switch hanya 2,6-3,4 vsync/detik saat boot.
+- [S] Penyebab yang terukur di PC: 80% waktu boot habis untuk pengecualian C++ yang dipakai tiap kali utas game berpindah.
+  Sekarang syscall menandai `g_pindahUtas` dan kode game kembali biasa sampai penjadwal. 120 vsync pertama: 577 ms -> 92 ms CPU.
+- Sisa pengecualian (sekitar satu per vsync) memakai ingatan pencarian bingkai: `SOURCE/PLATFORM/switch/cari_fde.c`.
+- Baris `[status]` di log: `laju` harus mendekati 60, `lempar` = jumlah pengecualian sejak mulai.
+
+## Setelah log be01b95 (pertandingan 32-41 vsync/detik)
+
+Di Switch [T] utas CPU PS2 yang menahan (`ee-tunggu=0`), sedangkan jalur GS hanya 8-12 ms per vsync. Yang diubah:
+
+- Akses memori hanya satu pemeriksaan, dan jalur lambatnya tidak menerima `ctx`, jadi register MIPS bisa tetap di register CPU.
+- Titik lanjut tiap fungsi disamarkan (`ps2Lanjut`): panggilan biasa tidak lagi melewati pohon perbandingan. Kode mesin 25% lebih kecil.
+- IOP (suara, disc) punya utas sendiri di inti 0. EE hanya menunggu ketika benar-benar menyentuh IOP.
+- Penyangga rantai DMA dipakai ulang, tidak tumbuh dan tersalin berkali-kali.
+- Irama diatur penyegaran layar saja, bukan jeda waktu kedua di utas EE.
+
+[S] PC, 1200 vsync pertandingan Winter + Rain: utas EE 3,20 -> 1,77 ms per vsync (-45%). Angka di Switch belum diketahui.
+
+Log sekarang punya baris `[cpu] ms per vsync: ee= gs= iop= suara=`. Untuk 60/detik, `ee` dan `gs` masing-masing harus di bawah 16,6.
+
+## Macet yang ditemukan dan diperbaiki
+
+Interupsi dulu menumpang di utas game yang sedang berjalan. Penangan interupsi game memakai WaitSema; bila utas itu sedang
+memegang semafor yang sama, keduanya terkunci selamanya (terjadi di film pembuka). Sekarang interupsi berjalan di utas sendiri.
+
+## Stik analog
+
+Pad dulu dibuka dalam mode digital dan game tidak menyalakan analog sendiri. Sekarang lampu ANALOG dianggap menyala sejak awal,
+dengan zona mati 12%.
+
+## Uji versi ini [S]
+
+- Satu pertandingan penuh Winter + Rain sampai layar hasil, tanpa crash. Main acak 65.000 vsync dengan utas GS dan IOP terpisah, tanpa macet.
+- Stik kiri kanan/kiri/bawah/diam dari titik simpan yang sama: pemain bergerak sesuai arah dan diam saat dilepas.
+- Layar lebar diperiksa di menu utama, semua mode, edit, latihan, pengaturan, formasi, jeda, dan pertandingan.
+
+## Setelah log 663bd7f (pertandingan 44-59 vsync/detik)
+
+[T] Per vsync: ee=12,6-17 ms, gs=9-16,5 ms, iop=7-12,7 ms. EE banyak menunggu IOP. Yang diubah:
+
+- **Tunggu vsync**: gim berputar membaca penghitung vsync (93 ribu putaran per frame di 0x139AC8/AE8/B18). Sekarang waktu maya
+  langsung dimajukan ke kejadian berikutnya (`ps2Menunggu`, dipasang lewat `TOOLS/recomp/tambal.py`).
+- **IOP**: penafsir berdekode (`IopCpuCore::runFast`), 3,8 kali lebih ringan. Dicocokkan dengan jalur lama: 80.000 potongan acak,
+  6,5 juta instruksi, register dan RAM sama semua (simulator, `IOP_BANDING=1`).
+- **Serah terima utas** dikelompokkan: membangunkan utas lain memakan 25% waktu utas EE.
+- **Jalur GS**: pembongkar VIF per bentuk data, untai segitiga diproses vektor, segitiga di luar layar dibuang, palet yang sama
+  tidak dimuat ulang, penjepitan akumulator VU dihapus. Gambar dibandingkan dengan sebelumnya: identik.
+- **Profil kompiler**: `TOOLS/build/profil.profdata.gz` dipakai clang saat build (3-10%). Dibuat dengan `PGO=1` di `buat_ninja.py`,
+  `TOOLS/sim/main_profil.py`, perintah simulator `profiltulis`, lalu `llvm-profdata merge -sparse`.
+
+[S] PC, 1200 vsync pertandingan Winter + Rain: EE 2,19 -> 1,3-1,4 ms, GS 1,85 -> 1,0-1,2 ms, IOP 1,28 -> 0,5 ms per vsync.
+
+Log: `[cpu]` kini memuat `tampil` (utas layar) dan waktu menunggu `ee->iop` serta `layar/gpu`. Bila `layar/gpu` besar sementara
+ee dan gs kecil, yang menahan adalah GPU.
+
+## Selebrasi hitam
+
+Adegan jarak dekat memakai efek latar kabur: tingkat kabur ditulis ke alfa saja (FBMSK), layar dikecilkan ke memori Z, lalu
+ditempel kembali dengan DATE. Perekam dulu menulis warnanya juga, jadi layar hitam. Sekarang FBMSK alfa, campuran FIX, DATE, FBA,
+REGION_CLAMP, dan target yang membaca dirinya sendiri didukung. Dicocokkan dengan perender lunak memakai rekaman GS
+(`pitags`, `PUTAR=1`, `PUTAR_LUNAK=1`).
+
+## Setelah log dd6b8a3
+
+[T] Per vsync saat turun: ee=12,4-13,9 ms, gs=8-12,5 ms, ditambah 1,4-2,5 ms EE menunggu IOP. Yang diubah:
+
+- **Pencarian daftar sumber daya** (`sub_00144870`): 500 pencarian per frame menelusuri 23 ribu simpul, 12% waktu EE di PC. Sekarang
+  memakai indeks (`ps2CariDaftar`). Dibandingkan dengan penelusuran asli pada 22 juta pencarian: tidak ada beda (`CARI_BANDING=1`).
+- **Tulisan EE ke IOP** (sceSifSetDma) dititipkan ke utas IOP, diterapkan pada urutan waktu yang sama. EE hanya menunggu pada RPC.
+- **Palet 256 warna** yang pernah disusun tinggal disalin. Membangunkan utas hanya bila utas itu memang tidur.
+
+[S] Gambar dari enam rekaman GS tetap identik. Jumlah sampel profil EE pada skenario yang sama turun 23%. Angka di Switch belum ada.
+
+- **Latar selebrasi hitam**: di PC benar, di Switch hitam. Dugaan [D]: batas REGION_CLAMP yang dikirim lewat push constant (byte 32-47)
+  terbaca nol oleh driver. Batasnya dipindah ke konstanta spesialisasi.
+- **Salinan 4:3 di tengah** saat pergantian adegan: foto layar yang digambar sebagai dua segitiga terpisah dikira gambar 2D biasa
+  dan dipersempit. Foto selebar layar sekarang selalu penuh.
+- **Belum selesai**: `[memori] baca/tulis ... di 0x447E9A..` dan `0x106200..` sekitar gol pertama. Tidak muncul di simulasi Italia lawan
+  Chelsea (Winter + Rain) selama lebih dari 300.000 vsync. Pesannya kini memuat `pc`, `ra`, dan alamat kode pemanggil.

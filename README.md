@@ -5,13 +5,14 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status di Switch [T] (versi 663bd7f): menu 60 vsync/detik, pertandingan 44-59, tidak ada crash; selebrasi gol tampil hitam
-dan adegan penonton 24. Versi sesudahnya memperbaiki keduanya dan meringankan CPU; baru diuji di simulasi [S].
-Aturan pengujian: `catatan/ATURAN.md` (selalu Winter + Rain).
+Status di Switch [T] (versi dd6b8a3): menu dan adegan masuk 60 fps, pertandingan kebanyakan 60, tayangan ulang 50-58, tendangan
+bebas 44, penonton 36-39; tidak ada crash. Latar selebrasi jarak dekat masih hitam dan pergantian adegan menampilkan salinan 4:3
+di tengah. Versi sesudahnya menangani keduanya dan meringankan CPU; baru diuji di simulasi [S].
+Aturan pengujian: `docs/ATURAN.md` (selalu Winter + Rain).
 
 ## Memasang
 
-1. Ubah CHD menjadi ISO di Termux dengan `alat/chd2iso.py` (simpan dulu ke folder Download):
+1. Ubah CHD menjadi ISO di Termux dengan `TOOLS/chd2iso.py` (simpan dulu ke folder Download):
    ```
    termux-setup-storage
    pkg install -y python
@@ -57,14 +58,17 @@ Cheat pertandingan hanya berlaku untuk tim yang Anda kendalikan, bukan tim COM.
 
 ## Susunan
 
-| Berkas | Guna |
-|---|---|
-| `rekompilasi/` | kode game hasil terjemahan (22 modul + ELF utama), dibuat `alat/susun.py` |
-| `ps2xRuntime/src/lib/vu/` | mikroprogram VU0/VU1 yang diterjemahkan (`alat/vu2cpp.py`) |
-| `ps2xRuntime/src/lib/gpu/` | perekam GS dan perender Vulkan |
-| `ps2xRuntime/platform/switch/` | utas, layar, suara, pad, log |
-| `ps2xRuntime/platform/sim/` | simulator PC (`alat/buat_ninja_sim.py`) |
-| `ps2xIOP/` | prosesor IOP (suara, disc, kartu memori) |
-| `catatan/` | catatan teknis dan hasil pengujian |
+```
+SOURCE/
+  GAME/             kode game hasil terjemahan (22 modul + ELF utama)
+  RUNTIME/          sistem PS2: kernel, memori, DMA/VIF, VU, pad, suara, cheat
+  GRAPHICS/         perekam GS dan perender Vulkan
+  IOP/              prosesor IOP (suara, disc, kartu memori)
+  PLATFORM/switch/  utas, layar, suara, pad, log, ikon
+  PLATFORM/sim/     simulator PC
+THIRD_PARTY/        komponen luar dan lisensinya
+TOOLS/              build, penerjemah, skrip uji, chd2iso
+docs/               catatan teknis dan hasil pengujian
+```
 
 Workflow (manual): `full-build` dari nol, `no-cache-build` hanya berkas yang berubah. Hasilnya artefak `Winning-Switch`.
