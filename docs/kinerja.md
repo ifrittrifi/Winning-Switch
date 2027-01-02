@@ -127,3 +127,8 @@ driver Switch. Perbaikan: sprite dipotong tepat di batasnya pada geometri (`gs_r
 | tayangan ulang 47-55 fps, EE 15-20 ms | +-13% waktu EE untuk kunci dan malloc bersama | kolam memori tanpa kunci (`kolam_memori.cpp`), tanpa emutls di jalur paket |
 | profil alat ukur kosong di adegan berat | jatah habis saat pemuatan | hanya mencuplik saat fps turun |
 
+
+Utas EE dan grafis, pertandingan Winter + Rain dengan masukan sama, PC, ms per vsync (lama a6a1217 -> baru) [S]:
+EE 1,45 -> 1,22; VU 0,83 -> 0,75; perekam GS 1,15 -> 0,99; IOP 0,39 -> 0,35. Aliran GIF 3000 vsync identik (`SIDIK_GIF=1`).
+Yang berubah di EE: rantai DMA ditulis langsung tanpa `vector::insert` per tag, syscall tanpa kunci, kolam memori, dan IOP boleh
+tertinggal tiga perempat vsync (dulu seperempat, membuat EE berhenti 1-3,5 ms per frame di Switch [T]).

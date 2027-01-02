@@ -1121,7 +1121,7 @@ void PS2Memory::write128(uint32_t address, __m128i value)
         alignas(16) uint8_t fifoData[16];
         _mm_storeu_si128(reinterpret_cast<__m128i *>(fifoData), value);
         if (jalurAktif())
-            jalurVif1(std::vector<uint8_t>(fifoData, fifoData + 16));
+            jalurVif1(BaitMentah(fifoData, fifoData + 16));
         else
             processVIF1Data(fifoData, sizeof(fifoData));
         return;
@@ -1389,12 +1389,27 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                     const bool tieEnabled = (chcr & (1u << 7)) != 0u;
                     const int kMaxChainTags = 4096;
                     // Penyangga bekas kiriman lalu dipakai lagi: kapasitasnya sudah cukup, tidak tumbuh dan tersalin berulang.
-                    std::vector<uint8_t> chainBuf;
+                    BaitMentah chainBuf;
                     if (jalurAktif() && channelBase != 0x10008000u) chainBuf = jalurPenyangga();
+                    // Satu rantai bisa ribuan tag kecil: ditulis langsung ke ruang yang sudah tersedia, panjangnya ditetapkan di akhir.
+                    size_t isiRantai = 0;
+                    chainBuf.resize(std::max(chainBuf.capacity(), size_t(4096)));
+                    auto salin = [&](const uint8_t *m, size_t n)
+                    {
+                        if (isiRantai + n > chainBuf.size()) [[unlikely]]
+                            chainBuf.resize(std::max(chainBuf.size() * 2, isiRantai + n));
+                        uint8_t *k = chainBuf.data() + isiRantai;
+                        isiRantai += n;
+                        if (n <= 128 && !(n & 15))
+                            for (size_t i = 0; i < n; i += 16) _mm_storeu_si128(reinterpret_cast<__m128i *>(k + i), _mm_loadu_si128(reinterpret_cast<const __m128i *>(m + i)));
+                        else if (n == 8) std::memcpy(k, m, 8);
+                        else std::memcpy(k, m, n);
+                    };
 
                     auto appendData = [&](uint32_t srcAddr, uint32_t qwCount)
                     {
                         const uint64_t bytes64 = static_cast<uint64_t>(qwCount) * 16ull;
+                        if (srcAddr < PS2_RAM_SIZE && bytes64 <= PS2_RAM_SIZE - srcAddr) [[likely]] { salin(m_rdram + srcAddr, size_t(bytes64)); return; }
                         uint32_t bytes = (bytes64 > 0xFFFFFFFFull) ? 0xFFFFFFFFu : static_cast<uint32_t>(bytes64);
                         const bool scratch = isScratchpad(srcAddr);
                         uint32_t src = 0;
@@ -1421,7 +1436,7 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                                 chunk = maxSz2 - src;
                             if (chunk == 0)
                                 break;
-                            chainBuf.insert(chainBuf.end(), base2 + src, base2 + src + chunk);
+                            salin(base2 + src, chunk);
                             bytes -= chunk;
                             src += chunk;
                         }
@@ -1429,6 +1444,7 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
 
                     auto appendVifTagData = [&](uint32_t localTagAddr)
                     {
+                        if (localTagAddr <= PS2_RAM_SIZE - 16u) [[likely]] { salin(m_rdram + localTagAddr + 8u, 8); return; }
                         uint32_t tagPhys = 0u;
                         const bool tagScratch = isScratchpad(localTagAddr);
                         tagPhys = translateAddress(localTagAddr);
@@ -1440,7 +1456,7 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
 
                         // CHCR.TTE sends the DMAtag's upper 64 bits to the channel before
                         // the tag payload. VIF chains use those bytes for two VIFcodes.
-                        chainBuf.insert(chainBuf.end(), localBase + tagPhys + 8u, localBase + tagPhys + 16u);
+                        salin(localBase + tagPhys + 8u, 8);
                     };
 
                     const bool isVifChannel =
@@ -1456,9 +1472,10 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                     while (tagsProcessed < kMaxChainTags)
                     {
                         const uint32_t currentTagAddr = tagAddr;
-                        const bool tagInSPR = isScratchpad(tagAddr);
-                        uint32_t physTag = 0;
-                        try
+                        const bool tagBiasa = tagAddr <= PS2_RAM_SIZE - 16u;
+                        const bool tagInSPR = !tagBiasa && isScratchpad(tagAddr);
+                        uint32_t physTag = tagAddr;
+                        if (!tagBiasa) try
                         {
                             physTag = translateAddress(tagAddr);
                         }
@@ -1592,6 +1609,7 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                     chcr = (chcr & 0x0000FFFFu) | (lastTagUpper << 16);
                     m_ioRegisters[channelBase + 0x00] = chcr;
 
+                    chainBuf.resize(isiRantai);
                     if (!chainBuf.empty())
                     {
                         PendingTransfer pt;
@@ -2083,11 +2101,11 @@ void PS2Memory::processPendingTransfers()
     if (jalurAktif())
     {
         // Serahkan ke utas VU1/GS. Rantai DMA sudah berupa salinan; transfer biasa disalin di sini.
-        auto isi = [&](PendingTransfer &p) -> std::vector<uint8_t>
+        auto isi = [&](PendingTransfer &p) -> BaitMentah
         {
             if (!p.chainData.empty())
                 return std::move(p.chainData);
-            std::vector<uint8_t> d = jalurPenyangga();
+            BaitMentah d = jalurPenyangga();
             const uint64_t n = static_cast<uint64_t>(p.qwc) * 16ull;
             try
             {
@@ -2446,7 +2464,7 @@ void PS2Memory::processGIFPacket(const uint8_t *data, uint32_t sizeBytes)
     if (jalurAktif())
     {
         if (data && sizeBytes)
-            jalurGif(std::vector<uint8_t>(data, data + sizeBytes));
+            jalurGif(BaitMentah(data, data + sizeBytes));
         return;
     }
     if (m_gifArbiter)

@@ -1,6 +1,7 @@
 #ifndef PS2_MEMORY_H
 #define PS2_MEMORY_H
 
+#include "runtime/bait_mentah.h"
 #include <cstddef>
 #include <cstdint>
 #include <array>
@@ -458,7 +459,7 @@ public:
         bool fromScratchpad = false;
         uint32_t srcAddr = 0;
         uint32_t qwc = 0;
-        std::vector<uint8_t> chainData;
+        BaitMentah chainData;
     };
     std::vector<PendingTransfer> m_pendingGifTransfers;
     std::vector<PendingTransfer> m_pendingVif0Transfers;

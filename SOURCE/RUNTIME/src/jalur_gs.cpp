@@ -16,10 +16,9 @@ extern GsRekam *g_gsRekam;
 JalurHitung g_jalurHitung;
 namespace
 {
-using BaitMentah = std::vector<uint8_t, TanpaNol<uint8_t>>;   // tumbuh tanpa mengisi nol
-struct Kerja { int jenis; std::vector<uint8_t> d; uint64_t a = 0, b = 0; };   // 0 VIF1, 1 GIF, 2 vsync, 3 berhenti
+struct Kerja { int jenis; BaitMentah d; uint64_t a = 0, b = 0; };   // 0 VIF1, 1 GIF, 2 vsync, 3 berhenti
 std::mutex kunci; std::condition_variable adaKerja, selesai;
-std::deque<Kerja> antre; std::vector<std::vector<uint8_t>> bekas;
+std::deque<Kerja> antre; std::vector<BaitMentah> bekas;
 int vsyncTertunda, menunggu; bool sibuk, aktif, tidur = true; size_t byteAntre;
 PS2Memory *memori; std::function<void(std::unique_ptr<GpFrame>)> penerima;
 // "Apakah ini utas jalur?" ditanyakan di setiap paket; thread_local lewat emutls mahal di Switch, penunjuk TLS cukup satu instruksi.
@@ -155,9 +154,9 @@ void jalurBerhenti()
     aktif = false;
 }
 bool jalurAktif() { return aktif && !diJalur(); }
-std::vector<uint8_t> jalurPenyangga()
+BaitMentah jalurPenyangga()
 {
-    std::vector<uint8_t> v;
+    BaitMentah v;
     {
         std::lock_guard<std::mutex> l(kunci);
         if (!bekas.empty()) { v = std::move(bekas.back()); bekas.pop_back(); }
@@ -165,8 +164,8 @@ std::vector<uint8_t> jalurPenyangga()
     if (v.capacity() < 512u << 10) v.reserve(512u << 10);   // rantai DMA panjang tidak boleh tumbuh sambil menyalin ulang isinya
     return v;
 }
-void jalurVif1(std::vector<uint8_t> &&d) { masuk({0, std::move(d)}); }
-void jalurGif(std::vector<uint8_t> &&d) { masuk({1, std::move(d)}); }
+void jalurVif1(BaitMentah &&d) { masuk({0, std::move(d)}); }
+void jalurGif(BaitMentah &&d) { masuk({1, std::move(d)}); }
 void jalurVsync(uint64_t a, uint64_t b)
 {
     {

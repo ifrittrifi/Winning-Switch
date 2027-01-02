@@ -795,9 +795,10 @@ void PS2Runtime::notifyIopSifTransfer(uint8_t *, const ps2x::iop::SifTransfer &)
 void PS2Runtime::advanceIopEeCycles(uint64_t eeCycles) noexcept
 {
     if (!g_iop.hidup) { m_iopSubsystem->runEeCycles(eeCycles); return; }
-    // IOP boleh tertinggal paling banyak seperempat vsync; setiap sentuhan EE ke IOP tetap menunggu sampai tersusul.
+    // IOP boleh tertinggal paling banyak tiga perempat vsync; setiap sentuhan EE ke IOP tetap menunggu sampai tersusul. Dengan batas
+    // seperempat vsync EE berhenti 1-3,5 ms per frame di Switch hanya karena batas ini (laporan 03d0e1e).
     std::unique_lock<std::mutex> l(g_iop.kunci);
-    if (g_iop.jalan && g_iop.siklus > 1200000u) { const uint64_t t = iopNs(); g_iop.ditunggu = true; g_iop.selesai.wait(l, [] { return !g_iop.jalan; }); g_iop.ditunggu = false; g_iop.tungguNs += iopNs() - t; }
+    if (g_iop.jalan && g_iop.siklus > 3600000u) { const uint64_t t = iopNs(); g_iop.ditunggu = true; g_iop.selesai.wait(l, [] { return !g_iop.jalan; }); g_iop.ditunggu = false; g_iop.tungguNs += iopNs() - t; }
     iopAntar(*m_iopHost, l);
     g_iop.siklus += eeCycles;
     if (g_iop.jalan) return;
