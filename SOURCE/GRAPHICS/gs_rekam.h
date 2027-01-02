@@ -18,7 +18,7 @@ struct GpVertex            // 28 byte
 
 enum : uint8_t { CAMPUR_MATI, CAMPUR_BIASA, CAMPUR_TAMBAH, CAMPUR_TETAP, CAMPUR_TAMBAH_TETAP };   // (Cs-Cd)*As+Cd ; Cs*As+Cd ; sama dengan FIX
 enum : uint8_t { TULIS_SEMUA = 1, TULIS_ALFA = 2, TULIS_WARNA = 3 };  // GpKunciPipa::alfaTulis (FBMSK)
-enum : uint8_t { KH_FBA = 1, KH_DATE0 = 2, KH_DATE1 = 4, KH_KLEM = 8, KH_ALFA16 = 16, KH_DARI_TARGET = 32, KH_PULIH = 64 };   // GpKunciPipa::khusus
+enum : uint8_t { KH_FBA = 1, KH_DATE0 = 2, KH_DATE1 = 4, KH_KLEM = 8, KH_ALFA16 = 16, KH_DARI_TARGET = 32, KH_TOPENG = 64 };   // GpKunciPipa::khusus
 enum : uint8_t { Z_MATI, Z_SELALU, Z_GEQUAL, Z_GREATER };
 
 struct GpKunciPipa
@@ -79,6 +79,25 @@ struct GsKait                 // kait ke runtime
     void *u;
 };
 
+// Apakah hasil frame ini pasti hitam: tidak menggambar apa pun yang berwarna, atau ditutup hitam selayar di akhir (layar muat awal).
+inline bool frameHitam(const GpFrame &f)
+{
+    if (f.baca >= 0) return false;
+    for (size_t g = f.gambar.size(); g-- > 0;)
+    {
+        const auto &d = f.gambar[g];
+        if (d.pipa.tme) return false;
+        float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+        for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i)
+        {
+            const auto &v = f.titik[f.indeks[i]];
+            if (v.rgba[0] | v.rgba[1] | v.rgba[2]) return false;
+            x0 = v.x < x0 ? v.x : x0; y0 = v.y < y0 ? v.y : y0; x1 = v.x > x1 ? v.x : x1; y1 = v.y > y1 ? v.y : y1;
+        }
+        if (d.pipa.campur == CAMPUR_MATI && d.pipa.alfaTulis != TULIS_ALFA && d.pipa.zUji <= Z_SELALU && x0 <= 0 && y0 <= 0 && x1 >= 511 && y1 >= 447 && d.x0 == 0 && d.y0 == 0 && d.x1 >= 512 && d.y1 >= 448) return true;
+    }
+    return true;
+}
 class GsRekam
 {
 public:

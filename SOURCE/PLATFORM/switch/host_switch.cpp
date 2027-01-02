@@ -143,8 +143,20 @@ void iopHitung(uint64_t &kerja, uint64_t &tunggu);   // ns, kumulatif
 extern std::atomic<int> g_gsPitaMinta; extern void (*g_gsPitaJadi)(std::vector<uint8_t> *);
 extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX; extern uint64_t g_lemparEe;
 void gsSinyal(void *, uint32_t, uint64_t);
+static u64 g_mulaiTik;
+static double sejakMulai() { return double(armGetSystemTick() - g_mulaiTik) / armGetSystemTickFreq(); }
 void kirimFrame(std::unique_ptr<GpFrame> f)
 {
+    // Sebelum gambar pertama, game memuat modul dan data +-290 vsync dengan layar hitam. Layarlah yang mengatur irama game, jadi selama
+    // belum ada yang terlihat frame hitam tidak dikirim dan pemuatan berjalan secepat prosesor. Sesudah itu selalu 60 Hz.
+    static bool terlihat = false;
+    if (!terlihat)
+    {
+        const bool hitam = frameHitam(*f) && gameVsync() < 900;
+        if (hitam && f->tekstur.empty()) return g_gsRekam->kembalikan(std::move(f));   // yang membawa tekstur tetap dikirim
+        terlihat = !hitam;
+        if (terlihat) fprintf(stderr, "[mulai] gambar pertama: vsync=%llu detik=%.1f\n", (unsigned long long)gameVsync(), sejakMulai());
+    }
     std::unique_lock<std::mutex> l(g_kunciF);
     g_selesaiF.wait(l, [] { return g_antreF.empty(); });   // penyegaran layar yang mengatur irama game
     g_antreF.push_back({std::move(f)});
@@ -266,9 +278,9 @@ static void profilPutar(bool terus)
     static Slot t[32768]; static ThreadContext c;
     static const int peran[3] = {UTAS_EE, UTAS_GS, UTAS_REKAM}; static const char *nama[3] = {"ee", "vu", "rekam"};
     u32 total[3]{}; u64 awal = 0;
-    for (int ke = 1; ke <= 6;)
+    for (int ke = 1; ke <= 8;)
     {
-        const bool aktif = terus || ukurLambat();
+        const bool aktif = ukurNyala() ? ukurLambat() : terus;   // dengan alat ukur, jatah laporan hanya untuk adegan yang turun
         svcSleepThread(aktif ? 3000000 : 50000000);
         if (aktif && !awal) awal = gameVsync();
         for (int k = 0; k < 3 && aktif; ++k)
@@ -287,7 +299,7 @@ static void profilPutar(bool terus)
             }
             ++total[k];
         }
-        if (total[0] < 2500) continue;
+        if (total[0] < 1500) continue;
         std::vector<uint8_t> o; char b[128];
         int n = snprintf(b, sizeof b, "versi " TEKS(WE_VERSI) " vsync %llu-%llu sampel ee=%u vu=%u rekam=%u\n", (unsigned long long)awal, (unsigned long long)gameVsync(), total[0], total[1], total[2]);
         o.insert(o.end(), b, b + n);
@@ -338,6 +350,7 @@ static std::string cariIso()
 }
 static void utama()
 {
+    g_mulaiTik = armGetSystemTick();
     hostBasis();
     cariKode();
     fprintf(stderr, "World Soccer Winning Eleven 10, versi " TEKS(WE_VERSI) "\n");
@@ -360,7 +373,7 @@ static void utama()
     cfg.fps_counter = s.fps;
     MesaBo2Context vk{};
     const int err = mesabo2_init(&cfg, &vk);
-    fprintf(stderr, "[gpu] mesabo2_init=%d gpu=%s\n", err, err ? "-" : vk.gpu_name);
+    fprintf(stderr, "[gpu] mesabo2_init=%d gpu=%s detik=%.1f\n", err, err ? "-" : vk.gpu_name, sejakMulai());
     logKirim();
     if (err) return pesanLayar("Vulkan gagal disiapkan. Lihat Winning-Switch.log.");
     GpuOpsi o;
@@ -389,7 +402,7 @@ static void utama()
     static volatile int henti = 0;
     utasBuat("ee", UTAS_EE, [] {
         char p[256] = "";
-        if (gameSiap(FOLDER, isoTetap.c_str(), p, sizeof p)) { fprintf(stderr, "[mulai] game berjalan\n"); gameJalan(); }
+        if (gameSiap(FOLDER, isoTetap.c_str(), p, sizeof p)) { fprintf(stderr, "[mulai] game berjalan, detik=%.1f\n", sejakMulai()); gameJalan(); }
         fprintf(stderr, "[galat] game berhenti: %s\n", p);
         henti = 1;
     });
@@ -490,8 +503,8 @@ static void utama()
                 u.pass = g_gpuHitung.pass - passLama; u.pipaBaru = g_gpuHitung.pipaBaru - pipaLama; u.kabur = kabur;
                 ukurCatat(u);
                 // rekaman GS: dua adegan kabur dan tiga adegan lambat lain, tiga frame tiap rekaman
-                static int pitaKabur = 2, pitaLambat = 3; static u64 pitaLagi = 0;
-                if (vs >= pitaLagi && ((kabur && pitaKabur) || (!kabur && ukurLambat() && pitaLambat)))
+                static int pitaKabur = 2, pitaLambat = 2; static u64 pitaLagi = 0;
+                if (vs >= pitaLagi && ((kabur && pitaKabur) || (!kabur && ukurLambat() && seg > 9000 && pitaLambat)))
                 {
                     --(kabur ? pitaKabur : pitaLambat); pitaLagi = vs + 240; g_gsPitaMinta = 3;
                 }

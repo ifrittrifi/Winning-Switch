@@ -117,7 +117,7 @@ namespace
         bool wrapped = false;
     };
 
-    thread_local DispatchHistory g_dispatchHistory;
+    DispatchHistory g_dispatchHistory;   // hanya utas EE; thread_local mahal di Switch dan ini dilewati setiap panggilan
 
     bool computeFileCrc32(const std::string &path, uint32_t &crcOut)
     {
@@ -1669,6 +1669,16 @@ bool PS2Runtime::handleSyscall(uint8_t *rdram, PS2_NE R5900Context *ctx, uint32_
     // Biaya syscall kernel EE (masuk/keluar + pilih thread). Tanpa ini thread game yang saling membangunkan berputar ribuan kali per frame.
     extern int32_t g_anggaranEe;
     g_anggaranEe -= 400;
+    // Utas menganggur middleware suara (CRI) saling membangunkan tanpa henti selama startup: +-1100 putaran per vsync, satu juta
+    // syscall sebelum gambar pertama. Di pertandingan hanya beberapa per vsync. Lewat 30 per vsync, tiap putaran dihitung lebih
+    // lama, jadi waktu PS2 maju sama tetapi putarannya jauh lebih sedikit. Utas lain berprioritas lebih tinggi dan tidak terganggu.
+    if (syscallId == 0x47u)
+    {
+        static uint64_t vsyncLama; static uint32_t putaran;
+        const uint64_t v = m_eeScheduler->currentVSyncTick();
+        if (v != vsyncLama) { vsyncLama = v; putaran = 0; }
+        if (++putaran > 30u) g_anggaranEe -= 40000;
+    }
 #if defined(PS2X_SIM)
     extern void simJejakSyscall(PS2Runtime &, uint32_t, uint32_t, uint32_t);
     simJejakSyscall(*this, syscallId, getRegU32(ctx, 31), getRegU32(ctx, 4));
@@ -2477,8 +2487,10 @@ void PS2Runtime::removeEeExitHandlers(int threadId)
     m_eeExitHandlers.erase(threadId);
 }
 
+static std::atomic<bool> g_syscallDiganti[256];   // supaya syscall biasa tidak mengunci hanya untuk tahu bahwa ia tidak diganti
 bool PS2Runtime::findEeSyscallOverride(uint32_t syscallNumber, uint32_t &handler) const
 {
+    if (syscallNumber < 256u ? !g_syscallDiganti[syscallNumber].load(std::memory_order_acquire) : false) return false;
     std::lock_guard lock(m_eeKernelStateMutex);
     const auto it = m_eeSyscallOverrides.find(syscallNumber);
     if (it == m_eeSyscallOverrides.end())
@@ -2504,6 +2516,7 @@ void PS2Runtime::setEeSyscallOverride(uint8_t *rdram, uint32_t syscallNumber, ui
     else
     {
         m_eeSyscallOverrides[syscallNumber] = handler;
+        if (syscallNumber < 256u) g_syscallDiganti[syscallNumber].store(true, std::memory_order_release);
     }
     if (!rdram || address < 0 || address + 4 > kMirrorLimit)
     {

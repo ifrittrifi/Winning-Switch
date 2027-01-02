@@ -827,15 +827,18 @@ struct GsRekam::Isi
             const uint32_t hb = std::max<uint32_t>(tw / b.hw, 1);
             const uint32_t bx = ofs % hb * b.hw, by = ofs / hb * b.hh;
             (void)bw;
+            const uint32_t bait = b.bit / 8;                              // 16, 24, atau 32 bit
+            balik.assign(size_t(w) * h * bait, 0);
             for (uint32_t y = 0; y < h; ++y)
-                for (uint32_t x = 0; x < w; ++x)
-                {
-                    const size_t i = (size_t(by + y0 + y) * tw + bx + x0 + x) * 4;
-                    uint32_t c = 0;
-                    if (i + 4 <= fotoRgba.size()) std::memcpy(&c, fotoRgba.data() + i, 4);
-                    if (b.bit == 16) { const uint16_t v = uint16_t((c >> 3 & 31) | (c >> 11 & 31) << 5 | (c >> 19 & 31) << 10 | (c >> 31) << 15); balik.insert(balik.end(), reinterpret_cast<const uint8_t *>(&v), reinterpret_cast<const uint8_t *>(&v) + 2); }
-                    else balik.insert(balik.end(), reinterpret_cast<const uint8_t *>(&c), reinterpret_cast<const uint8_t *>(&c) + b.bit / 8);
-                }
+            {
+                const size_t i = (size_t(by + y0 + y) * tw + bx + x0) * 4;
+                if (i >= fotoRgba.size()) break;
+                const uint8_t *m = fotoRgba.data() + i; uint8_t *k = balik.data() + size_t(y) * w * bait;
+                const uint32_t n = uint32_t(std::min<size_t>(w, (fotoRgba.size() - i) / 4));
+                if (bait == 4) std::memcpy(k, m, size_t(n) * 4);
+                else if (bait == 3) for (uint32_t x = 0; x < n; ++x, m += 4, k += 3) { k[0] = m[0]; k[1] = m[1]; k[2] = m[2]; }
+                else if (bait == 2) for (uint32_t x = 0; x < n; ++x, m += 4) { const uint16_t v = uint16_t(m[0] >> 3 | (m[1] >> 3) << 5 | (m[2] >> 3) << 10 | (m[3] >> 7) << 15); std::memcpy(k + size_t(x) * 2, &v, 2); }
+            }
             return;
         }
         perluDaerah(psm, bp, bw, x0, y0, w, h);

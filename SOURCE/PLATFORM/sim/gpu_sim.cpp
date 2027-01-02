@@ -49,6 +49,13 @@ static bool gambar(const GpFrame *f, int baca)
 }
 static bool bacaTarget(void *, std::unique_ptr<GpFrame> f, int t, std::vector<uint8_t> &o) { const bool ok = gambar(f.get(), t); g_gsRekam->kembalikan(std::move(f)); return ok && gpuAmbilBaca(o); }
 static bool g_kosong;
+static bool belumTerlihat(const GpFrame &f)   // sama dengan kirimFrame di host_switch.cpp
+{
+    static bool terlihat = std::getenv("PUTAR") != nullptr; static int n;
+    if (!terlihat && frameHitam(f) && n < 900) { ++n; return f.tekstur.empty(); }
+    if (!terlihat) { terlihat = true; std::fprintf(stderr, "[mulai] gambar pertama sesudah %d frame hitam\n", n); }
+    return false;
+}
 bool gpuSimMulai(int skala, bool keduanya)
 {
     if (std::getenv("LEBAR")) { extern float g_lebarX; g_lebarX = 0.75f; }
@@ -91,10 +98,10 @@ void gpuSimVsync(uint64_t dispfb, uint64_t display)
 {
     if (!g_gsRekam) return;
     static int j = -1;
-    if (j < 0) { j = std::getenv("JALUR") ? 1 : 0; if (j) { extern PS2Memory *g_memSim; jalurMulai(*g_memSim, [](std::unique_ptr<GpFrame> f) { if (!g_kosong) gambar(f.get(), -1); g_gsRekam->kembalikan(std::move(f)); }); extern PS2Runtime *g_rtSim; if (std::getenv("IOP_PISAH")) g_rtSim->iopParalelMulai(); } }
+    if (j < 0) { j = std::getenv("JALUR") ? 1 : 0; if (j) { extern PS2Memory *g_memSim; jalurMulai(*g_memSim, [](std::unique_ptr<GpFrame> f) { if (!belumTerlihat(*f) && !g_kosong) gambar(f.get(), -1); g_gsRekam->kembalikan(std::move(f)); }); extern PS2Runtime *g_rtSim; if (std::getenv("IOP_PISAH")) g_rtSim->iopParalelMulai(); } }
     if (j) { jalurVsync(dispfb, display); return; }
     auto f = g_gsRekam->selesai(dispfb, display);
-    if (!g_kosong) gambar(f.get(), -1);
+    if (!belumTerlihat(*f) && !g_kosong) gambar(f.get(), -1);
     g_gsRekam->kembalikan(std::move(f));
     g_gsRekam->pitaMulai();
 }

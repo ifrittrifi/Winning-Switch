@@ -21,14 +21,10 @@ layout(set = 1, binding = 0) uniform sampler2D tujuan;   // salinan target, hany
 layout(push_constant) uniform P { vec4 skala; vec4 fogcol; } p;
 const float S = 255.0 / 128.0;
 void main() {
-    if ((KHUSUS & 64) != 0) {                             // KH_PULIH: kembalikan piksel yang ditolak DATE, dari salinan di slot 0
-        vec4 d = texelFetch(tex, ivec2(gl_FragCoord.xy), 0);
-        if ((d.a > 0.998) != ((KHUSUS & 2) != 0)) discard;
-        keluar = d;
-        return;
-    }
     if ((KHUSUS & 6) != 0) {
-        bool satu = texelFetch(tujuan, ivec2(gl_FragCoord.xy), 0).a > 0.998;   // alfa target disimpan a/128: bit 7 menyala = 1.0
+        float ad = texelFetch(tujuan, ivec2(gl_FragCoord.xy), 0).a;
+        bool satu = ad > 0.998;                           // alfa target disimpan a/128: bit 7 menyala = 1.0
+        if ((KHUSUS & 64) != 0) satu = satu || floor(ad * 128.0 + 0.5) < float(AREF);   // KH_TOPENG
         if (satu == ((KHUSUS & 2) != 0)) discard;
     }
     vec3 c = warna.rgb;

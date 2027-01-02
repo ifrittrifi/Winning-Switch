@@ -3,6 +3,7 @@
 #include "runtime/ps2_memory.h"
 #include "utas.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <cstdlib>
@@ -15,19 +16,30 @@ extern GsRekam *g_gsRekam;
 JalurHitung g_jalurHitung;
 namespace
 {
+using BaitMentah = std::vector<uint8_t, TanpaNol<uint8_t>>;   // tumbuh tanpa mengisi nol
 struct Kerja { int jenis; std::vector<uint8_t> d; uint64_t a = 0, b = 0; };   // 0 VIF1, 1 GIF, 2 vsync, 3 berhenti
 std::mutex kunci; std::condition_variable adaKerja, selesai;
 std::deque<Kerja> antre; std::vector<std::vector<uint8_t>> bekas;
 int vsyncTertunda, menunggu; bool sibuk, aktif, tidur = true; size_t byteAntre;
 PS2Memory *memori; std::function<void(std::unique_ptr<GpFrame>)> penerima;
-thread_local bool diJalur;
+// "Apakah ini utas jalur?" ditanyakan di setiap paket; thread_local lewat emutls mahal di Switch, penunjuk TLS cukup satu instruksi.
+inline const void *utasIni()
+{
+#if defined(__SWITCH__)
+    const void *p; __asm__("mrs %0, tpidrro_el0" : "=r"(p)); return p;
+#else
+    return __builtin_thread_pointer();
+#endif
+}
+std::atomic<const void *> utasJalur{nullptr};
+inline bool diJalur() { return utasJalur.load(std::memory_order_relaxed) == utasIni(); }
 uint64_t ns();
 // ---- tahap kedua: perekam GS di utas sendiri ----
 // VU1 dan perekam tidak saling membaca, jadi paket GIF cukup disalin ke tumpukan dan diurai di inti lain.
-struct Tumpuk { std::vector<uint8_t> d; bool vsync = false, henti = false; uint64_t a = 0, b = 0; };
+struct Tumpuk { BaitMentah d; bool vsync = false, henti = false; uint64_t a = 0, b = 0; };
 std::mutex kunciR; std::condition_variable adaR, habisR;
-std::deque<Tumpuk> antreR; std::vector<std::vector<uint8_t>> bekasR;
-std::vector<uint8_t> susun;                                   // milik utas jalur
+std::deque<Tumpuk> antreR; std::vector<BaitMentah> bekasR;
+BaitMentah susun;                                   // milik utas jalur
 bool tidurR = false, sibukR = false, ditungguR = false, duaUtas = false;
 void kirimR(Tumpuk &&t)
 {
@@ -47,7 +59,7 @@ uint64_t ns() { return uint64_t(std::chrono::duration_cast<std::chrono::nanoseco
 
 void putar()
 {
-    diJalur = true;
+    utasJalur = utasIni();
     std::unique_lock<std::mutex> l(kunci);
     for (;;)
     {
@@ -124,7 +136,7 @@ void jalurMulai(PS2Memory &m, std::function<void(std::unique_ptr<GpFrame>)> t)
 }
 bool jalurPaket(const uint8_t *d, uint32_t n, bool vu1)
 {
-    if (!duaUtas || !diJalur) return false;
+    if (!duaUtas || !diJalur()) return false;
     const size_t o = susun.size(), m = 16 + ((size_t(n) + 15) & ~size_t(15));
     if (susun.capacity() < o + m) susun.reserve(std::max(o + m, size_t(160) << 10));
     susun.resize(o + m);
@@ -142,7 +154,7 @@ void jalurBerhenti()
     if (duaUtas) { Tumpuk t; t.henti = true; std::lock_guard<std::mutex> l(kunciR); antreR.push_back(std::move(t)); adaR.notify_one(); }
     aktif = false;
 }
-bool jalurAktif() { return aktif && !diJalur; }
+bool jalurAktif() { return aktif && !diJalur(); }
 std::vector<uint8_t> jalurPenyangga()
 {
     std::vector<uint8_t> v;

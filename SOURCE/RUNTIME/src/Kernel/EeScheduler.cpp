@@ -1850,6 +1850,14 @@ void EeScheduler::applyPendingPreemption()
 void EeScheduler::processPendingEvents()
 {
     assertExecutor();
+    // Dipanggil dua kali tiap syscall. Bila tidak ada tenggat, interupsi, atau kiriman, tidak ada yang perlu dikunci.
+    const uint64_t tenggat = m_nextDeadlineCycle.load(std::memory_order_acquire);
+    if (!m_checkpointPending.load(std::memory_order_acquire) && m_pendingEeTimerInterrupts == 0u && (tenggat == 0u || m_eeCycle < tenggat) &&
+        !m_stopRequested.load(std::memory_order_acquire))
+    {
+        applyPendingPreemption();
+        return;
+    }
     processDueDeadlines();
     const uint32_t timerInterrupts = m_pendingEeTimerInterrupts;
     m_pendingEeTimerInterrupts = 0u;
@@ -1860,14 +1868,19 @@ void EeScheduler::processPendingEvents()
             dispatchIrq(false, 9u + timer);
         }
     }
-    std::deque<EeEvent> pending;
+    bool adaKiriman;
+    { std::lock_guard lock(m_eventMutex); adaKiriman = !m_events.empty(); }
+    if (adaKiriman)
     {
-        std::lock_guard lock(m_eventMutex);
-        pending.swap(m_events);
-    }
-    for (const EeEvent &event : pending)
-    {
-        processEvent(event);
+        std::deque<EeEvent> pending;
+        {
+            std::lock_guard lock(m_eventMutex);
+            pending.swap(m_events);
+        }
+        for (const EeEvent &event : pending)
+        {
+            processEvent(event);
+        }
     }
 
     {

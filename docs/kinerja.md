@@ -109,10 +109,21 @@ selebrasi tetap hitam, jadi dugaan REGION_CLAMP salah. Saat turun ee=17,2 dan gs
 - Saat fps turun di bawah 55, utas EE dan VU dicuplik otomatis (baris `[profil0]`/`[profil1]`, paling banyak tiga laporan). Cocokkan
   dengan `.map.gz` dari build yang sama.
 
-## Latar hitam pada efek kabur (selebrasi, close-up)
+## Setelah laporan 03d0e1e (dua laporan alat ukur)
 
-- [T] Laporan Switch 03d0e1e: semua tahap benar sampai gambar kabur selesai; latar menjadi hitam hanya pada tahap tempel terakhir.
-- [T] Dua dugaan sebelumnya (batas koordinat lewat push constant; membaca target langsung) salah: memperbaikinya tidak mengubah apa pun.
-- [D] Gambar tempel adalah satu-satunya yang membaca dua slot tekstur sekaligus (sumber + uji alfa tujuan). Kini dipecah dua, masing-masing
-  hanya memakai slot 0 yang terbukti jalan, dan batas koordinatnya dipotong di geometri sehingga tidak ada pipeline baru tiap frame.
-- [S] Di PC hasilnya sama dengan sebelumnya kecuali satu garis piksel di tepi. Belum terbukti di Switch.
+**Latar hitam pada efek kabur.** [T] Adegan kabur yang menempel latar dengan uji alfa tetapi tanpa REGION_CLAMP benar di Switch
+(`tahap_24932`); yang memakai REGION_CLAMP hitam (`tahap_24517`), padahal langkah lainnya sama. Jadi pembatasan koordinat di shader yang gagal di
+driver Switch. Perbaikan: sprite dipotong tepat di batasnya pada geometri (`gs_rekam.cpp`, case 6), shader tidak membatasi apa pun.
+[S] benar di PC; [D] di Switch sampai ada laporan berikutnya. Dugaan lama (push constant, membaca target langsung) terbukti salah.
+
+**Waktu GPU di laporan terlalu kecil 1,63 kali.** [T] Jeda antarframe 24 ms padahal tertulis 14,6 ms dan hanya GPU yang menahan; NVK melaporkan
+1 ns per tik, jam Tegra X1 614,4 MHz. Sudah dikoreksi di `gpu_vk.cpp`. Angka GPU sebelum versi ini harus dikali 1,63.
+
+| Gejala di Switch [T] | Sebab | Perubahan |
+|---|---|---|
+| selebrasi kabur 45-56 fps, GPU +-24 ms | 9-10 kali menggambar selayar, tiap kali dengan salinan | blur dan topeng dihitung sekali jalan (`shader/kabur.frag`): 9 pass menjadi 4 |
+| sendatan 20-75 ms tepat tiap 64 frame | tekstur lama dihancurkan sekaligus | tekstur disimpan dan dipakai ulang per ukuran |
+| startup 13,8 fps selama 10 detik | utas menganggur CRI: satu juta syscall sebelum gambar pertama | putaran menganggur dihitung lebih lama; syscall tanpa kunci dan malloc; frame hitam tidak dikirim ke layar |
+| tayangan ulang 47-55 fps, EE 15-20 ms | +-13% waktu EE untuk kunci dan malloc bersama | kolam memori tanpa kunci (`kolam_memori.cpp`), tanpa emutls di jalur paket |
+| profil alat ukur kosong di adegan berat | jatah habis saat pemuatan | hanya mencuplik saat fps turun |
+
