@@ -108,3 +108,11 @@ selebrasi tetap hitam, jadi dugaan REGION_CLAMP salah. Saat turun ee=17,2 dan gs
 - **Layar logo**: dikenali dari latar bertepi polos; logo tetap 4:3 di tengah, latarnya disambung ke tepi.
 - Saat fps turun di bawah 55, utas EE dan VU dicuplik otomatis (baris `[profil0]`/`[profil1]`, paling banyak tiga laporan). Cocokkan
   dengan `.map.gz` dari build yang sama.
+
+## Latar hitam pada efek kabur (selebrasi, close-up)
+
+- [T] Laporan Switch 03d0e1e: semua tahap benar sampai gambar kabur selesai; latar menjadi hitam hanya pada tahap tempel terakhir.
+- [T] Dua dugaan sebelumnya (batas koordinat lewat push constant; membaca target langsung) salah: memperbaikinya tidak mengubah apa pun.
+- [D] Gambar tempel adalah satu-satunya yang membaca dua slot tekstur sekaligus (sumber + uji alfa tujuan). Kini dipecah dua, masing-masing
+  hanya memakai slot 0 yang terbukti jalan, dan batas koordinatnya dipotong di geometri sehingga tidak ada pipeline baru tiap frame.
+- [S] Di PC hasilnya sama dengan sebelumnya kecuali satu garis piksel di tepi. Belum terbukti di Switch.

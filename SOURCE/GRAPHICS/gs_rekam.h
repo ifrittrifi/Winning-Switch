@@ -18,7 +18,7 @@ struct GpVertex            // 28 byte
 
 enum : uint8_t { CAMPUR_MATI, CAMPUR_BIASA, CAMPUR_TAMBAH, CAMPUR_TETAP, CAMPUR_TAMBAH_TETAP };   // (Cs-Cd)*As+Cd ; Cs*As+Cd ; sama dengan FIX
 enum : uint8_t { TULIS_SEMUA = 1, TULIS_ALFA = 2, TULIS_WARNA = 3 };  // GpKunciPipa::alfaTulis (FBMSK)
-enum : uint8_t { KH_FBA = 1, KH_DATE0 = 2, KH_DATE1 = 4, KH_KLEM = 8, KH_ALFA16 = 16, KH_DARI_TARGET = 32 };   // GpKunciPipa::khusus
+enum : uint8_t { KH_FBA = 1, KH_DATE0 = 2, KH_DATE1 = 4, KH_KLEM = 8, KH_ALFA16 = 16, KH_DARI_TARGET = 32, KH_PULIH = 64 };   // GpKunciPipa::khusus
 enum : uint8_t { Z_MATI, Z_SELALU, Z_GEQUAL, Z_GREATER };
 
 struct GpKunciPipa
@@ -36,6 +36,7 @@ struct GpGambar
     GpKunciPipa pipa;
     uint8_t target;        // indeks GpFrame::target
     uint8_t foto;          // 1 = tekstur warna langsung (foto layar), bukan palet
+    uint8_t lebarLog = 0, tinggiLog = 0;   // log2 ukuran tekstur menurut TEX0
     uint8_t jalur;         // 1 = lewat VU1 (PATH1), 0 = langsung
     uint8_t sampler;       // bit0 clamp U, bit1 clamp V, bit2 linear, bit3 mip
     uint16_t x0, y0, x1, y1;                                          // gunting (x1,y1 eksklusif)

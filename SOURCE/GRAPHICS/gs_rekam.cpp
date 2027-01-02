@@ -507,6 +507,7 @@ struct GsRekam::Isi
     {
         kotor = false;
         const Konteks &c = ctx[prim >> 9 & 1];
+        batasS = batasT = 1e9f;
         GpGambar d{};
         const uint32_t fbp = c.frame & 0x1FF, fbw = c.frame >> 16 & 63, fpsm = c.frame >> 24 & 63, fbmsk = c.frame >> 32;
         const uint32_t zbp = c.zbuf & 0x1FF, zpsm = (c.zbuf >> 24 & 15) | 48; const bool zmsk = c.zbuf >> 32 & 1;
@@ -576,7 +577,16 @@ struct GsRekam::Isi
             }
             d.sampler = uint8_t((wu == 1 || wu == 2) | (wv == 1 || wv == 2) << 1 | (mmag || mmin == 1 || (mmin & 4)) << 2 | (mmin >= 2 && (c.tex1 >> 2 & 7) ? 8 : 0));
             d.tekstur = cariTekstur(c.tex0, c.tex1);
+            d.lebarLog = uint8_t(std::min<uint32_t>(c.tex0 >> 26 & 15, 10)); d.tinggiLog = uint8_t(std::min<uint32_t>(c.tex0 >> 30 & 15, 10));
             if (d.tekstur >> 63 && p.tcc) p.khusus |= KH_DARI_TARGET;
+            if (d.tekstur >> 63 && (p.khusus & KH_KLEM) && (prim & 0x107) == 0x106)
+            {
+                // Efek kabur mengubah batas ini tiap frame. Petaknya dipotong tepat di batas (lihat case 6), jadi shader
+                // tidak perlu membatasi apa pun dan tidak perlu pipeline baru per nilai.
+                if (wu == 2) batasS = (float(p.klemU) + 0.5f) / float(1u << p.texLW);
+                if (wv == 2) batasT = (float(p.klemV) + 0.5f) / float(1u << p.texLH);
+                p.khusus &= ~KH_KLEM; p.klemU = p.klemV = 0; p.texLW = p.texLH = 0;
+            }
             { const uint32_t ps = c.tex0 >> 20 & 63; d.foto = ps == CT32 || ps == CT24 || ps == CT16 || ps == CT16S; }
             skalaU = 1.0f / (16.0f * float(1u << std::min<uint32_t>(c.tex0 >> 26 & 15, 10)));
             skalaV = 1.0f / (16.0f * float(1u << std::min<uint32_t>(c.tex0 >> 30 & 15, 10)));
@@ -588,7 +598,7 @@ struct GsRekam::Isi
         st = d;
     }
     uint8_t jalur = 0;
-    float skalaU = 1, skalaV = 1;
+    float skalaU = 1, skalaV = 1, batasS = 1e9f, batasT = 1e9f;
     bool samaDraw(const GpGambar &a, const GpGambar &b)
     {
         return a.pipa == b.pipa && a.target == b.target && a.jalur == b.jalur && a.sampler == b.sampler && a.x0 == b.x0 && a.y0 == b.y0 && a.x1 == b.x1 && a.y1 == b.y1 && a.fogcol == b.fogcol && a.tekstur == b.tekstur && a.tetap == b.tetap;
@@ -660,6 +670,29 @@ struct GsRekam::Isi
                 const float bs = prim & 0x100 ? b.s : b.s / b.q, bt = prim & 0x100 ? b.t : b.t / b.q;
                 const float xs[2] = {a.x, b.x}, ys[2] = {a.y, b.y}, ss[2] = {a.s, bs}, ts[2] = {a.t, bt};
                 for (int i = 0; i < 4; ++i) { q[i].x = xs[i & 1]; q[i].y = ys[i >> 1]; q[i].s = ss[i & 1]; q[i].t = ts[i >> 1]; q[i].q = 1.0f; }
+                if (ss[0] > batasS || ss[1] > batasS || ts[0] > batasT || ts[1] > batasT)
+                {
+                    // Potong di batas REGION_CLAMP: bagian di luarnya memakai koordinat tepi yang tetap.
+                    struct Sisi { float p0, p1, u0, u1; } sx[2], sy[2];
+                    auto potong = [](float p0, float p1, float u0, float u1, float batas, Sisi *o) {
+                        if (u0 <= batas && u1 <= batas) { o[0] = {p0, p1, u0, u1}; return 1; }
+                        if (u0 >= batas && u1 >= batas) { o[0] = {p0, p1, batas, batas}; return 1; }
+                        const float pt = p0 + (p1 - p0) * (batas - u0) / (u1 - u0);
+                        o[0] = {p0, pt, std::min(u0, batas), batas}; o[1] = {pt, p1, batas, std::min(u1, batas)};
+                        return 2;
+                    };
+                    const int nx = potong(xs[0], xs[1], ss[0], ss[1], batasS, sx), ny = potong(ys[0], ys[1], ts[0], ts[1], batasT, sy);
+                    for (int iy = 0; iy < ny; ++iy) for (int ix = 0; ix < nx; ++ix)
+                    {
+                        for (int i = 0; i < 4; ++i) { q[i].x = i & 1 ? sx[ix].p1 : sx[ix].p0; q[i].s = i & 1 ? sx[ix].u1 : sx[ix].u0; q[i].y = i >> 1 ? sy[iy].p1 : sy[iy].p0; q[i].t = i >> 1 ? sy[iy].u1 : sy[iy].u0; }
+                        const uint32_t m = uint32_t(f.titik.size());
+                        f.titik.insert(f.titik.end(), q, q + 4);
+                        const uint32_t i[6] = {m, m + 1, m + 2, m + 2, m + 1, m + 3};
+                        tambahIndeks(i, 6);
+                    }
+                    nAntre = 0;
+                    return;
+                }
                 const uint32_t m = uint32_t(f.titik.size());
                 f.titik.insert(f.titik.end(), q, q + 4);
                 const uint32_t i[6] = {m, m + 1, m + 2, m + 2, m + 1, m + 3};

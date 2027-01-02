@@ -333,19 +333,25 @@ void ukurMulaiFrame(VkCommandBuffer cmd, unsigned slot)
         vkCmdClearColorImage_(cmd, tahapG.g, L_DST, &c, 1, &r);
     }
 }
+void potretTahap(VkCommandBuffer cmd, const TargetG &t, const Gambar &g, VkImageLayout tata0);
 // Dipanggil tepat sesudah render pass target ini berakhir (tata letaknya masih L_COLOR).
 void ukurPass(VkCommandBuffer cmd, unsigned slot, int i, const TargetG &t)
 {
     if (!sk_) return;
     tikTulis(cmd, slot, i);
-    if (!sk_->tahap || petak >= 32) return;
-    halang(cmd, t.warna.g, L_COLOR, L_SRC, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    potretTahap(cmd, t, t.warna, L_COLOR);
+}
+void potretTahap(VkCommandBuffer cmd, const TargetG &t, const Gambar &g, VkImageLayout tata0)
+{
+    if (!sk_ || !sk_->tahap || petak >= 32) return;
+    const VkPipelineStageFlags semua = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT; const VkAccessFlags ma = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    halang(cmd, g.g, tata0, L_SRC, semua, ma, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
     VkImageBlit b{}; b.srcSubresource = b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
     b.srcOffsets[1] = {int32_t(std::min(t.w, 512u) * uint32_t(opsi.skala)), int32_t(std::min(t.h, 448u) * uint32_t(opsi.skala)), 1};
     const int32_t x = int32_t(petak % 8) * 256, y = int32_t(petak / 8) * 224;
     b.dstOffsets[0] = {x, y, 0}; b.dstOffsets[1] = {x + 256, y + 224, 1};
-    vkCmdBlitImage_(cmd, t.warna.g, L_SRC, tahapG.g, L_DST, 1, &b, VK_FILTER_LINEAR);
-    halang(cmd, t.warna.g, L_SRC, L_COLOR, S_TRF, 0, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    vkCmdBlitImage_(cmd, g.g, L_SRC, tahapG.g, L_DST, 1, &b, VK_FILTER_LINEAR);
+    halang(cmd, g.g, L_SRC, tata0, S_TRF, 0, semua, ma);
     ++petak;
 }
 void keBuf(VkCommandBuffer cmd, const Gambar &g, const Penyangga &b)
@@ -359,7 +365,7 @@ void keBuf(VkCommandBuffer cmd, const Gambar &g, const Penyangga &b)
 // Salinan sebagian target, untuk gambar yang membaca target yang sedang ditulisnya (DATE, tekstur = target sendiri).
 bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
 {
-    if (!t.salin.g && !buatGambar(t.salin, t.warna.w, t.warna.h, 1, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
+    if (!t.salin.g && !buatGambar(t.salin, t.warna.w, t.warna.h, 1, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) return false;
     halang(cmd, t.warna.g, t.dibaca ? L_BACA : L_COLOR, L_SRC, S_COLOR | S_FRAG | S_TRF, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
     halang(cmd, t.salin.g, t.salinSiap ? L_BACA : VK_IMAGE_LAYOUT_UNDEFINED, L_DST, S_FRAG | S_TRF, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
     VkImageCopy c{}; c.srcSubresource = c.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
@@ -566,9 +572,10 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         vkCmdBindIndexBuffer_(cmd, s.indeks.b, 0, VK_INDEX_TYPE_UINT32);
         // Daerah target (satuan GS) yang dibaca sebuah gambar.
         auto daerahBaca = [&](const GpGambar &d, const TargetG &x, float &a, float &b, float &c, float &e) {
-            const float tw = float(1u << d.pipa.texLW), th = float(1u << d.pipa.texLH);
+            const float tw = float(1u << d.lebarLog), th = float(1u << d.tinggiLog);
             a = float(x.w); b = float(x.h); c = e = 0;
-            bool tahu = (d.pipa.khusus & KH_KLEM) != 0;
+            bool tahu = (d.sampler & 3) == 3;                // berulang = bisa membaca mana saja
+            const float ku = d.pipa.khusus & KH_KLEM ? float(d.pipa.klemU) : 1e9f, kv = d.pipa.khusus & KH_KLEM ? float(d.pipa.klemV) : 1e9f;
             for (uint32_t i = d.awal; tahu && i < d.awal + d.jumlah; ++i)
             {
                 const GpVertex &v = f->titik[f->indeks[i]];
@@ -576,7 +583,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 const float u = v.s / v.q * tw, w = v.t / v.q * th;
                 a = std::min(a, u); b = std::min(b, w); c = std::max(c, u); e = std::max(e, w);
             }
-            if (tahu) { a = std::min(a, float(d.pipa.klemU)) - 2; b = std::min(b, float(d.pipa.klemV)) - 2; c = std::min(c, float(d.pipa.klemU)) + 2; e = std::min(e, float(d.pipa.klemV)) + 2; }
+            if (tahu) { a = std::min(a, ku) - 2; b = std::min(b, kv) - 2; c = std::min(c, ku) + 2; e = std::min(e, kv) + 2; }
             else { a = b = 0; c = float(x.w); e = float(x.h); }
             a = std::max(a, 0.0f); b = std::max(b, 0.0f); c = std::min(c, float(x.w)); e = std::min(e, float(x.h));
         };
@@ -664,7 +671,21 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 ++g_gpuHitung.gambar;
                 continue;
             }
-            const VkPipeline p = cariPipa(d.pipa);
+#if defined(PS2X_SIM)
+            if (static const bool lap = std::getenv("LAPOR_ISI"); lap)   // isi setiap gambar, untuk membedah satu frame
+            {
+                const GpKunciPipa &q = d.pipa; const GpVertex &v0 = f->titik[f->indeks[d.awal]], &v1 = f->titik[f->indeks[d.awal + d.jumlah - 1]];
+                std::fprintf(stderr, "[isi] f%llu pass%u tgt%d gunting=%u,%u..%u,%u tri=%u x=%.1f..%.1f y=%.1f..%.1f rgba=%d,%d,%d,%d uv=%.3f,%.3f..%.3f,%.3f q=%.3g campur=%d/%d z=%d/%d atst=%d,%d tfx=%d/%d khusus=%d alfa=%d klem=%d,%d samp=%d tek=%s%llx\n", (unsigned long long)detak, g_gpuHitung.pass, kini, d.x0, d.y0, d.x1, d.y1, d.jumlah / 3, v0.x, v1.x, v0.y, v1.y, v0.rgba[0], v0.rgba[1], v0.rgba[2], v0.rgba[3], v0.s / v0.q, v0.t / v0.q, v1.s / v1.q, v1.t / v1.q, v0.q, q.campur, d.tetap, q.zUji, q.zTulis, q.atst, q.aref, q.tfx, q.tcc, q.khusus, q.alfaTulis, q.klemU, q.klemV, d.sampler, sendiri ? "sendiri:" : lewatSalin ? "salin:" : dariTarget ? "target:" : "", (unsigned long long)(dariTarget ? it : d.tekstur));
+            }
+#endif
+            // Menempel tekstur sambil menguji alfa tujuan dalam satu shader menghasilkan hitam di Switch (laporan 03d0e1e, tahap
+            // terakhir efek kabur), padahal masing-masing benar: itu satu-satunya gambar yang memakai dua slot tekstur. Jadi dipecah, masing-masing hanya memakai slot 0:
+            // tempel semuanya, lalu kembalikan piksel yang ditolak dari salinan.
+            const GpKunciPipa &q = d.pipa;
+            const bool pecah = (q.khusus & (KH_DATE0 | KH_DATE1)) && d.tekstur && !sendiri && q.campur == CAMPUR_MATI && q.alfaTulis == TULIS_SEMUA && !q.zTulis && q.zUji <= Z_SELALU && q.atst <= 1;
+            GpKunciPipa kunci = q;
+            if (pecah) kunci.khusus &= ~(KH_DATE0 | KH_DATE1);
+            const VkPipeline p = cariPipa(kunci);
             if (!p) continue;
             if (p != pk) { pk = p; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p); }
             VkDescriptorSet ds = setPutih;
@@ -692,6 +713,24 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32, c);
             }
             vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
+            if (pecah)
+            {
+                TargetG &x = target[kini];
+                if (sk_ && sk_->tahap)                       // alat ukur: potret salinan sumber dan hasil tempel sendiri-sendiri
+                {
+                    vkCmdEndRenderPass_(cmd);
+                    if (lewatSalin) potretTahap(cmd, target[it], target[it].salin, L_BACA);
+                    potretTahap(cmd, x, x.warna, L_COLOR);
+                    VkRenderPassBeginInfo bi{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
+                    bi.renderPass = pass; bi.framebuffer = x.fb; bi.renderArea.extent = {x.warna.w, x.warna.h};
+                    vkCmdBeginRenderPass_(cmd, &bi, VK_SUBPASS_CONTENTS_INLINE);
+                }
+                GpKunciPipa b{}; b.campur = CAMPUR_MATI; b.zUji = q.zUji; b.alfaTulis = TULIS_SEMUA; b.garis = q.garis;
+                b.khusus = uint8_t(KH_PULIH | (q.khusus & (KH_DATE0 | KH_DATE1)));
+                if (!x.setSalin[0]) setBaru(x.setSalin[0], nullptr, x.salin.v, sampler[0]);
+                sk = x.setSalin[0]; vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 0, 1, &sk, 0, nullptr);
+                if (const VkPipeline pb = cariPipa(b)) { pk = pb; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pb); vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0); }
+            }
             ++g_gpuHitung.gambar;
         }
         if (kini >= 0) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, target[kini]); }
