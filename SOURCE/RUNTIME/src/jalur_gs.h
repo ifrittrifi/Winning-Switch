@@ -1,7 +1,7 @@
 // Jalur VIF1 -> VU1 -> GS di utas sendiri. EE hanya menyerahkan salinan rantai DMA; semua keadaan VIF1/VU1/GIF
 // dimiliki utas ini selama aktif. Panggil jalurTunggu() sebelum EE menyentuh memori VU1 atau FIFO secara langsung.
 #pragma once
-#include "runtime/bait_mentah.h"
+#include "../include/runtime/bait_mentah.h"   // relatif: host_switch.cpp dikompilasi tanpa -I RUNTIME/include
 #include <cstdint>
 #include <functional>
 #include <memory>
