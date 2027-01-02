@@ -1,4 +1,4 @@
-#include "citra.h"
+#include "disc/citra.h"
 #include <algorithm>
 #include <cctype>
 #include <cstdio>

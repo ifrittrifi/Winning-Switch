@@ -1,6 +1,6 @@
 #include "Common.h"
 #include "RPC.h"
-#include "../../ps2_iop_transport.h"
+#include "iop/ps2_iop_transport.h"
 
 namespace ps2_syscalls
 {

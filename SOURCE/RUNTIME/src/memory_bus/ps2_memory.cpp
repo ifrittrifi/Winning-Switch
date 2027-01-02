@@ -13,7 +13,7 @@
 #include <vector>
 
 #include "gs_rekam.h"
-#include "jalur_gs.h"
+#include "gs/jalur_gs.h"
 extern GsRekam *g_gsRekam;
 #if defined(PS2X_SIM)
 uint64_t g_sidikGif; bool g_sidikGifNyala = std::getenv("SIDIK_GIF") != nullptr;

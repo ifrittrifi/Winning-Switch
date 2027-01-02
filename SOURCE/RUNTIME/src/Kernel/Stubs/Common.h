@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../citra.h"
+#include "disc/citra.h"
 #include "ps2_stubs.h"
 #include "ps2_log.h"
 #include "ps2_runtime.h"

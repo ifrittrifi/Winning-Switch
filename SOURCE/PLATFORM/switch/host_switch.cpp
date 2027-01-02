@@ -1,6 +1,6 @@
 // World Soccer Winning Eleven 10 untuk Switch: utas, layar (MesaBO2/Vulkan), suara, pad, dan log.
 // Inti 0: layar. Inti 1: CPU PS2. Inti 2: VU1 + daftar gambar + suara.
-// Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/Winning-Switch/Winning-Switch.log
+// Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/Winning-Switch/log/Winning-Switch.log
 #include <atomic>
 #include <cmath>
 #include <mesabo2/mesabo2.h>
@@ -21,13 +21,18 @@
 #include <strings.h>
 #include <vector>
 #include "gpu_vk.h"
-#include "jalur_gs.h"
-#include "utas.h"
+#include "gs/jalur_gs.h"
+#include "system/utas.h"
 #include "jembatan.h"
 #include "ukur.h"
 #include "config.h"
 
 #define FOLDER "/switch/Winning-Switch"
+// Susunan di kartu SD: NRO dan config.ini di folder utama, sisanya per jenis.
+#define FOLDER_GAME FOLDER "/game"         // ISO dan disc/ (salinan berkas kecil)
+#define FOLDER_SHADER FOLDER "/shaders"    // pipa.bin
+#define FOLDER_LOG FOLDER "/log"           // Winning-Switch.log dan Winning-Switch-laporan.zip
+#define FOLDER_SIMPAN FOLDER "/memcard"    // simpanan
 #ifndef WE_VERSI
 #define WE_VERSI lokal
 #endif
@@ -63,7 +68,7 @@ static ssize_t logTulis(struct _reent *, void *, const char *p, size_t n)
 }
 static void logMulai()
 {
-    g_log = fopen(FOLDER "/Winning-Switch.log", "w");
+    g_log = fopen(FOLDER_LOG "/Winning-Switch.log", "w");
     static devoptab_t d{};
     d.name = "log"; d.write_r = logTulis;
     devoptab_list[STD_OUT] = devoptab_list[STD_ERR] = &d;
@@ -337,15 +342,16 @@ static void pesanLayar(const char *s)
 static std::string cariIso()
 {
     std::string h;
-    if (DIR *d = opendir(FOLDER))
-    {
-        while (dirent *e = readdir(d))
+    for (const char *f : {FOLDER_GAME, FOLDER})
+        if (DIR *d = h.empty() ? opendir(f) : nullptr)
         {
-            const size_t n = strlen(e->d_name);
-            if (n > 4 && e->d_name[0] != '.' && !strcasecmp(e->d_name + n - 4, ".iso")) { h = std::string(FOLDER "/") + e->d_name; break; }
+            while (dirent *e = readdir(d))
+            {
+                const size_t n = strlen(e->d_name);
+                if (n > 4 && e->d_name[0] != '.' && !strcasecmp(e->d_name + n - 4, ".iso")) { h = std::string(f) + "/" + e->d_name; break; }
+            }
+            closedir(d);
         }
-        closedir(d);
-    }
     return h;
 }
 static void utama()
@@ -364,7 +370,7 @@ static void utama()
     if (ram < (1400ull << 20))
         return pesanLayar("Memori tidak cukup: aplikasi ini dibuka lewat Album.\nTahan R saat membuka sebuah game (bukan Album), lalu pilih World Soccer Winning Eleven 10.");
     const std::string iso = cariIso();
-    if (iso.empty()) return pesanLayar("Berkas ISO tidak ditemukan.\nTaruh ISO game (SLPM-66374) di folder /switch/Winning-Switch/ pada kartu SD.");
+    if (iso.empty()) return pesanLayar("Berkas ISO tidak ditemukan.\nTaruh ISO game (SLPM-66374) di folder /switch/Winning-Switch/game/ pada kartu SD.");
     fprintf(stderr, "[mulai] iso=%s\n", iso.c_str());
 
     MesaBo2Config cfg{};
@@ -380,7 +386,7 @@ static void utama()
     o.skala = s.resolusi ? s.resolusi : dock ? 3 : 2;
     o.rasio169 = s.lebar;
     g_lebarX = s.lebar ? 0.75f : 1.0f;   // dunia 3D dilebarkan, HUD dan menu tetap proporsional
-    o.cache = FOLDER "/pipa.bin";
+    o.cache = FOLDER_SHADER "/pipa.bin";
     o.hasilGambar = ukurGambar; o.hasilWaktu = ukurGpu;
     Pembaca baca{};
     if (!gpuMulai({vk.instance, vk.physical_device, vk.device, vk.queue_family, vk.gipa, vk.gdpa}, o) || !baca.mulai(vk))
@@ -402,13 +408,13 @@ static void utama()
     static volatile int henti = 0;
     utasBuat("ee", UTAS_EE, [] {
         char p[256] = "";
-        if (gameSiap(FOLDER, isoTetap.c_str(), p, sizeof p)) { fprintf(stderr, "[mulai] game berjalan, detik=%.1f\n", sejakMulai()); gameJalan(); }
+        if (gameSiap(FOLDER_GAME "/disc", FOLDER_SIMPAN, isoTetap.c_str(), p, sizeof p)) { fprintf(stderr, "[mulai] game berjalan, detik=%.1f\n", sejakMulai()); gameJalan(); }
         fprintf(stderr, "[galat] game berhenti: %s\n", p);
         henti = 1;
     });
     if (s.ukur)
     {
-        ukurMulai(FOLDER "/Winning-Switch-laporan.zip", TEKS(WE_VERSI));
+        ukurMulai(FOLDER_LOG "/Winning-Switch-laporan.zip", TEKS(WE_VERSI));
         g_gsPitaJadi = [](std::vector<uint8_t> *v) { char n[48]; snprintf(n, sizeof n, "pita_%llu.bin", (unsigned long long)gameVsync()); ukurSerah(n, std::move(*v)); delete v; };
         utasBuat("ukur", UTAS_UKUR, ukurPutar);
         utasBuat("profil", UTAS_LATAR2, [p = s.profil] { profilPutar(p); });
@@ -429,9 +435,9 @@ static void utama()
         if (kini - status > 10 * frek)
         {
             const double d = double(kini - status) / frek; const JalurHitung j = g_jalurHitung; const auto &h = rekam.hitung;
-            fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu lempar=%llu pcGame=0x%X\n",
+            fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu suara-diulur=%llums lempar=%llu pcGame=0x%X\n",
                 (unsigned long long)gameVsync(), (tampil - tampilLama) / d, (j.kerjaNs - jl.kerjaNs) / 1e6 / std::max<u64>(1, tampil - tampilLama), (j.tungguNs - jl.tungguNs) / 1e6 / std::max<u64>(1, tampil - tampilLama),
-                rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), (unsigned long long)g_lemparEe, gamePc());
+                rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), suaraDiulur(), (unsigned long long)g_lemparEe, gamePc());
             static u64 tikLama[7];
             const int urut[6] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA, UTAS_TAMPIL, UTAS_REKAM}; double ms[6];
             static uint64_t iopLama; uint64_t iopKerja = 0, iopTunggu = 0; iopHitung(iopKerja, iopTunggu);
@@ -516,10 +522,32 @@ static void utama()
     ukurTutup();
     gpuSimpanCache();
 }
+// Buat folder dan pindahkan berkas dari susunan lama (semuanya di folder utama). Yang sudah ada di tempat baru tidak ditimpa, dan
+// simpanan di memcard/ tidak disentuh.
+static void rapikanFolder()
+{
+    for (const char *d : {FOLDER_GAME, FOLDER_SHADER, FOLDER_LOG, FOLDER_SIMPAN}) mkdir(d, 0777);
+    auto pindah = [](const std::string &a, const std::string &b) {
+        struct stat s;
+        if (stat(a.c_str(), &s) == 0 && stat(b.c_str(), &s) != 0) rename(a.c_str(), b.c_str());
+    };
+    pindah(FOLDER "/disc", FOLDER_GAME "/disc");
+    pindah(FOLDER "/pipa.bin", FOLDER_SHADER "/pipa.bin");
+    std::vector<std::string> iso;
+    if (DIR *d = opendir(FOLDER))
+    {
+        while (dirent *e = readdir(d)) { const size_t n = strlen(e->d_name); if (n > 4 && e->d_name[0] != '.' && !strcasecmp(e->d_name + n - 4, ".iso")) iso.push_back(e->d_name); }
+        closedir(d);
+    }
+    for (const auto &i : iso) pindah(FOLDER "/" + i, FOLDER_GAME "/" + i);
+    remove(FOLDER "/Winning-Switch.log");             // log dan laporan lama; yang baru ada di log/
+    remove(FOLDER "/Winning-Switch-laporan.zip");
+}
 int main(int, char **)
 {
     mkdir("/switch", 0777);
     mkdir(FOLDER, 0777);
+    rapikanFolder();
     logMulai();
     std::set_terminate(galatCpp);
     static Thread t;

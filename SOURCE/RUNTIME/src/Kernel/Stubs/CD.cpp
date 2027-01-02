@@ -1,4 +1,4 @@
-#include "../../citra.h"
+#include "disc/citra.h"
 #include "Common.h"
 #include "CD.h"
 #include "MPEG.h"

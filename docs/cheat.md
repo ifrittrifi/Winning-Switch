@@ -1,6 +1,6 @@
 # Cheat
 
-Ditulis ke RAM PS2 tiap vsync oleh `SOURCE/RUNTIME/src/cheat.cpp`. Semua alamat untuk SLPM-66374 dengan terjemahan
+Ditulis ke RAM PS2 tiap vsync oleh `SOURCE/RUNTIME/src/game/cheat.cpp`. Semua alamat untuk SLPM-66374 dengan terjemahan
 Inggris ini. Tanda: [S] terbukti di simulasi PC, [B] dari pembacaan kode, [T] teruji di Switch.
 
 | Setelan | Alamat | Bukti |

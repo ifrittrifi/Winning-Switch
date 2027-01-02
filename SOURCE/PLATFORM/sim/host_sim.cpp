@@ -15,7 +15,7 @@
 #include <cxxabi.h>
 #include <sys/time.h>
 #include <sys/stat.h>
-#include "citra.h"
+#include "disc/citra.h"
 #include <tuple>
 #include <unistd.h>
 #include <fcntl.h>

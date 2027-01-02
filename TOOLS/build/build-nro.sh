@@ -86,7 +86,7 @@ tautkan)
   $GXX -specs=$DEVKITPRO/libnx/switch.specs -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -pthread -Wl,-z,notext -Wl,-u,vkGetInstanceProcAddr -Wl,--wrap=_Unwind_Find_FDE \
     "@$OUT/objek.rsp" $CHAIN $CHAIN -lstdc++ -lm -o "$OUT/$NAMA.elf"
   "$DEVKITPRO/tools/bin/nacptool" --create "World Soccer Winning Eleven 10" ifrittrifi 0.0.1 "$OUT/$NAMA.nacp"
-  IKON="$SW/icon.jpg"; [ -f "$IKON" ] || IKON="$DEVKITPRO/libnx/default_icon.jpg"
+  IKON="$SW/assets/icon.jpg"; [ -f "$IKON" ] || IKON="$DEVKITPRO/libnx/default_icon.jpg"
   "$NM" -n -C --defined-only "$OUT/$NAMA.elf" | awk '$2 ~ /^[tTwW]$/' | gzip > "$OUT/$NAMA.map.gz"
   # peta kode ikut di dalam NRO, supaya laporan alat ukur bisa menyebut nama fungsi
   mkdir -p "$OUT/romfs"; cp "$OUT/$NAMA.map.gz" "$OUT/romfs/peta.gz"

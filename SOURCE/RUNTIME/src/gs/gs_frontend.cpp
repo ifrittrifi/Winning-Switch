@@ -643,7 +643,7 @@ extern FILE *g_jejakPrim;
 #endif
 // Perekam GPU: bila aktif, paket GIF langsung diurai menjadi daftar gambar tanpa lewat backend CPU.
 #include "gs_rekam.h"
-#include "jalur_gs.h"
+#include "gs/jalur_gs.h"
 GsRekam *g_gsRekam = nullptr;
 bool g_gsKeduanya = false;      // simulasi: jalankan backend CPU juga untuk pembanding
 static GSRegisters *g_gsPriv;

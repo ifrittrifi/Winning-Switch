@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ps2x/iop/iop_host.h"
-#include "ps2_audio_stream.h"
+#include "audio/ps2_audio_stream.h"
 
 #include <cstdint>
 #include <cstdio>

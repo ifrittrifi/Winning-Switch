@@ -28,6 +28,7 @@ public:
 
     [[nodiscard]] size_t available() const noexcept;
     [[nodiscard]] uint64_t underruns() const noexcept { return m_underruns.load(std::memory_order_relaxed); }
+    [[nodiscard]] uint64_t stretchedFrames() const noexcept { return m_diulur.load(std::memory_order_relaxed); }
     [[nodiscard]] uint64_t latencyDroppedFrames() const noexcept { return m_latencyDroppedFrames.load(std::memory_order_relaxed); }
 
 private:
@@ -37,6 +38,9 @@ private:
     size_t m_maxLatency;
     size_t m_targetLatency;
     double m_phase = 0.0; // fractional read position for resampling
+    static constexpr size_t kSilang = 240, kMundurMin = 240, kMundurMaks = 960, kTepi = 96;   // 5 ms, 5-20 ms, 2 ms
+    size_t m_riwayat = 0;   // sampel yang sudah diputar dan masih utuh di belakang posisi baca
+    std::atomic<uint64_t> m_diulur{0};
     std::atomic<size_t> m_readIndex{0};
     std::atomic<size_t> m_writeIndex{0};
     bool m_starving = true;
@@ -48,6 +52,7 @@ private:
 // skipped because the game ran more than the latency budget ahead of the device. Both are audible.
 uint64_t spu2AudioPushedFrames();
 uint64_t spu2AudioUnderruns();
+uint64_t spu2AudioStretchedFrames();
 uint64_t spu2AudioLatencyDroppedFrames();
 
 // Plays SPU2 output through the host audio device.

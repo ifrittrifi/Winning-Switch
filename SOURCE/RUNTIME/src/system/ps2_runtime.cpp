@@ -13,8 +13,8 @@
 #include "Kernel/Stubs/GS.h"
 #include "Kernel/Stubs/MPEG.h"
 #include "ps2_host_backend.h"
-#include "ps2_iop_host.h"
-#include "ps2_audio_stream.h"
+#include "iop/ps2_iop_host.h"
+#include "audio/ps2_audio_stream.h"
 #include "ps2x/iop/iop_subsystem.h"
 
 #include <iostream>
@@ -31,7 +31,7 @@
 #include <thread>
 #include <condition_variable>
 #include <mutex>
-#include "utas.h"
+#include "system/utas.h"
 #include <unordered_map>
 #include <sstream>
 #include <type_traits>

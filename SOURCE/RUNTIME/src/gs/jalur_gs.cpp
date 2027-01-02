@@ -1,7 +1,7 @@
-#include "jalur_gs.h"
+#include "gs/jalur_gs.h"
 #include "gs_rekam.h"
 #include "runtime/ps2_memory.h"
-#include "utas.h"
+#include "system/utas.h"
 #include <algorithm>
 #include <atomic>
 #include <chrono>

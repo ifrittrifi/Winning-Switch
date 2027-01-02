@@ -389,7 +389,16 @@ struct GsRekam::Isi
     }
 
     // ---- target gambar ----
-    struct Target { uint32_t fbp, zbp, w, h; uint64_t sejak; };       // sejak: versi saat GPU terakhir menggambar
+    struct Target { uint32_t fbp, zbp, w, h; uint64_t sejak; uint64_t urut = 0; };   // sejak: versi saat GPU terakhir menggambar; urut: kapan terakhir digambari
+    uint64_t urutTarget = 0;
+    // Beberapa target bisa beralamat sama tetapi berbeda lebar (game memakai ulang memori yang sama untuk layar lain). Isi alamat itu adalah
+    // milik yang TERAKHIR digambari; mengambil yang pertama membuat latar kabur hitam karena terbaca layar lama yang kosong.
+    int targetDi(uint32_t fbp) const
+    {
+        int t = -1;
+        for (size_t i = 0; i < target.size(); ++i) if (target[i].fbp == fbp && (t < 0 || target[i].urut > target[size_t(t)].urut)) t = int(i);
+        return t;
+    }
     std::vector<Target> target;
     uint8_t blokTarget[16384] = {};                                   // 1+indeks target yang isinya ada di GPU
     void tandaTarget(uint32_t n)
@@ -401,9 +410,9 @@ struct GsRekam::Isi
     int cariTarget(uint32_t fbp, uint32_t fbw, uint32_t zbp, uint32_t psm)
     {
         for (size_t i = 0; i < target.size(); ++i)
-            if (target[i].fbp == fbp && target[i].w == fbw * 64) { target[i].zbp = zbp; return int(i); }
+            if (target[i].fbp == fbp && target[i].w == fbw * 64) { target[i].zbp = zbp; target[i].urut = ++urutTarget; return int(i); }
         if (target.size() >= 16) { target.clear(); std::memset(blokTarget, 0, sizeof blokTarget); }
-        target.push_back({fbp, zbp, fbw * 64, 512, versi});
+        target.push_back({fbp, zbp, fbw * 64, 512, versi, ++urutTarget});
         const uint32_t byte = fbw * 64 * 448 * (psm == CT16 || psm == CT16S ? 2 : 4);
         for (uint32_t b = fbp * 32; b < fbp * 32 + byte / 256 && b < 16384; ++b)
         {
@@ -422,8 +431,8 @@ struct GsRekam::Isi
         const uint32_t tbp = t0 & 0x3FFF, tbw = std::max<uint32_t>(t0 >> 14 & 63, 1), psm = t0 >> 20 & 63;
         const uint32_t w = 1u << std::min<uint32_t>(t0 >> 26 & 15, 10), h = 1u << std::min<uint32_t>(t0 >> 30 & 15, 10);
         if (blokTarget[tbp] && (psm == CT32 || psm == CT24 || psm == CT16 || psm == CT16S))
-            for (size_t i = 0; i < target.size(); ++i)
-                if (target[i].fbp * 32 == tbp) return 1ull << 63 | i | uint64_t(w) << 8 | uint64_t(h) << 24;
+            if (const int i = tbp & 31 ? -1 : targetDi(tbp / 32); i >= 0)
+                return 1ull << 63 | uint64_t(i) | uint64_t(w) << 8 | uint64_t(h) << 24;
         const bool palet = psm == T8 || psm == T4 || psm == T8H || psm == T4HL || psm == T4HH;
         const uint64_t ciri = (t0 & 0x3FFFFFFFFull) | (t1 >> 2 & 7) << 60;
         const uint64_t ciri2 = palet ? sidikClut(t0) ^ (t0 >> 51 << 40) ^ texa : psm == CT32 ? 0 : texa;
@@ -804,7 +813,7 @@ struct GsRekam::Isi
         const uint32_t x0 = trxpos & 0x7FF, y0 = trxpos >> 16 & 0x7FF, w = trxreg & 0xFFF, h = trxreg >> 32 & 0xFFF;
         balik.clear(); balikPos = 0;
         int t = -1;
-        if (blokTarget[bp]) for (size_t i = 0; i < target.size(); ++i) if (bp >= target[i].fbp * 32 && (t < 0 || target[i].fbp > target[t].fbp)) t = int(i);
+        if (blokTarget[bp]) for (size_t i = 0; i < target.size(); ++i) if (bp >= target[i].fbp * 32 && (t < 0 || target[i].fbp > target[t].fbp || (target[i].fbp == target[t].fbp && target[i].urut > target[t].urut))) t = int(i);
         Bentuk b;
         if (!bentuk(psm, b)) return;
         if (t >= 0)
@@ -1248,8 +1257,7 @@ std::unique_ptr<GpFrame> GsRekam::selesaiFrame(uint64_t dispfb, uint64_t display
     auto f = std::move(p->frame);
     if (g_lebarX != 1.0f) p->rapikan2D(*f, g_lebarX);
     p->isiTarget(*f);
-    f->tampil = -1;
-    for (size_t i = 0; i < p->target.size(); ++i) if (p->target[i].fbp == fbp) f->tampil = int(i);
+    f->tampil = p->targetDi(fbp);
     const uint32_t magh = (display >> 23 & 15) + 1;
     f->tampilW = uint16_t(std::min<uint32_t>(((display >> 32 & 0xFFF) + 1) / magh, 1024));
     f->tampilH = uint16_t(std::min<uint32_t>(((display >> 44 & 0x7FF) + 1) / ((display >> 27 & 3) + 1), 512));

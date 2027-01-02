@@ -1,6 +1,6 @@
 # Alat ukur
 
-Jalan otomatis bila `alat_ukur = true` (bawaan). Hasilnya satu berkas: `/switch/Winning-Switch/Winning-Switch-laporan.zip`, selalu
+Jalan otomatis bila `alat_ukur = true` (bawaan). Hasilnya satu berkas: `/switch/Winning-Switch/log/Winning-Switch-laporan.zip`, selalu
 utuh walaupun game ditutup paksa (direktori zip ditulis ulang setelah setiap tambahan).
 
 | Isi | Keterangan |

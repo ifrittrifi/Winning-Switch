@@ -5,30 +5,40 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status di Switch [T] (versi d7898d5): menu dan pertandingan biasa 60 fps; penonton 38, tayangan ulang di belakang jaring 36-40,
-selebrasi jarak dekat 45-48 dengan latar hitam; tidak ada crash. Versi sesudahnya membagi kerja grafis ke dua inti dan mengubah
-cara efek latar kabur dibaca; baru diuji di simulasi [S].
+Status di Switch [T] (versi 01b1d1a): 95,8% frame tepat waktu; menu dan pertandingan 60 fps, gambar pertama 1,2 detik. Turun ke 47-49 fps
+hanya di selebrasi dengan latar kabur, disertai suara kremesek. Keduanya ditangani di versi sesudahnya, baru diuji di simulasi [S].
 Aturan pengujian: `docs/ATURAN.md` (selalu Winter + Rain).
 
 ## Memasang
 
-1. Ubah CHD menjadi ISO di Termux dengan `TOOLS/chd2iso.py` (simpan dulu ke folder Download):
+1. Ubah CHD menjadi ISO di Termux dengan `TOOLS/iso/chd2iso.py` (simpan dulu ke folder Download):
    ```
    termux-setup-storage
    pkg install -y python
    python /storage/emulated/0/Download/chd2iso.py
    ```
-   Bawaannya membaca `GAMES/PS2/World Soccer Winning Eleven 10.chd` dan menulis `Winning-Switch/we10.iso`. CHD ini berjenis
+   Bawaannya membaca `GAMES/PS2/World Soccer Winning Eleven 10.chd` dan menulis `Winning-Switch/game/we10.iso`. CHD ini berjenis
    CD, jadi `chdman extractdvd` tidak bisa dipakai.
 2. Salin ke kartu SD:
    ```
    sdmc:/switch/Winning-Switch/Winning-Switch.nro
-   sdmc:/switch/Winning-Switch/we10.iso      (nama bebas, asal .iso)
+   sdmc:/switch/Winning-Switch/game/we10.iso      (nama bebas, asal .iso)
    ```
 3. Tahan R saat membuka sebuah game, lalu pilih World Soccer Winning Eleven 10. Lewat Album memorinya tidak cukup.
 
-Folder `disc/` (salinan berkas kecil), `memcard/` (simpanan), `pipa.bin` (shader), `config.ini`, dan
-`Winning-Switch.log` dibuat otomatis. Simpanan ada di `memcard/`; jangan dihapus.
+Susunan di kartu SD, dibuat otomatis:
+
+```
+Winning-Switch/
+  Winning-Switch.nro
+  config.ini        setelan dan cheat
+  game/             ISO, dan disc/ (salinan berkas kecil)
+  memcard/          simpanan; jangan dihapus
+  shaders/          cache shader (pipa.bin)
+  log/              Winning-Switch.log dan Winning-Switch-laporan.zip
+```
+
+Pemasangan versi lama dirapikan sendiri saat game dibuka: ISO, `disc/`, dan `pipa.bin` dipindahkan, log lama dihapus, simpanan tidak disentuh.
 
 ## Kontrol
 
@@ -41,7 +51,7 @@ Pemain digerakkan dengan stik kiri atau D-pad. Posisi tombol sama dengan DualSho
   bawahnya terpotong), isi menu dan HUD tetap proporsional. `false` = 4:3 asli.
 - `resolution`: 1 - 4 kali resolusi PS2, 0 = ikut layar. Bawaan 2.
 - `fps_counter`: 60 = kecepatan penuh.
-- `alat_ukur`: laporan performa, profil kode, rekaman layar 320x180, dan rekaman GS ke `Winning-Switch-laporan.zip` (paling besar
+- `alat_ukur`: laporan performa, profil kode, rekaman layar 320x180, dan rekaman GS ke `log/Winning-Switch-laporan.zip` (paling besar
   29 MB, ditimpa tiap kali game dibuka). Baca dengan `TOOLS/ukur/baca.py`.
 - `profil`: mencatat bagian yang berat ke log; membuat game lebih lambat.
 
@@ -62,16 +72,25 @@ Cheat pertandingan hanya berlaku untuk tim yang Anda kendalikan, bukan tim COM.
 
 ```
 SOURCE/
-  GAME/             kode game hasil terjemahan (22 modul + ELF utama)
-  RUNTIME/          sistem PS2: kernel, memori, DMA/VIF, VU, pad, suara, cheat
-  GRAPHICS/         perekam GS dan perender Vulkan
-  IOP/              prosesor IOP (suara, disc, kartu memori)
-  PLATFORM/switch/  utas, layar, suara, pad, log, ikon
-  PLATFORM/sim/     simulator PC
-  PLATFORM/ukur/    alat ukur: laporan, profil, perekam layar
-THIRD_PARTY/        komponen luar dan lisensinya
-TOOLS/              build, penerjemah, skrip uji, chd2iso
-docs/               catatan teknis dan hasil pengujian
+  GAME/               kode game hasil terjemahan (22 modul + ELF utama)
+  RUNTIME/include/    header sistem PS2
+  RUNTIME/src/
+    system/           runtime utama, pad, utas
+    Kernel/           kernel PS2: penjadwal, syscall, pustaka
+    memory_bus/       memori, DMA/VIF, IPU, kolam memori
+    vu/  gs/          prosesor vektor; jalur grafis PS2
+    audio/  disc/     suara; ISO dan berkas
+    iop/              jembatan ke prosesor IOP
+    game/             khusus WE10: overlay, cheat, pengganti fungsi
+  GRAPHICS/           perekam GS dan perender Vulkan
+  GRAPHICS/shaders/   sumber shader, hasil kompilasi, daftar pipeline
+  IOP/                prosesor IOP (suara, disc, kartu memori)
+  PLATFORM/switch/    utas, layar, suara, pad, log; assets/ = ikon
+  PLATFORM/sim/       simulator PC
+  PLATFORM/ukur/      alat ukur: laporan, profil, perekam layar
+THIRD_PARTY/          komponen luar dan lisensinya
+TOOLS/                build/, recomp/ (penerjemah), sim/, ukur/, iso/ (chd2iso)
+docs/                 catatan teknis dan hasil pengujian
 ```
 
 Workflow (manual): `full-build` dari nol, `no-cache-build` hanya berkas yang berubah. Hasilnya artefak `Winning-Switch`.

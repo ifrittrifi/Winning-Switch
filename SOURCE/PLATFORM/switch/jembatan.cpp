@@ -3,9 +3,9 @@
 #include "raylib.h"
 #include "ps2_runtime.h"
 #include "overlay.h"
-#include "citra.h"
+#include "disc/citra.h"
 #include "cheat.h"
-#include "jalur_gs.h"
+#include "gs/jalur_gs.h"
 #include "gs_rekam.h"
 #include <atomic>
 #include <cstdio>
@@ -15,6 +15,7 @@
 #include <sys/stat.h>
 
 uint64_t spu2AudioUnderruns();
+uint64_t spu2AudioStretchedFrames();
 static PS2Runtime *g_rt;
 static std::atomic<uint64_t> g_vsync;
 static SetelanPad g_pad[2]; static std::mutex g_kunciPad;
@@ -46,6 +47,7 @@ void suaraAmbil(int16_t *lr, unsigned n)
     if (const AudioCallback f = g_suara.load()) f(lr, n);
     else std::memset(lr, 0, size_t(n) * 4);
 }
+unsigned long long suaraDiulur() { return spu2AudioStretchedFrames() / 48; }
 unsigned long long suaraPutus() { return spu2AudioUnderruns(); }
 uint32_t gamePc() { return g_rt ? g_rt->cpu().pc : 0; }
 uint64_t gameVsync() { return g_vsync; }
@@ -60,9 +62,9 @@ extern "C" void simVBlank(PS2Runtime &rt, uint64_t tik)
 }
 void kirimFrame(std::unique_ptr<GpFrame> f);   // host_switch.cpp
 
-bool gameSiap(const char *folder, const char *iso, char *pesan, int n)
+bool gameSiap(const char *folderDisc, const char *folderMc, const char *iso, char *pesan, int n)
 {
-    const std::string d = folder, disc = d + "/disc", mc = d + "/memcard", elf = disc + "/SLPM_663.74";
+    const std::string disc = folderDisc, mc = folderMc, elf = disc + "/SLPM_663.74";
     ::mkdir(disc.c_str(), 0777);
     ::mkdir(mc.c_str(), 0777);
     uint32_t lbn, uk;

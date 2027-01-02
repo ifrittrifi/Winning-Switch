@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 SD = '/storage/emulated/0'
 CHD = sys.argv[1] if len(sys.argv) > 1 else SD + '/GAMES/PS2/World Soccer Winning Eleven 10.chd'
-ISO = sys.argv[2] if len(sys.argv) > 2 else SD + '/Winning-Switch/we10.iso'
+ISO = sys.argv[2] if len(sys.argv) > 2 else SD + '/Winning-Switch/game/we10.iso'
 SHA256 = '7021cf75594a9fa4206a6fa211bae3f6e53852f5beb13d49e3a4569a2e5cd257'      # hasil dari CHD yang dipakai saat port ini diuji
 
 

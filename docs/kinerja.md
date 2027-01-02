@@ -111,19 +111,23 @@ selebrasi tetap hitam, jadi dugaan REGION_CLAMP salah. Saat turun ee=17,2 dan gs
 
 ## Setelah laporan 03d0e1e (dua laporan alat ukur)
 
-**Latar hitam pada efek kabur.** [T] Laporan 03d0e1e dan 40df279: hasil blur di target lain benar, lalu langkah tempelnya selalu hitam, juga
-setelah REGION_CLAMP tidak lagi dipakai shader. Kesimpulan lama bahwa REGION_CLAMP penyebabnya SALAH: adegan pembanding (`tahap_24932`) ternyata
-tidak menempel satu piksel pun. Langkah tempel adalah satu-satunya gambar yang membaca hasil blur dan alfa layar bersamaan; bagian driver
-mana yang gagal belum diketahui [D]. Perbaikan: langkah itu dihapus. `shader/tempel.frag` menghitung blur dan topeng sekali jalan dari satu
-salinan layar, cara yang sudah benar di Switch [T] saat mengisi target blur. Penjaga (`jagaBaca`) membandingkan layar sebelum dan sesudah tempel
-pada 40 frame kabur pertama dan menulis `[kabur] cek ...` ke log; bila hitam, efek dimatikan.
+**Latar hitam pada efek kabur.** [T] untuk gejalanya, [S] untuk sebab dan perbaikannya. Bukan kesalahan driver. Dua target gambar bisa beralamat
+sama dengan lebar berbeda: di alamat `c0` ada sisa layar 640x512 dari layar lain, lalu target blur 512x512. Perekam GS mengambil yang pertama
+cocok, jadi latar ditempel dari layar lama yang kosong. Rekaman GS tidak menunjukkannya karena hanya memuat satu target; sebab ini baru
+terlihat saat gol diulang dalam sesi utuh, dan menambahkan target sisa itu ke rekaman menghasilkan gambar hitam yang sama. Sekarang yang
+diambil adalah yang terakhir digambari (`targetDi` di `gs_rekam.cpp`). Dugaan lama (push constant, REGION_CLAMP, membaca target langsung, dua
+slot tekstur) semuanya salah. Karena sebab yang sama, versi 01b1d1a tidak mengenali rangkaian kabur: latarnya tajam dan 8 pass tetap dikerjakan.
+
+**Suara kremesek.** [T] Ketiga kenaikan `suara-putus` di 01b1d1a jatuh di adegan kabur (47-49 fps). Selain bebannya dikurangi, pemutar kini
+mengulur suara tanpa mengubah nada saat stok menipis (`ps2_audio_stream.cpp`). Uji sintetis [S]: pada 47 fps letupan 264 -> 0, hening 19% -> 0%;
+sendat 138 ms tiap 3 detik: 20 letupan -> 0. Jumlahnya dicatat sebagai `suara-diulur` di log.
 
 **Waktu GPU di laporan terlalu kecil 1,63 kali.** [T] Jeda antarframe 24 ms padahal tertulis 14,6 ms dan hanya GPU yang menahan; NVK melaporkan
 1 ns per tik, jam Tegra X1 614,4 MHz. Sudah dikoreksi di `gpu_vk.cpp`. Angka GPU sebelum versi ini harus dikali 1,63.
 
 | Gejala di Switch [T] | Sebab | Perubahan |
 |---|---|---|
-| selebrasi kabur 45-56 fps, GPU +-24 ms | 9-10 kali menggambar selayar, tiap kali dengan salinan | blur dan topeng sekali jalan (`shader/tempel.frag`): 9 pass menjadi 3. Versi 40df279 (`kabur.frag`, percabangan per lapisan) 15 ms di layar penuh [T], lebih lambat dari semula; kini tanpa percabangan |
+| selebrasi kabur 45-56 fps, GPU +-24 ms | 9-10 kali menggambar selayar, tiap kali dengan salinan | blur dan topeng sekali jalan (`shaders/tempel.frag`): 9 pass menjadi 3. Versi 40df279 (`kabur.frag`, percabangan per lapisan) 15 ms di layar penuh [T], lebih lambat dari semula; kini tanpa percabangan |
 | sendatan 20-75 ms tepat tiap 64 frame | tekstur lama dihancurkan sekaligus | tekstur disimpan dan dipakai ulang per ukuran |
 | startup 13,8 fps selama 10 detik | utas menganggur CRI: satu juta syscall sebelum gambar pertama | putaran menganggur dihitung lebih lama; syscall tanpa kunci dan malloc; frame hitam tidak dikirim ke layar |
 | tayangan ulang 47-55 fps, EE 15-20 ms | +-13% waktu EE untuk kunci dan malloc bersama | kolam memori tanpa kunci (`kolam_memori.cpp`), tanpa emutls di jalur paket |

@@ -1,5 +1,5 @@
 #include "gpu_vk.h"
-#include "shaders.h"
+#include "shaders/shaders.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -197,7 +197,7 @@ constexpr VkImageLayout L_COLOR = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, L_BA
                         L_SRC = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, L_DST = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
 constexpr VkPipelineStageFlags S_COLOR = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, S_FRAG = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, S_TRF = VK_PIPELINE_STAGE_TRANSFER_BIT;
 
-using KunciTempel = std::array<uint32_t, 12>;   // konstanta shader/tempel.frag: keadaan 10 lapisan, jumlahnya, batas topeng
+using KunciTempel = std::array<uint32_t, 12>;   // konstanta shaders/tempel.frag: keadaan 10 lapisan, jumlahnya, batas topeng
 VkPipeline buatPipa(const GpKunciPipa &k, const KunciTempel *tempel = nullptr)
 {
     VkPipelineShaderStageCreateInfo st[2]{};
@@ -291,9 +291,10 @@ bool bacaPersegi(const GpFrame &f, const GpGambar &d, Persegi &o)
     for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f.titik[f.indeks[i]]; if (std::abs((v.x - o.x0) * o.su - v.s) > 1e-3f || std::abs((v.y - o.y0) * o.sv - v.t) > 1e-3f) return false; }
     return true;
 }
-// Efek kabur (lihat shader/tempel.frag): gambar awal..akhir menyusun blur di target lain, lalu (kadang) satu gambar topeng, lalu gambar
+// Efek kabur (lihat shaders/tempel.frag): gambar awal..akhir menyusun blur di target lain, lalu (kadang) satu gambar topeng, lalu gambar
 // 'tempel' mengembalikannya ke target asal. Semuanya diganti satu gambar yang hanya membaca salinan target asal.
 struct Kabur { size_t awal, akhir, tempel; KunciTempel kunci; struct { float ukuran[4], lain[4], geser[10][2]; } k; };
+char sebabKabur[160];   // mengapa rangkaian terakhir tidak digabung (masuk log bila tempelnya dilewati)
 void cariKabur(const GpFrame &f, std::vector<Kabur> &o)
 {
     o.clear();
@@ -323,23 +324,25 @@ void cariKabur(const GpFrame &f, std::vector<Kabur> &o)
                          (q.khusus & KH_DATE1 ? 2u : q.khusus & KH_DATE0 ? 1u : 0u) << 27 | (q.khusus & KH_FBA ? 1u << 30 : 0u) | (q.khusus & KH_ALFA16 ? 1u << 31 : 0u);
             ++n;
         }
-        if (!n || j >= f.gambar.size()) continue;
+        auto sebab = [&](const char *t, int a1 = 0, int a2 = 0) { std::snprintf(sebabKabur, sizeof sebabKabur, "%s %d %d (gambar %zu, lapisan %u, lanjut %zu dari %zu, target %d)", t, a1, a2, i, n, j, f.gambar.size(), int(a.target)); };
+        if (!n) { sebab("persegi"); continue; }
+        if (j >= f.gambar.size()) { sebab("habis"); continue; }
         k.awal = i; k.akhir = j - 1; k.kunci[10] = n;
         // topeng: salinan target ke dirinya sendiri yang hanya menyalakan bit alfa
         if (const GpGambar &m = f.gambar[j]; m.target == asal && m.pipa.alfaTulis == TULIS_ALFA && m.tekstur >> 63 && (m.tekstur & 0xFF) == asal)
         {
             const GpKunciPipa &q = m.pipa; Persegi p;
             if (q.atst != 2 || !(q.khusus & KH_FBA) || q.khusus & (KH_DATE0 | KH_DATE1 | KH_KLEM) || q.zUji > Z_SELALU || q.zTulis || !q.tcc || q.tfx != 1 || !bacaPersegi(f, m, p) || p.x0 > 0 || p.y0 > 0 ||
-                std::abs(p.su * float(1u << m.lebarLog) - 1) > 1e-3f || std::abs(p.sv * float(1u << m.tinggiLog) - 1) > 1e-3f) continue;
+                std::abs(p.su * float(1u << m.lebarLog) - 1) > 1e-3f || std::abs(p.sv * float(1u << m.tinggiLog) - 1) > 1e-3f) { sebab("topeng", q.atst, q.khusus); continue; }
             k.kunci[11] = q.aref; ++j;
         }
         if (j >= f.gambar.size()) continue;
         const GpGambar &t = f.gambar[j]; const GpKunciPipa &w = t.pipa;
-        if (t.target != asal || !(t.tekstur >> 63) || (t.tekstur & 0xFF) != a.target || !(w.khusus & KH_DATE1) || w.campur != CAMPUR_MATI || w.atst > 1 || w.tfx || w.zTulis || w.zUji > Z_SELALU || w.alfaTulis == TULIS_ALFA || w.kabut || w.khusus & KH_KLEM) continue;
+        if (t.target != asal || !(t.tekstur >> 63) || (t.tekstur & 0xFF) != a.target || !(w.khusus & KH_DATE1) || w.campur != CAMPUR_MATI || w.atst > 1 || w.tfx || w.zTulis || w.zUji > Z_SELALU || w.alfaTulis == TULIS_ALFA || w.kabut || w.khusus & KH_KLEM) { sebab("tempel", w.khusus, t.target); continue; }
         // hasil blur dan alfa asal tidak boleh dipakai gambar lain sesudahnya
-        bool lain = f.tampil == int(a.target);
-        for (size_t x = j + 1; x < f.gambar.size(); ++x) { const GpGambar &d = f.gambar[x]; lain |= (d.tekstur >> 63 && (d.tekstur & 0xFF) == a.target) || (d.target == asal && d.pipa.khusus & (KH_DATE0 | KH_DATE1)); }
-        if (lain) continue;
+        int lain = f.tampil == int(a.target) ? 9999 : 0;
+        for (size_t x = j + 1; x < f.gambar.size() && !lain; ++x) { const GpGambar &d = f.gambar[x]; if ((d.tekstur >> 63 && (d.tekstur & 0xFF) == a.target) || (d.target == asal && d.pipa.khusus & (KH_DATE0 | KH_DATE1))) lain = int(x); }
+        if (lain) { sebab("dipakai lagi", lain, lain < 9999 ? f.gambar[size_t(lain)].pipa.khusus : 0); continue; }
         k.tempel = j;
         k.k.ukuran[0] = p0.su; k.k.ukuran[1] = p0.sv; k.k.ukuran[2] = p0.x1 - p0.x0; k.k.ukuran[3] = p0.y1 - p0.y0;
         k.k.lain[2] = float(1u << t.lebarLog); k.k.lain[3] = float(1u << t.tinggiLog);
@@ -631,7 +634,7 @@ void gpuSiapkanPipa()
 {
     // Semua kombinasi keadaan yang terlihat pada survei menu + dua pertandingan.
     static const struct { uint8_t campur, zUji, zTulis, tme, tfx, tcc, kabut, atst, aref, khusus, tulis; uint16_t klemU, klemV; uint8_t lw, lh; } k[] = {
-#include "pipa_dikenal.inc"
+#include "shaders/pipa_dikenal.inc"
     };
     for (const auto &x : k)
     {
@@ -640,7 +643,7 @@ void gpuSiapkanPipa()
         cariPipa(p);
     }
     static const KunciTempel tempel[] = {
-#include "tempel_dikenal.inc"
+#include "shaders/tempel_dikenal.inc"
     };
     for (const auto &t : tempel) cariPipaTempel(t);
 }
@@ -800,7 +803,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             static const bool caraLama = std::getenv("TANPA_GABUNG");
             if (!caraLama && d.tekstur >> 63 && (d.tekstur & 0xFF) != d.target && d.pipa.khusus & KH_DATE1 && d.pipa.campur == CAMPUR_MATI)
             {
-                static bool sudah; if (!sudah) { sudah = true; std::fprintf(stderr, "[kabur] bentuk tempel tidak dikenali: dilewati\n"); }
+                static bool sudah; if (!sudah) { sudah = true; std::fprintf(stderr, "[kabur] bentuk tempel tidak dikenali: dilewati (%s)\n", sebabKabur); }
                 continue;
             }
             // DATE1 hanya lolos di piksel beralfa penuh, jadi FBA di sana tidak mengubah alfa: cukup tulis warnanya.
@@ -1007,3 +1010,15 @@ bool gpuAmbilBaca(std::vector<uint8_t> &o)
     for (size_t i = 3; i < o.size(); i += 4) o[i] = 0x80;
     return true;
 }
+
+#if defined(PS2X_SIM)
+// Mode tanpa gambar: periksa apakah efek kabur pada frame ini dikenali.
+void gpuUjiKabur(const GpFrame &f)
+{
+    static std::vector<Kabur> k; static unsigned ya, tidak; sebabKabur[0] = 0;
+    bool ada = false; for (const auto &d : f.gambar) ada |= d.tekstur >> 63 && (d.tekstur & 0xFF) != d.target && d.pipa.khusus & KH_DATE1;
+    if (!ada) return;
+    cariKabur(f, k); ++(k.empty() ? tidak : ya);
+    if (k.empty() ? tidak <= 5 : ya <= 2) { std::fprintf(stderr, "[uji-kabur] ya=%u tidak=%u %s\n", ya, tidak, sebabKabur); for (const auto &t : f.target) std::fprintf(stderr, "   target fbp=%x zbp=%x %ux%u\n", t.fbp, t.zbp, t.w, t.h); std::fprintf(stderr, "   tampil=%d\n", f.tampil); }
+}
+#endif

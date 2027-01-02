@@ -1,4 +1,4 @@
-#include "ps2_audio_stream.h"
+#include "audio/ps2_audio_stream.h"
 
 #include "ps2_host_backend.h"
 
@@ -54,6 +54,7 @@ size_t Spu2FrameRing::pop(int16_t *out, size_t frames)
         std::memset(out, 0, frames * 2u * sizeof(int16_t));
         return 0u;
     }
+    const size_t naik = m_starving ? std::min<size_t>(kTepi, frames) : 0u;   // mulai lagi dengan naik pelan, bukan letupan
     m_starving = false;
 
     if (queued > m_maxLatency)
@@ -61,6 +62,33 @@ size_t Spu2FrameRing::pop(int16_t *out, size_t frames)
         m_latencyDroppedFrames.fetch_add(queued - m_maxLatency, std::memory_order_relaxed);
         read = (read + queued - m_maxLatency) % m_capacity;
         queued = m_maxLatency;
+        m_riwayat = 0u;
+    }
+
+    // Stok menipis (game sedang di bawah 60 fps): ulur suara tanpa mengubah nada. Pembacaan mundur sejauh beberapa milidetik ke titik
+    // yang bentuk gelombangnya paling mirip, disambung silang, jadi tidak ada potongan kosong yang terdengar sebagai kremesek.
+    size_t silang = 0u;
+    if (m_targetLatency != 0u && queued < m_targetLatency * 6u / 10u && queued >= kSilang + 2u && m_riwayat > kMundurMin + 2u)
+    {
+        const size_t maks = std::min(kMundurMaks, m_riwayat - 2u);
+        // makin tipis stoknya, makin jauh mundurnya
+        const size_t min = queued < m_targetLatency * 3u / 10u ? std::max(kMundurMin, maks / 2u) : kMundurMin;
+        auto mono = [&](size_t i) { i %= m_capacity; return float(m_samples[i * 2u]) + float(m_samples[i * 2u + 1u]); };
+        float pola[kSilang / 4u]; float ep = 1.0f;
+        for (size_t i = 0; i < kSilang / 4u; ++i) { pola[i] = mono(read + i * 4u); ep += pola[i] * pola[i]; }
+        size_t lag = min; float terbaik = -1e30f;
+        for (size_t l = min; l <= maks; l += 4u)
+        {
+            float k = 0.0f, e = 1.0f;
+            for (size_t i = 0; i < kSilang / 4u; ++i) { const float v = mono(read + m_capacity - l + i * 4u); k += v * pola[i]; e += v * v; }
+            const float nilai = k / std::sqrt(e * ep);
+            if (nilai > terbaik) { terbaik = nilai; lag = l; }
+        }
+        silang = lag;
+        read = (read + m_capacity - lag) % m_capacity;
+        queued += lag;
+        m_riwayat -= lag;
+        m_diulur.fetch_add(lag, std::memory_order_relaxed);
     }
 
     // Playback rate: 1.0 within 10% of the target, otherwise up to 5% faster (queue long) or slower
@@ -90,7 +118,14 @@ size_t Spu2FrameRing::pop(int16_t *out, size_t frames)
         {
             const int16_t s0 = m_samples[index0 * 2u + channel];
             const int16_t s1 = (frac > 0.0) ? m_samples[index1 * 2u + channel] : s0;
-            out[produced * 2u + channel] = static_cast<int16_t>(std::lrint(s0 + (s1 - s0) * frac));
+            double v = s0 + (s1 - s0) * frac;
+            if (silang && base < kSilang)   // sambung dari posisi lama ke posisi mundur
+            {
+                const double w = (static_cast<double>(base) + frac) / static_cast<double>(kSilang);
+                v = m_samples[((index0 + silang) % m_capacity) * 2u + channel] * (1.0 - w) + v * w;
+            }
+            if (produced < naik) v = v * static_cast<double>(produced) / static_cast<double>(naik);
+            out[produced * 2u + channel] = static_cast<int16_t>(std::lrint(v));
         }
         ++produced;
         phase += ratio;
@@ -101,8 +136,16 @@ size_t Spu2FrameRing::pop(int16_t *out, size_t frames)
     m_phase = (ratio == 1.0) ? 0.0 : phase - static_cast<double>(consumed);
     m_readIndex.store((read + consumed) % m_capacity, std::memory_order_release);
 
+    m_riwayat = std::min(m_riwayat + consumed, m_capacity / 4u);
     if (produced < frames)
     {
+        for (size_t i = 0, n = std::min(kTepi, produced); i < n; ++i)   // turun pelan sebelum kosong
+            for (size_t c = 0; c < 2u; ++c)
+            {
+                int16_t &v = out[(produced - 1u - i) * 2u + c];
+                v = static_cast<int16_t>(v * static_cast<int>(i) / static_cast<int>(n));
+            }
+        m_riwayat = 0u;
         std::memset(out + produced * 2u, 0, (frames - produced) * 2u * sizeof(int16_t));
         m_starving = true;
         m_phase = 0.0;
@@ -153,6 +196,12 @@ uint64_t spu2AudioUnderruns()
 {
     const Spu2FrameRing *ring = g_activeRing.load(std::memory_order_acquire);
     return ring ? ring->underruns() : 0u;
+}
+
+uint64_t spu2AudioStretchedFrames()
+{
+    const Spu2FrameRing *ring = g_activeRing.load(std::memory_order_acquire);
+    return ring ? ring->stretchedFrames() : 0u;
 }
 
 uint64_t spu2AudioLatencyDroppedFrames()

@@ -1,4 +1,4 @@
-#include "ps2_iop_host.h"
+#include "iop/ps2_iop_host.h"
 
 #include "ps2_runtime.h"
 #include "ps2_stubs.h"
