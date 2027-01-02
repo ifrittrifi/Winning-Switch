@@ -1,6 +1,7 @@
 // World Soccer Winning Eleven 10 untuk Switch: utas, layar (MesaBO2/Vulkan), suara, pad, dan log.
 // Inti 0: layar. Inti 1: CPU PS2. Inti 2: VU1 + daftar gambar + suara.
 // Keluar: tahan + dan - selama 1 detik. Log: sdmc:/switch/Winning-Switch/Winning-Switch.log
+#include <atomic>
 #include <cmath>
 #include <mesabo2/mesabo2.h>
 #include <switch.h>
@@ -112,7 +113,7 @@ static void galatCpp()
 }
 
 // ---------- utas ----------
-static Handle g_pegangan[6];   // menurut peran: 0 = CPU PS2, 1 = jalur GS
+static Handle g_pegangan[8];   // menurut peran: 0 = CPU PS2, 1 = jalur GS
 // waktu CPU nyata sebuah utas (bukan waktu tunggu), dalam tik 19,2 MHz
 static u64 utasTik(int peran)
 {
@@ -124,7 +125,7 @@ void utasBuat(const char *nama, int peran, std::function<void()> f)
 {
     struct Isi { std::function<void()> f; Thread t; };
     static const struct { int inti, prio; size_t tumpuk; } k[] = {
-        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}, {0, 0x2B, 4u << 20}};
+        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}, {0, 0x2B, 4u << 20}, {0, 0x2E, 4u << 20}, {0, 0x2A, 256u << 10}};
     auto *x = new Isi{std::move(f), {}};
     Result r = threadCreate(&x->t, [](void *p) { static_cast<Isi *>(p)->f(); }, x, nullptr, k[peran].tumpuk, k[peran].prio, k[peran].inti);
     if (R_SUCCEEDED(r)) r = threadStart(&x->t);
@@ -255,15 +256,18 @@ static void contohUtas(const char *nama, Handle h)
     svcSetThreadActivity(h, ThreadActivity_Runnable);
     if (R_SUCCEEDED(r)) tumpukan(nama, c.pc.x, c.lr, c.sp);
 }
-static void profilPutar()
+static std::atomic<bool> g_lambat{false};   // fps di bawah 55 selama setengah detik terakhir (di luar pemuatan awal)
+// terus = config profil; kalau tidak, hanya mencuplik saat game melambat dan berhenti setelah tiga laporan.
+static void profilPutar(bool terus)
 {
+    int sisa = 3;
     struct Slot { long long k; u32 n; };
     static Slot t[2][32768]; static ThreadContext c;
     u32 total[2]{}; u64 lapor = armGetSystemTick() + 30 * armGetSystemTickFreq();
     for (;;)
     {
-        svcSleepThread(2000000);
-        for (int k = 0; k < 2; ++k)
+        svcSleepThread(terus ? 2000000 : g_lambat ? 5000000 : 50000000);
+        for (int k = 0; k < 2 && (terus || g_lambat); ++k)
         {
             const Handle h = g_pegangan[k];
             if (!h || R_FAILED(svcSetThreadActivity(h, ThreadActivity_Paused))) continue;
@@ -275,7 +279,7 @@ static void profilPutar()
             for (int j = 0; j < 64; ++j, i = (i + 1) & 32767) { if (!t[k][i].n) t[k][i].k = a; if (t[k][i].k == a) { ++t[k][i].n; break; } }
             ++total[k];
         }
-        if (armGetSystemTick() < lapor) continue;
+        if (terus ? armGetSystemTick() < lapor : total[0] < 1500) continue;
         for (int k = 0; k < 2; ++k)
         {
             std::vector<Slot> v;
@@ -286,6 +290,7 @@ static void profilPutar()
             memset(t[k], 0, sizeof t[k]); total[k] = 0;
         }
         lapor = armGetSystemTick() + 30 * armGetSystemTickFreq();
+        if (!terus && !--sisa) return;
     }
 }
 
@@ -376,7 +381,7 @@ static void utama()
         fprintf(stderr, "[galat] game berhenti: %s\n", p);
         henti = 1;
     });
-    if (s.profil) utasBuat("profil", UTAS_SUARA, profilPutar);
+    utasBuat("profil", UTAS_LATAR2, [p = s.profil] { profilPutar(p); });
 
     const u64 frek = armGetSystemTickFreq();
     u64 kirimLog = armGetSystemTick(), status = kirimLog, maju = kirimLog, tahan = 0, tampil = 0, tampilLama = 0, rekamPuncak = 0, layarTunggu = 0;
@@ -396,11 +401,11 @@ static void utama()
             fprintf(stderr, "[status] vsync=%llu laju=%.1f/detik gs=%.1f ms/vsync ee-tunggu=%.1f ms/vsync rekam-puncak=%.1f ms gambar=%llu tak-didukung=%llu tekstur=%u mem=%uMB pipa-baru=%u suara-putus=%llu lempar=%llu pcGame=0x%X\n",
                 (unsigned long long)gameVsync(), (tampil - tampilLama) / d, (j.kerjaNs - jl.kerjaNs) / 1e6 / std::max<u64>(1, tampil - tampilLama), (j.tungguNs - jl.tungguNs) / 1e6 / std::max<u64>(1, tampil - tampilLama),
                 rekamPuncak * 1000.0 / frek, (unsigned long long)h.gambar, (unsigned long long)h.takDidukung, g_gpuHitung.tekstur, g_gpuHitung.memoriMB, g_gpuHitung.pipaBaru, suaraPutus(), (unsigned long long)g_lemparEe, gamePc());
-            static u64 tikLama[6];
-            const int urut[5] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA, UTAS_TAMPIL}; double ms[5];
+            static u64 tikLama[7];
+            const int urut[6] = {UTAS_EE, UTAS_GS, UTAS_IOP, UTAS_SUARA, UTAS_TAMPIL, UTAS_REKAM}; double ms[6];
             static uint64_t iopLama; uint64_t iopKerja = 0, iopTunggu = 0; iopHitung(iopKerja, iopTunggu);
-            for (int i = 0; i < 5; ++i) { const u64 x = utasTik(urut[i]); ms[i] = (x - tikLama[urut[i]]) * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama); tikLama[urut[i]] = x; }
-            fprintf(stderr, "[cpu] ms per vsync: ee=%.1f gs=%.1f iop=%.1f suara=%.2f tampil=%.1f | menunggu: ee->iop=%.1f layar/gpu=%.1f\n", ms[0], ms[1], ms[2], ms[3], ms[4],
+            for (int i = 0; i < 6; ++i) { const u64 x = utasTik(urut[i]); ms[i] = (x - tikLama[urut[i]]) * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama); tikLama[urut[i]] = x; }
+            fprintf(stderr, "[cpu] ms per vsync: ee=%.1f vu=%.1f gs=%.1f iop=%.1f suara=%.2f tampil=%.1f | menunggu: ee->iop=%.1f layar/gpu=%.1f\n", ms[0], ms[1], ms[5], ms[2], ms[3], ms[4],
                 (iopTunggu - iopLama) / 1e6 / std::max<u64>(1, tampil - tampilLama), layarTunggu * 1000.0 / frek / std::max<u64>(1, tampil - tampilLama));
             iopLama = iopTunggu; layarTunggu = 0;
             status = kini; jl = j; tampilLama = tampil; rekamPuncak = 0;
@@ -447,6 +452,8 @@ static void utama()
             rekamPuncak = std::max(rekamPuncak, armGetSystemTick() - a);
             mesabo2_end_frame(&vk, &f);
             ++tampil; maju = kini; lapor = false;
+            static u64 cekTik, cekTampil;
+            if (kini - cekTik >= frek / 2) { g_lambat = gameVsync() > 6000 && cekTik && double(tampil - cekTampil) * frek < 55.0 * (kini - cekTik); cekTik = kini; cekTampil = tampil; }
         }
         if (k.f) rekam.kembalikan(std::move(k.f));
         if (!buang.empty()) rekam.lupakanTekstur(buang);

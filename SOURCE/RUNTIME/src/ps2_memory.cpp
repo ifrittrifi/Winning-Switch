@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <new>
 #include "runtime/ps2_memory.h"
 #include "runtime/ps2_address.h"
@@ -14,6 +15,9 @@
 #include "gs_rekam.h"
 #include "jalur_gs.h"
 extern GsRekam *g_gsRekam;
+#if defined(PS2X_SIM)
+uint64_t g_sidikGif; bool g_sidikGifNyala = std::getenv("SIDIK_GIF") != nullptr;
+#endif
 extern bool g_gsKeduanya;
 
 namespace
@@ -2392,10 +2396,13 @@ void PS2Memory::submitGifPacket(GifPathId pathId, const uint8_t *data, uint32_t 
         flushMaskedPath3Packets(false);
     }
 
+#if defined(PS2X_SIM)
+    if (g_sidikGifNyala) for (uint32_t i = 0; i + 8 <= sizeBytes; i += 8) { uint64_t v; std::memcpy(&v, data + i, 8); g_sidikGif = (g_sidikGif ^ v) * 0x9E3779B97F4A7C15ull; g_sidikGif ^= g_sidikGif >> 29; }
+#endif
     if (g_gsRekam && !g_gsKeduanya)
     {
         // Paket tiap jalur sudah datang berurutan: urai di tempat, tanpa menyalin ke antrean.
-        g_gsRekam->paket(data, sizeBytes, pathId == GifPathId::Path1);
+        if (!jalurPaket(data, sizeBytes, pathId == GifPathId::Path1)) g_gsRekam->paket(data, sizeBytes, pathId == GifPathId::Path1);
         return;
     }
     if (m_gifArbiter)

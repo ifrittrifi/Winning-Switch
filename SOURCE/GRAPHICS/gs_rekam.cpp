@@ -476,9 +476,17 @@ struct GsRekam::Isi
                     }
                 });
             }
+            // Gambar selayar yang tepi kiri-kanannya satu warna polos (layar logo): boleh disambung ke samping di layar lebar.
+            if (w >= 128 && h >= 128)
+            {
+                bool sama = true;
+                for (uint32_t y = 0; y < h / 4 && sama; ++y) sama = o[size_t(y) * w] == o[0] && o[size_t(y) * w + w - 1] == o[0];
+                if (sama) tepiPolos.insert(k);
+            }
         }
         return k;
     }
+    std::unordered_set<uint64_t> tepiPolos;
 
     // ---- gambar ----
     std::unique_ptr<GpFrame> frame;
@@ -842,6 +850,60 @@ struct GsRekam::Isi
     struct Kotak { float x0, y0, x1, y1; uint32_t awal, jumlah, induk, gambar; };
     std::vector<Kotak> kotak; std::vector<uint8_t> digeser;
     uint32_t akar(uint32_t i) { while (kotak[i].induk != i) i = kotak[i].induk = kotak[kotak[i].induk].induk; return i; }
+    // Layar logo pembuka: beberapa gambar saja, latarnya selayar dan bertepi polos. Logonya dipertahankan 4:3 di tengah
+    // (tidak dibesarkan, tidak digeser), latarnya disambung sampai tepi layar.
+    bool layarLogo(GpFrame &f, float skala)
+    {
+        if (f.gambar.size() > 8) return false;
+        auto penuh = [&](uint32_t i, float &s0, float &s1, float &t0, float &t1) {
+            float a = 1e9f, b = 1e9f, c = -1e9f, e = -1e9f; s0 = t0 = 1e9f; s1 = t1 = -1e9f;
+            for (uint32_t j = i; j < i + 6; ++j)
+            {
+                const GpVertex &v = f.titik[f.indeks[j]];
+                if (v.q != 1.0f) return false;
+                a = std::min(a, v.x); c = std::max(c, v.x); b = std::min(b, v.y); e = std::max(e, v.y);
+                s0 = std::min(s0, v.s); s1 = std::max(s1, v.s); t0 = std::min(t0, v.t); t1 = std::max(t1, v.t);
+            }
+            return a <= 1 && c >= 511 && b <= 1 && e >= 447;
+        };
+        bool ada = false;
+        for (const auto &d : f.gambar)
+        {
+            if (d.jalur) return false;
+            if (!d.pipa.tme || d.foto || d.tekstur >> 63 || d.jumlah < 6) continue;
+            float s0, s1, t0, t1;
+            if (penuh(d.awal, s0, s1, t0, t1)) { if (s1 - s0 > 0.2f && !tepiPolos.count(d.tekstur)) return false; ada = true; }
+        }
+        if (!ada) return false;
+        const size_t ng = f.gambar.size();
+        for (size_t g = 0; g < ng; ++g)
+        {
+            GpGambar &d = f.gambar[g];
+            if (!d.pipa.tme || d.foto || d.tekstur >> 63 || !d.jumlah) continue;
+            const uint32_t awal = uint32_t(f.indeks.size());
+            for (uint32_t i = 0; i + 6 <= d.jumlah; i += 6)
+            {
+                float s0, s1, t0, t1;
+                if (!penuh(d.awal + i, s0, s1, t0, t1)) continue;
+                const float ds = (s1 - s0) / 256, kiri = 256 - 256 * skala, kanan = 256 + 256 * skala;
+                for (int sisi = 0; sisi < 2; ++sisi)
+                {
+                    const uint32_t v0 = uint32_t(f.titik.size());
+                    for (int p = 0; p < 4; ++p)
+                    {
+                        GpVertex v = f.titik[f.indeks[d.awal + i]];
+                        v.x = sisi ? (p & 1 ? 512.0f : kanan - 1) : (p & 1 ? kiri + 1 : -1.0f); v.y = p & 2 ? 448.0f : -1.0f;
+                        v.s = sisi ? s1 - ds : s0 + ds; v.t = t0 + (t1 - t0) / 32;
+                        f.titik.push_back(v);
+                    }
+                    for (uint32_t p : {0u, 1u, 2u, 2u, 1u, 3u}) f.indeks.push_back(v0 + p);
+                }
+            }
+            for (uint32_t i = 0; i < d.jumlah; ++i) { const uint32_t n = f.indeks[d.awal + i]; f.indeks.push_back(n); if (n < digeser.size() && !digeser[n]) { digeser[n] = 1; f.titik[n].x = 256 + (f.titik[n].x - 256) * skala; } }
+            d.awal = awal; d.jumlah = uint32_t(f.indeks.size()) - awal;
+        }
+        return true;
+    }
     void rapikan2D(GpFrame &f, float skala)
     {
         kotak.clear();
@@ -859,11 +921,12 @@ struct GsRekam::Isi
         }
 #endif
         digeser.assign(f.titik.size(), 0);
+        const bool logo = layarLogo(f, skala);
         // Layar menu: gambar latar dibuat memenuhi 16:9. Lebarnya tetap, tingginya dibesarkan sebanding dengan jangkar di
         // atas (kepala pemain di gambar latar tidak terpotong). Hiasan latar yang melewati tepi layar ikut latar.
         bool adaLatar = false;
         hiasan.clear(); latar.assign(f.gambar.size(), 0);
-        for (size_t g = 0; g < f.gambar.size(); ++g)
+        for (size_t g = 0; g < f.gambar.size() && !logo; ++g)
         {
             const GpGambar &d = f.gambar[g];
             if (d.jalur || !d.pipa.tme || d.foto || d.tekstur >> 63 || !d.jumlah || d.jumlah > 12) continue;
@@ -889,7 +952,7 @@ struct GsRekam::Isi
             }
         for (auto &d : f.gambar)
         {
-            if (d.jalur || d.tekstur >> 63 || !d.jumlah || (adaLatar && latar[&d - f.gambar.data()])) continue;
+            if (logo || d.jalur || d.tekstur >> 63 || !d.jumlah || (adaLatar && latar[&d - f.gambar.data()])) continue;
             const size_t mula = kotak.size();
             float a = 1e9f, b = 1e9f, c = -1e9f, e = -1e9f;
             bool dua = true;

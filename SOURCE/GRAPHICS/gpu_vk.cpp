@@ -147,7 +147,7 @@ struct Tekstur { Gambar g; uint64_t dipakai = 0; VkDescriptorSet set[16] = {}; V
 std::unordered_map<uint64_t, Tekstur> tekstur;
 Gambar putih; VkDescriptorSet setPutih;
 std::vector<VkDescriptorPool> kolam;
-struct TargetG { uint32_t fbp, w, h; Gambar warna, dalam; VkFramebuffer fb; VkDescriptorSet set[16]; bool dibaca; Gambar salin; VkDescriptorSet setSalin[16]; bool salinSiap; };
+struct TargetG { uint32_t fbp, w, h; Gambar warna, dalam; VkFramebuffer fb; VkDescriptorSet set[16]; bool dibaca; Gambar salin; VkDescriptorSet setSalin[16]; bool salinSiap; uint64_t ditulis = 0, versi = 0, versiSalin = ~0ull; VkRect2D isiSalin{}; };
 std::vector<TargetG> target;
 std::vector<std::pair<uint64_t, Gambar>> sampah;
 struct Slot { Penyangga titik, indeks, unggah; } slot[GPU_SLOT];
@@ -281,6 +281,28 @@ void keTulis(VkCommandBuffer cmd, TargetG &t)
     t.dibaca = false;
     halang(cmd, t.warna.g, L_BACA, L_COLOR, S_FRAG | S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
 }
+// Contoh piksel efek kabur, dicatat ke log beberapa kali saja: di Switch efek ini tidak bisa diperiksa dari PC.
+Penyangga contohBuf; struct Contoh { int t; uint32_t pass; }; std::vector<Contoh> contoh; uint64_t contohDetak, contohLanjut; int contohSisa = 4; bool contohNyala;
+void catatContoh()
+{
+    if (!contohDetak || detak < contohDetak + GPU_SLOT + 1) return;
+    for (size_t i = 0; i < contoh.size(); ++i)
+    {
+        const uint8_t *b = contohBuf.p + i * 12;
+        char t[160]; std::snprintf(t, sizeof t, "[kabur] tgt%d pass%u: %d,%d,%d,%d | %d,%d,%d,%d | %d,%d,%d,%d", contoh[i].t, contoh[i].pass, b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11]); catat(t);
+    }
+    contoh.clear(); contohLanjut = detak + 90; contohDetak = 0;
+}
+void ambilContoh(VkCommandBuffer cmd, int i, const TargetG &t)
+{
+    if (!contohNyala || contoh.size() >= 32) return;
+    const int S = opsi.skala;
+    VkBufferImageCopy c[3]{};
+    const int px[3][2] = {{24, 24}, {140, 110}, {270, 60}};
+    for (int k = 0; k < 3; ++k) { c[k].bufferOffset = contoh.size() * 12 + k * 4; c[k].imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}; c[k].imageOffset = {px[k][0] * S, px[k][1] * S, 0}; c[k].imageExtent = {1, 1, 1}; }
+    vkCmdCopyImageToBuffer_(cmd, t.warna.g, L_SRC, contohBuf.b, 3, c);
+    contoh.push_back({i, g_gpuHitung.pass});
+}
 // Salinan sebagian target, untuk gambar yang membaca target yang sedang ditulisnya (DATE, tekstur = target sendiri).
 bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
 {
@@ -291,6 +313,8 @@ bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
     c.srcOffset = c.dstOffset = {r.offset.x, r.offset.y, 0}; c.extent = {r.extent.width, r.extent.height, 1};
     vkCmdCopyImage_(cmd, t.warna.g, L_SRC, t.salin.g, L_DST, 1, &c);
     halang(cmd, t.salin.g, L_DST, L_BACA, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_FRAG, VK_ACCESS_SHADER_READ_BIT);
+    ambilContoh(cmd, int(&t - target.data()), t);
+    t.versiSalin = t.versi; t.isiSalin = r;
     halang(cmd, t.warna.g, L_SRC, L_COLOR, S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
     t.dibaca = false; t.salinSiap = true;
     return true;
@@ -486,6 +510,27 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         const VkDeviceSize nol = 0;
         vkCmdBindVertexBuffers_(cmd, 0, 1, &s.titik.b, &nol);
         vkCmdBindIndexBuffer_(cmd, s.indeks.b, 0, VK_INDEX_TYPE_UINT32);
+        catatContoh();
+        contohNyala = false;
+        if (contohSisa > 0 && !contohDetak && detak >= contohLanjut)
+            for (const auto &d : f->gambar) if (d.pipa.alfaTulis == TULIS_ALFA && tumbuh(contohBuf, 32 * 12, VK_BUFFER_USAGE_TRANSFER_DST_BIT, true)) { contohNyala = true; --contohSisa; contohDetak = detak; break; }
+        // Daerah target (satuan GS) yang dibaca sebuah gambar.
+        auto daerahBaca = [&](const GpGambar &d, const TargetG &x, float &a, float &b, float &c, float &e) {
+            const float tw = float(1u << d.pipa.texLW), th = float(1u << d.pipa.texLH);
+            a = float(x.w); b = float(x.h); c = e = 0;
+            bool tahu = (d.pipa.khusus & KH_KLEM) != 0;
+            for (uint32_t i = d.awal; tahu && i < d.awal + d.jumlah; ++i)
+            {
+                const GpVertex &v = f->titik[f->indeks[i]];
+                if (!(v.q > 0)) { tahu = false; break; }
+                const float u = v.s / v.q * tw, w = v.t / v.q * th;
+                a = std::min(a, u); b = std::min(b, w); c = std::max(c, u); e = std::max(e, w);
+            }
+            if (tahu) { a = std::min(a, float(d.pipa.klemU)) - 2; b = std::min(b, float(d.pipa.klemV)) - 2; c = std::min(c, float(d.pipa.klemU)) + 2; e = std::min(e, float(d.pipa.klemV)) + 2; }
+            else { a = b = 0; c = float(x.w); e = float(x.h); }
+            a = std::max(a, 0.0f); b = std::max(b, 0.0f); c = std::min(c, float(x.w)); e = std::min(e, float(x.h));
+        };
+        auto kePiksel = [&](float a, float b, float c, float e) { return VkRect2D{{int32_t(a) * opsi.skala, int32_t(b) * opsi.skala}, {uint32_t(int32_t(c) - int32_t(a)) * uint32_t(opsi.skala), uint32_t(int32_t(e) - int32_t(b)) * uint32_t(opsi.skala)}}; };
         int kini = -1; VkPipeline pk = VK_NULL_HANDLE; VkDescriptorSet sk = VK_NULL_HANDLE; VkRect2D gk{}; uint32_t fk = ~0u; int bk = -1;
         for (const auto &d : f->gambar)
         {
@@ -494,28 +539,28 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             const int it = dariTarget ? int(d.tekstur & 0xFF) : -1;
             if (dariTarget && it >= int(target.size())) continue;
             const bool sendiri = dariTarget && it == int(d.target), perluSalin = sendiri || (d.pipa.khusus & (KH_DATE0 | KH_DATE1));
-            if (kini != d.target || perluSalin || (dariTarget && !target[it].dibaca))
+            // Target yang baru ditulis di frame ini dibaca lewat salinannya. Membaca target langsung sesudah menggambarnya
+            // (barier warna -> shader) menghasilkan hitam di driver Switch; jalur salinan terbukti benar di sana.
+            const bool lewatSalin = dariTarget && !sendiri && target[it].ditulis == detak;
+            bool salinBaru = false; VkRect2D rs{};
+            if (lewatSalin)
+            {
+                const auto &x = target[it];
+                float a, b, c, e; daerahBaca(d, x, a, b, c, e);
+                if (c <= a || e <= b) continue;
+                rs = kePiksel(a, b, c, e);
+                const auto &i = x.isiSalin;
+                salinBaru = x.versiSalin != x.versi || rs.offset.x < i.offset.x || rs.offset.y < i.offset.y || rs.offset.x + int64_t(rs.extent.width) > i.offset.x + int64_t(i.extent.width) || rs.offset.y + int64_t(rs.extent.height) > i.offset.y + int64_t(i.extent.height);
+            }
+            if (kini != d.target || perluSalin || salinBaru || (dariTarget && !lewatSalin && !target[it].dibaca))
             {
                 if (kini >= 0) vkCmdEndRenderPass_(cmd);
+                if (salinBaru && !salinTarget(cmd, target[it], rs)) return false;
                 if (perluSalin)
                 {
                     auto &x = target[d.target];
                     float a = float(x.w), b = float(x.h), c = 0, e = 0;
-                    if (sendiri)   // hanya bagian yang benar-benar dibaca yang disalin
-                    {
-                        const float tw = float(1u << d.pipa.texLW), th = float(1u << d.pipa.texLH);
-                        bool tahu = (d.pipa.khusus & KH_KLEM) != 0;
-                        for (uint32_t i = d.awal; tahu && i < d.awal + d.jumlah; ++i)
-                        {
-                            const GpVertex &v = f->titik[f->indeks[i]];
-                            if (!(v.q > 0)) { tahu = false; break; }
-                            const float u = v.s / v.q * tw, w = v.t / v.q * th;
-                            a = std::min(a, u); b = std::min(b, w); c = std::max(c, u); e = std::max(e, w);
-                        }
-                        if (tahu) { a = std::min(a, float(d.pipa.klemU)) - 2; b = std::min(b, float(d.pipa.klemV)) - 2; c = std::min(c, float(d.pipa.klemU)) + 2; e = std::min(e, float(d.pipa.klemV)) + 2; }
-                        else { a = b = 0; c = float(x.w); e = float(x.h); }
-                        a = std::max(a, 0.0f); b = std::max(b, 0.0f); c = std::min(c, float(x.w)); e = std::min(e, float(x.h));
-                    }
+                    if (sendiri) daerahBaca(d, x, a, b, c, e);   // hanya bagian yang benar-benar dibaca yang disalin
                     else for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f->titik[f->indeks[i]]; a = std::min(a, v.x); b = std::min(b, v.y); c = std::max(c, v.x); e = std::max(e, v.y); }
                     if (!sendiri || (d.pipa.khusus & (KH_DATE0 | KH_DATE1)))
                     {
@@ -523,13 +568,14 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                     }
                     kini = -1;
                     if (c <= a || e <= b) continue;
-                    const VkRect2D r{{int32_t(a) * opsi.skala, int32_t(b) * opsi.skala}, {uint32_t(int32_t(c) - int32_t(a)) * uint32_t(opsi.skala), uint32_t(int32_t(e) - int32_t(b)) * uint32_t(opsi.skala)}};
+                    const VkRect2D r = kePiksel(a, b, c, e);
                     if (!salinTarget(cmd, x, r)) return false;
                 }
-                if (dariTarget && !sendiri) keBaca(cmd, target[it]);
+                if (dariTarget && !sendiri && !lewatSalin) keBaca(cmd, target[it]);
                 kini = d.target;
                 TargetG &t = target[kini];
                 keTulis(cmd, t);
+                t.ditulis = detak; ++t.versi;
                 VkRenderPassBeginInfo bi{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
                 bi.renderPass = pass; bi.framebuffer = t.fb; bi.renderArea.extent = {t.warna.w, t.warna.h};
                 vkCmdBeginRenderPass_(cmd, &bi, VK_SUBPASS_CONTENTS_INLINE);
@@ -572,7 +618,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             if (!p) continue;
             if (p != pk) { pk = p; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p); }
             VkDescriptorSet ds = setPutih;
-            if (sendiri) { auto &x = target[it]; const int k = d.sampler & 7; if (!x.setSalin[k]) setBaru(x.setSalin[k], nullptr, x.salin.v, sampler[k]); ds = x.setSalin[k]; }
+            if (sendiri || lewatSalin) { auto &x = target[it]; const int k = d.sampler & 7; if (!x.setSalin[k]) setBaru(x.setSalin[k], nullptr, x.salin.v, sampler[k]); ds = x.setSalin[k]; }
             else if (dariTarget) { auto &x = target[it]; if (!x.set[d.sampler & 15]) setBaru(x.set[d.sampler & 15], nullptr, x.warna.v, sampler[d.sampler & 15]); ds = x.set[d.sampler & 15]; }
             else if (d.tekstur)
             {

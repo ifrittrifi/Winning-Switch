@@ -132,6 +132,12 @@ static inline uint64_t vuModeMasuk() { const uint32_t o = _mm_getcsr(); _mm_setc
 static inline void vuModeKeluar(uint64_t o) { _mm_setcsr(uint32_t(o)); }
 #endif
 
+// Penjepit +-FLT_MAX setelah tiap operasi hanya berpengaruh bila hasilnya meluap. vuBagi tetap menjepit 1/0; aliran GIF
+// dengan dan tanpa penjepit identik (SIDIK_GIF), dan tanpa penjepit tiap MADD butuh separuh instruksi.
+#if !defined(VU_JEPIT)
+#define BERSIH(v) (v)
+#endif
+
 #define LD(a) LDV(reinterpret_cast<const float *>(data + (a) * 16u))
 #define ST(a, v) SDV(reinterpret_cast<float *>(data + (a) * 16u), v)
 #define STM(a, v, m) do { float *p_ = reinterpret_cast<float *>(data + (a) * 16u); SDV(p_, BL(LDV(p_), v, m)); } while (0)

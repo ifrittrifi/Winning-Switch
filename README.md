@@ -5,9 +5,9 @@ Acuan: [ps2recomp](https://github.com/ifrittrifi/ps2recomp) (commit `ccc1655f4fe
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch).
 **Repo ini harus tetap private: berisi kode game.**
 
-Status di Switch [T] (versi dd6b8a3): menu dan adegan masuk 60 fps, pertandingan kebanyakan 60, tayangan ulang 50-58, tendangan
-bebas 44, penonton 36-39; tidak ada crash. Latar selebrasi jarak dekat masih hitam dan pergantian adegan menampilkan salinan 4:3
-di tengah. Versi sesudahnya menangani keduanya dan meringankan CPU; baru diuji di simulasi [S].
+Status di Switch [T] (versi d7898d5): menu dan pertandingan biasa 60 fps; penonton 38, tayangan ulang di belakang jaring 36-40,
+selebrasi jarak dekat 45-48 dengan latar hitam; tidak ada crash. Versi sesudahnya membagi kerja grafis ke dua inti dan mengubah
+cara efek latar kabur dibaca; baru diuji di simulasi [S].
 Aturan pengujian: `docs/ATURAN.md` (selalu Winter + Rain).
 
 ## Memasang

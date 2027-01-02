@@ -80,7 +80,7 @@ REGION_CLAMP, dan target yang membaca dirinya sendiri didukung. Dicocokkan denga
 - **Belum selesai**: `[memori] baca/tulis ... di 0x447E9A..` dan `0x106200..` sekitar gol pertama. Tidak muncul di simulasi Italia lawan
   Chelsea (Winter + Rain) selama lebih dari 300.000 vsync. Pesannya kini memuat `pc`, `ra`, dan alamat kode pemanggil.
 
-## GPU saat selebrasi
+## GPU saat selebrasi (percobaan d7898d5, tidak cukup)
 
 [T] Log kedua dd6b8a3: 47,9 fps pada selebrasi dengan ee=11,2 dan gs=6,4 ms, tetapi menunggu layar/gpu 19 ms. Jadi GPU yang menahan.
 Adegan kabur menggambar sekitar 23 kali luas layar per frame (adegan penonton 8). Yang diubah:
@@ -90,3 +90,21 @@ Adegan kabur menggambar sekitar 23 kali luas layar per frame (adegan penonton 8)
 - Salinan target untuk efek kabur hanya sebesar bagian yang dibaca.
 
 [S] Gambar sama, kecuali kolom dan baris pertama pada adegan kabur yang tidak lagi kemasukan garis hitam. Kecepatan di Switch belum ada.
+
+## Setelah log d7898d5
+
+[T] ZCULL aktif, tetapi fps tidak berubah: penonton 38, tayangan ulang di belakang jaring 36-40, selebrasi kabur 45-48. Latar
+selebrasi tetap hitam, jadi dugaan REGION_CLAMP salah. Saat turun ee=17,2 dan gs=17,1 ms: CPU yang menahan, dan inti 0 menganggur.
+
+- **Perekam GS di utas sendiri** (`rekam`, inti 0). Utas `jalur-gs` (inti 2) hanya menjalankan VIF/VU dan menyalin paket GIF.
+- **Penjepit VU +-FLT_MAX dihapus** kecuali pada pembagian. Aliran GIF satu pertandingan penuh identik (`SIDIK_GIF=1`).
+- Penyangga rantai DMA disediakan 512 KB sejak awal.
+
+[S] Waktu utas grafis terberat di PC, ms per vsync: penonton 3,97 -> 2,52; belakang jaring 2,72 -> 1,96. Utas EE tidak berubah
+(2,2-3,0), jadi adegan jaring mungkin masih di bawah 60.
+
+- **Latar hitam**: satu-satunya jalur yang membaca target yang baru digambar di frame yang sama. Sekarang dibaca lewat salinan, jalur
+  yang sudah terbukti benar di Switch (siluet pemain). [D] sampai diuji. Log mencatat contoh pikselnya: baris `[kabur]`.
+- **Layar logo**: dikenali dari latar bertepi polos; logo tetap 4:3 di tengah, latarnya disambung ke tepi.
+- Saat fps turun di bawah 55, utas EE dan VU dicuplik otomatis (baris `[profil0]`/`[profil1]`, paling banyak tiga laporan). Cocokkan
+  dengan `.map.gz` dari build yang sama.

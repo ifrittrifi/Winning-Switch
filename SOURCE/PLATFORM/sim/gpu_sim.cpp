@@ -8,6 +8,7 @@
 #include <dlfcn.h>
 #include <string>
 #include "jalur_gs.h"
+extern uint64_t g_sidikGif;
 extern GsRekam *g_gsRekam; extern bool g_gsKeduanya;
 void gsSinyal(void *, uint32_t, uint64_t);
 #define F(n) static PFN_##n n
@@ -107,6 +108,7 @@ void gpuSimPotret(const char *b)
 }
 void gpuSimStatus()
 {
+    if (std::getenv("SIDIK_GIF")) std::printf("gif=%016llx ", (unsigned long long)g_sidikGif);
     const auto &h = g_gsRekam->hitung;
     std::printf("jalur kerja=%.2fs tunggu=%.2fs n=%llu\n", g_jalurHitung.kerjaNs / 1e9, g_jalurHitung.tungguNs / 1e9, (unsigned long long)g_jalurHitung.pekerjaan);
     std::printf("unggah=%llu byte=%lluM texBaru=%llu gambar=%llu segitiga=%llu lewatVram=%llu takDidukung=%llu | pipaBaru=%u tekstur=%u mem=%uMB pass=%u detikGpu=%.1f frame=%llu\n",

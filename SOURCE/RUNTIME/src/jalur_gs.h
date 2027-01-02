@@ -15,4 +15,5 @@ void jalurVif1(std::vector<uint8_t> &&d);
 void jalurGif(std::vector<uint8_t> &&d);
 void jalurVsync(uint64_t dispfb, uint64_t display);
 void jalurTunggu();
-struct JalurHitung { uint64_t kerjaNs, tungguNs, pekerjaan; }; extern JalurHitung g_jalurHitung;
+bool jalurPaket(const uint8_t *d, uint32_t n, bool vu1);   // dari utas jalur: titipkan paket GIF ke utas perekam
+struct JalurHitung { uint64_t kerjaNs, tungguNs, pekerjaan, rekamNs; }; extern JalurHitung g_jalurHitung;
