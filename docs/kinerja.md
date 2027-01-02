@@ -111,17 +111,19 @@ selebrasi tetap hitam, jadi dugaan REGION_CLAMP salah. Saat turun ee=17,2 dan gs
 
 ## Setelah laporan 03d0e1e (dua laporan alat ukur)
 
-**Latar hitam pada efek kabur.** [T] Adegan kabur yang menempel latar dengan uji alfa tetapi tanpa REGION_CLAMP benar di Switch
-(`tahap_24932`); yang memakai REGION_CLAMP hitam (`tahap_24517`), padahal langkah lainnya sama. Jadi pembatasan koordinat di shader yang gagal di
-driver Switch. Perbaikan: sprite dipotong tepat di batasnya pada geometri (`gs_rekam.cpp`, case 6), shader tidak membatasi apa pun.
-[S] benar di PC; [D] di Switch sampai ada laporan berikutnya. Dugaan lama (push constant, membaca target langsung) terbukti salah.
+**Latar hitam pada efek kabur.** [T] Laporan 03d0e1e dan 40df279: hasil blur di target lain benar, lalu langkah tempelnya selalu hitam, juga
+setelah REGION_CLAMP tidak lagi dipakai shader. Kesimpulan lama bahwa REGION_CLAMP penyebabnya SALAH: adegan pembanding (`tahap_24932`) ternyata
+tidak menempel satu piksel pun. Langkah tempel adalah satu-satunya gambar yang membaca hasil blur dan alfa layar bersamaan; bagian driver
+mana yang gagal belum diketahui [D]. Perbaikan: langkah itu dihapus. `shader/tempel.frag` menghitung blur dan topeng sekali jalan dari satu
+salinan layar, cara yang sudah benar di Switch [T] saat mengisi target blur. Penjaga (`jagaBaca`) membandingkan layar sebelum dan sesudah tempel
+pada 40 frame kabur pertama dan menulis `[kabur] cek ...` ke log; bila hitam, efek dimatikan.
 
 **Waktu GPU di laporan terlalu kecil 1,63 kali.** [T] Jeda antarframe 24 ms padahal tertulis 14,6 ms dan hanya GPU yang menahan; NVK melaporkan
 1 ns per tik, jam Tegra X1 614,4 MHz. Sudah dikoreksi di `gpu_vk.cpp`. Angka GPU sebelum versi ini harus dikali 1,63.
 
 | Gejala di Switch [T] | Sebab | Perubahan |
 |---|---|---|
-| selebrasi kabur 45-56 fps, GPU +-24 ms | 9-10 kali menggambar selayar, tiap kali dengan salinan | blur dan topeng dihitung sekali jalan (`shader/kabur.frag`): 9 pass menjadi 4 |
+| selebrasi kabur 45-56 fps, GPU +-24 ms | 9-10 kali menggambar selayar, tiap kali dengan salinan | blur dan topeng sekali jalan (`shader/tempel.frag`): 9 pass menjadi 3. Versi 40df279 (`kabur.frag`, percabangan per lapisan) 15 ms di layar penuh [T], lebih lambat dari semula; kini tanpa percabangan |
 | sendatan 20-75 ms tepat tiap 64 frame | tekstur lama dihancurkan sekaligus | tekstur disimpan dan dipakai ulang per ukuran |
 | startup 13,8 fps selama 10 detik | utas menganggur CRI: satu juta syscall sebelum gambar pertama | putaran menganggur dihitung lebih lama; syscall tanpa kunci dan malloc; frame hitam tidak dikirim ke layar |
 | tayangan ulang 47-55 fps, EE 15-20 ms | +-13% waktu EE untuk kunci dan malloc bersama | kolam memori tanpa kunci (`kolam_memori.cpp`), tanpa emutls di jalur paket |

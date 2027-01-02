@@ -24,7 +24,6 @@ void main() {
     if ((KHUSUS & 6) != 0) {
         float ad = texelFetch(tujuan, ivec2(gl_FragCoord.xy), 0).a;
         bool satu = ad > 0.998;                           // alfa target disimpan a/128: bit 7 menyala = 1.0
-        if ((KHUSUS & 64) != 0) satu = satu || floor(ad * 128.0 + 0.5) < float(AREF);   // KH_TOPENG
         if (satu == ((KHUSUS & 2) != 0)) discard;
     }
     vec3 c = warna.rgb;

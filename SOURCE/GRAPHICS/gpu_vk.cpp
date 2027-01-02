@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <array>
 #include <map>
 #include <mutex>
 #include <string>
@@ -17,7 +18,7 @@
     X(vkCreateDescriptorSetLayout) X(vkCreatePipelineLayout) X(vkCreateGraphicsPipelines) X(vkCreateDescriptorPool) \
     X(vkAllocateDescriptorSets) X(vkFreeDescriptorSets) X(vkUpdateDescriptorSets) X(vkCreateSampler) X(vkCmdPipelineBarrier) \
     X(vkCmdCopyBufferToImage) X(vkCmdCopyImageToBuffer) X(vkCmdBeginRenderPass) X(vkCmdEndRenderPass) X(vkCmdBindPipeline) X(vkCmdBindDescriptorSets) \
-    X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdDrawIndexed) X(vkCmdDraw) \
+    X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdDrawIndexed) \
     X(vkCmdBlitImage) X(vkCmdCopyImage) X(vkCmdSetBlendConstants) X(vkCmdClearColorImage) X(vkCmdClearAttachments) X(vkCmdPushConstants) \
     X(vkCreatePipelineCache) X(vkGetPipelineCacheData) X(vkCreateQueryPool) X(vkCmdResetQueryPool) X(vkCmdWriteTimestamp) X(vkGetQueryPoolResults)
 
@@ -140,7 +141,7 @@ bool tumbuh(Penyangga &b, VkDeviceSize perlu, VkBufferUsageFlags guna, bool cach
 }
 
 // ---- sumber daya ----
-VkRenderPass pass, passBersih; VkDescriptorSetLayout tataSet; VkPipelineLayout tata; VkShaderModule modV, modF, modK; VkPipelineCache cachePipa;
+VkRenderPass pass, passBersih; VkDescriptorSetLayout tataSet; VkPipelineLayout tata; VkShaderModule modV, modF, modT; VkPipelineCache cachePipa;
 VkSampler sampler[16];
 struct Hash { size_t operator()(const GpKunciPipa &k) const { uint64_t a = 0, b = 0; std::memcpy(&a, &k, 8); std::memcpy(&b, reinterpret_cast<const char *>(&k) + 8, 8); a ^= (b + (uint64_t(k.texLW) << 8 | k.texLH)) * 0x9E3779B97F4A7C15ull; a *= 0xFF51AFD7ED558CCDull; return size_t(a ^ a >> 32); } };
 std::unordered_map<GpKunciPipa, VkPipeline, Hash> pipa; std::mutex kunciPipa; bool adaBaru;
@@ -196,7 +197,8 @@ constexpr VkImageLayout L_COLOR = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, L_BA
                         L_SRC = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, L_DST = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
 constexpr VkPipelineStageFlags S_COLOR = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, S_FRAG = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, S_TRF = VK_PIPELINE_STAGE_TRANSFER_BIT;
 
-VkPipeline buatPipa(const GpKunciPipa &k, int kabur = 0)   // kabur > 0: shader gabungan dengan sebanyak itu lapisan
+using KunciTempel = std::array<uint32_t, 12>;   // konstanta shader/tempel.frag: keadaan 10 lapisan, jumlahnya, batas topeng
+VkPipeline buatPipa(const GpKunciPipa &k, const KunciTempel *tempel = nullptr)
 {
     VkPipelineShaderStageCreateInfo st[2]{};
     const int32_t sc[12] = {k.tme, k.tfx, k.tcc, k.kabut, k.atst ? k.atst : 1, k.aref, k.campur, k.khusus, k.klemU, k.klemV, 1 << k.texLW, 1 << k.texLH};
@@ -210,8 +212,8 @@ VkPipeline buatPipa(const GpKunciPipa &k, int kabur = 0)   // kabur > 0: shader 
         st[i].module = i ? modF : modV; st[i].pName = "main";
     }
     st[1].pSpecializationInfo = &si;
-    const VkSpecializationMapEntry mk{0, 0, 4}; const VkSpecializationInfo sk2{1, &mk, 4, &kabur};
-    if (kabur) { st[1].module = modK; st[1].pSpecializationInfo = &sk2; }
+    const VkSpecializationInfo st2{12, me, sizeof(KunciTempel), tempel};
+    if (tempel) { st[1].module = modT; st[1].pSpecializationInfo = &st2; }
     const VkVertexInputBindingDescription bd{0, sizeof(GpVertex), VK_VERTEX_INPUT_RATE_VERTEX};
     const VkVertexInputAttributeDescription at[4] = {{0, 0, VK_FORMAT_R32G32B32_SFLOAT, 0}, {1, 0, VK_FORMAT_R32G32B32_SFLOAT, 12}, {2, 0, VK_FORMAT_R8G8B8A8_UNORM, 24}, {3, 0, VK_FORMAT_R32_UINT, 28}};
     VkPipelineVertexInputStateCreateInfo vi{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
@@ -254,12 +256,20 @@ VkPipeline cariPipa(const GpKunciPipa &k)
 #endif
     return pipa[k] = buatPipa(k);
 }
-VkPipeline cariPipaKabur(int n)
+VkPipeline cariPipaTempel(const KunciTempel &k)
 {
-    static VkPipeline p[11]; static std::mutex m;
+    static std::map<KunciTempel, VkPipeline> p; static std::mutex m;
     std::lock_guard<std::mutex> l(m);
-    if (!p[n]) { GpKunciPipa k{}; k.campur = CAMPUR_MATI; k.zUji = Z_SELALU; k.alfaTulis = TULIS_SEMUA; p[n] = buatPipa(k, n); adaBaru = true; }
-    return p[n];
+    auto &x = p[k];
+    if (!x)
+    {
+        GpKunciPipa q{}; q.campur = CAMPUR_MATI; q.zUji = Z_SELALU; q.alfaTulis = TULIS_WARNA; x = buatPipa(q, &k);
+#if defined(PS2X_SIM)
+        if (std::getenv("CATAT_PIPA")) { std::fprintf(stderr, "TEMPEL {{"); for (uint32_t v : k) std::fprintf(stderr, "0x%x,", v); std::fprintf(stderr, "}},\n"); }
+#endif
+        adaBaru = true;
+    }
+    return x;
 }
 // Gambar yang berupa satu persegi utuh (tersusun dari petak bersebelahan) dengan koordinat tekstur lurus dari 0.
 struct Persegi { float x0, y0, x1, y1, su, sv; };
@@ -281,67 +291,99 @@ bool bacaPersegi(const GpFrame &f, const GpGambar &d, Persegi &o)
     for (uint32_t i = d.awal; i < d.awal + d.jumlah; ++i) { const GpVertex &v = f.titik[f.indeks[i]]; if (std::abs((v.x - o.x0) * o.su - v.s) > 1e-3f || std::abs((v.y - o.y0) * o.sv - v.t) > 1e-3f) return false; }
     return true;
 }
-// Rangkaian gambar kabur (lihat shader/kabur.frag): yang pertama menimpa, sisanya mencampur layar yang sama dengan geseran kecil.
-struct Kabur { size_t awal, akhir; int n; GpVertex v[6]; struct { float su, sv, w, h; uint32_t l[10][2]; } k; };
+// Efek kabur (lihat shader/tempel.frag): gambar awal..akhir menyusun blur di target lain, lalu (kadang) satu gambar topeng, lalu gambar
+// 'tempel' mengembalikannya ke target asal. Semuanya diganti satu gambar yang hanya membaca salinan target asal.
+struct Kabur { size_t awal, akhir, tempel; KunciTempel kunci; struct { float ukuran[4], lain[4], geser[10][2]; } k; };
 void cariKabur(const GpFrame &f, std::vector<Kabur> &o)
 {
     o.clear();
     static const bool mati = std::getenv("TANPA_GABUNG");
-    for (size_t i = 0; i + 2 < f.gambar.size() && !mati; ++i)
+    for (size_t i = 0; i + 1 < f.gambar.size() && !mati; ++i)
     {
         const GpGambar &a = f.gambar[i];
         auto cocok = [&](const GpGambar &d, bool pertama) {
             const GpKunciPipa &q = d.pipa;
             return d.tekstur >> 63 && d.tekstur == a.tekstur && (d.tekstur & 0xFF) != d.target && d.target == a.target && (d.sampler & 7) == 7 && d.sampler == a.sampler && d.x0 == a.x0 && d.y0 == a.y0 && d.x1 == a.x1 && d.y1 == a.y1 &&
-                   q.tme && q.tfx == 0 && q.tcc && !q.kabut && !q.garis && !q.zTulis && q.zUji <= Z_SELALU && q.alfaTulis == TULIS_SEMUA && (q.khusus & KH_DARI_TARGET) && !(q.khusus & (KH_KLEM | KH_TOPENG)) &&
+                   q.tme && q.tfx == 0 && q.tcc && !q.kabut && !q.garis && !q.zTulis && q.zUji <= Z_SELALU && q.alfaTulis == TULIS_SEMUA && (q.khusus & KH_DARI_TARGET) && !(q.khusus & KH_KLEM) &&
                    (pertama ? q.campur == CAMPUR_MATI && q.atst <= 1 && !(q.khusus & (KH_DATE0 | KH_DATE1)) : q.campur == CAMPUR_TETAP || q.campur == CAMPUR_MATI);
         };
         if (!cocok(a, true)) continue;
-        Kabur k{}; Persegi p0;
-        size_t j = i;
-        for (; j < f.gambar.size() && k.n < 10; ++j)
+        const uint32_t asal = uint32_t(a.tekstur & 0xFF);
+        Kabur k{}; Persegi p0{}; uint32_t n = 0; size_t j = i;
+        for (; j < f.gambar.size() && n < 10; ++j)
         {
             const GpGambar &d = f.gambar[j]; Persegi p;
             if (!cocok(d, j == i) || !bacaPersegi(f, d, p)) break;
             if (j == i) p0 = p;
             else if (std::abs(p.su - p0.su) > 1e-6f || std::abs(p.sv - p0.sv) > 1e-6f || std::abs(p.x1 - p.x0 - p0.x1 + p0.x0) > 0.01f || std::abs(p.y1 - p.y0 - p0.y1 + p0.y0) > 0.01f) break;
             const uint8_t *c = f.titik[f.indeks[d.awal]].rgba; const GpKunciPipa &q = d.pipa;
-            const long x = std::lround(p.x0 * 16), y = std::lround(p.y0 * 16);
-            if (c[0] != c[1] || c[0] != c[2] || c[3] != 128 || std::labs(x) > 30000 || std::labs(y) > 30000 || std::abs(p.x0 * 16 - float(x)) > 0.01f || std::abs(p.y0 * 16 - float(y)) > 0.01f) break;
-            k.k.l[k.n][0] = uint32_t(x & 0xFFFF) | uint32_t(y & 0xFFFF) << 16;
-            k.k.l[k.n][1] = (q.campur == CAMPUR_MATI ? 128u : d.tetap) | uint32_t(c[0]) << 8 | uint32_t(q.atst <= 1 ? 1 : q.atst) << 16 | uint32_t(q.aref) << 19 |
-                            (q.khusus & KH_DATE1 ? 2u : q.khusus & KH_DATE0 ? 1u : 0u) << 27 | (q.khusus & KH_FBA ? 1u << 30 : 0u) | (q.khusus & KH_ALFA16 ? 1u << 31 : 0u);
-            ++k.n;
+            if (c[0] != c[1] || c[0] != c[2] || c[3] != 128) break;
+            k.k.geser[n][0] = p.x0; k.k.geser[n][1] = p.y0;
+            k.kunci[n] = uint32_t(std::min<uint32_t>(q.campur == CAMPUR_MATI ? 128u : d.tetap, 255)) | uint32_t(c[0]) << 8 | uint32_t(q.atst <= 1 ? 1 : q.atst) << 16 | uint32_t(q.atst <= 1 ? 0 : q.aref) << 19 |
+                         (q.khusus & KH_DATE1 ? 2u : q.khusus & KH_DATE0 ? 1u : 0u) << 27 | (q.khusus & KH_FBA ? 1u << 30 : 0u) | (q.khusus & KH_ALFA16 ? 1u << 31 : 0u);
+            ++n;
         }
-        if (k.n < 3) continue;
-        k.awal = i; k.akhir = i + size_t(k.n) - 1;
-        k.k.su = p0.su; k.k.sv = p0.sv; k.k.w = p0.x1 - p0.x0; k.k.h = p0.y1 - p0.y0;
-        for (int t = 0; t < 6; ++t)
+        if (!n || j >= f.gambar.size()) continue;
+        k.awal = i; k.akhir = j - 1; k.kunci[10] = n;
+        // topeng: salinan target ke dirinya sendiri yang hanya menyalakan bit alfa
+        if (const GpGambar &m = f.gambar[j]; m.target == asal && m.pipa.alfaTulis == TULIS_ALFA && m.tekstur >> 63 && (m.tekstur & 0xFF) == asal)
         {
-            static const uint8_t ix[6] = {0, 1, 0, 0, 1, 1}, iy[6] = {0, 0, 1, 1, 0, 1};
-            GpVertex &v = k.v[t]; v.x = v.s = ix[t] ? p0.x1 : p0.x0; v.y = v.t = iy[t] ? p0.y1 : p0.y0; v.z = 0; v.q = 1;
+            const GpKunciPipa &q = m.pipa; Persegi p;
+            if (q.atst != 2 || !(q.khusus & KH_FBA) || q.khusus & (KH_DATE0 | KH_DATE1 | KH_KLEM) || q.zUji > Z_SELALU || q.zTulis || !q.tcc || q.tfx != 1 || !bacaPersegi(f, m, p) || p.x0 > 0 || p.y0 > 0 ||
+                std::abs(p.su * float(1u << m.lebarLog) - 1) > 1e-3f || std::abs(p.sv * float(1u << m.tinggiLog) - 1) > 1e-3f) continue;
+            k.kunci[11] = q.aref; ++j;
         }
+        if (j >= f.gambar.size()) continue;
+        const GpGambar &t = f.gambar[j]; const GpKunciPipa &w = t.pipa;
+        if (t.target != asal || !(t.tekstur >> 63) || (t.tekstur & 0xFF) != a.target || !(w.khusus & KH_DATE1) || w.campur != CAMPUR_MATI || w.atst > 1 || w.tfx || w.zTulis || w.zUji > Z_SELALU || w.alfaTulis == TULIS_ALFA || w.kabut || w.khusus & KH_KLEM) continue;
+        // hasil blur dan alfa asal tidak boleh dipakai gambar lain sesudahnya
+        bool lain = f.tampil == int(a.target);
+        for (size_t x = j + 1; x < f.gambar.size(); ++x) { const GpGambar &d = f.gambar[x]; lain |= (d.tekstur >> 63 && (d.tekstur & 0xFF) == a.target) || (d.target == asal && d.pipa.khusus & (KH_DATE0 | KH_DATE1)); }
+        if (lain) continue;
+        k.tempel = j;
+        k.k.ukuran[0] = p0.su; k.k.ukuran[1] = p0.sv; k.k.ukuran[2] = p0.x1 - p0.x0; k.k.ukuran[3] = p0.y1 - p0.y0;
+        k.k.lain[2] = float(1u << t.lebarLog); k.k.lain[3] = float(1u << t.tinggiLog);
         o.push_back(k);
-        i = k.akhir;
+        i = j;
     }
 }
-// Setelah kabur, game menyalin layar hanya untuk menyalakan bit alfa (topeng), lalu menyalinnya lagi untuk menempel latar. Bila keduanya
-// berurutan, topeng dihitung langsung saat menempel. 1 = gambar topeng, 2 = gambar tempel sesudahnya, 0 = biasa.
-int gantiTopeng(const GpFrame &f, size_t i)
+// Penjaga: pada frame-frame pertama yang kabur, layar sebelum dan sesudah ditempel dikecilkan dan dibaca balik. Bila latar yang tadinya
+// terang menjadi hitam, efeknya dimatikan (latar tetap tajam) dan dicatat di log.
+constexpr uint32_t kJw = 16, kJh = 16, kJagaMaks = 40;
+struct Jaga { Penyangga buf; bool ada = false; } jaga[GPU_SLOT]; Gambar jagaG; uint32_t jagaCek, jagaBuruk; bool kaburMati;
+void jagaBaca(unsigned slot)
 {
-    static const bool mati = std::getenv("TANPA_GABUNG");
-    auto topeng = [&](size_t t) {
-        if (mati || t + 1 >= f.gambar.size()) return false;
-        const GpGambar &a = f.gambar[t], &b = f.gambar[t + 1]; const GpKunciPipa &q = a.pipa, &w = b.pipa;
-        if (q.alfaTulis != TULIS_ALFA || !(a.tekstur >> 63) || (a.tekstur & 0xFF) != a.target || q.atst != 2 || !(q.khusus & KH_FBA) || q.khusus & (KH_DATE0 | KH_DATE1 | KH_KLEM) || q.zUji > Z_SELALU || q.zTulis || !q.tcc || q.tfx != 1) return false;
-        if (b.target != a.target || !(b.tekstur >> 63) || (b.tekstur & 0xFF) == b.target || !(w.khusus & KH_DATE1) || w.campur != CAMPUR_MATI || w.atst > 1) return false;
-        if (b.x0 < a.x0 || b.y0 < a.y0 || b.x1 > a.x1 || b.y1 > a.y1) return false;
-        Persegi p; if (!bacaPersegi(f, a, p)) return false;
-        if (p.x0 > 0 || p.y0 > 0 || p.x1 < b.x1 || p.y1 < b.y1 || std::abs(p.su * float(1u << a.lebarLog) - 1) > 1e-3f || std::abs(p.sv * float(1u << a.tinggiLog) - 1) > 1e-3f) return false;
-        for (size_t j = t + 2; j < f.gambar.size(); ++j) if (f.gambar[j].target == a.target && f.gambar[j].pipa.khusus & (KH_DATE0 | KH_DATE1)) return false;
-        return true;
-    };
-    return topeng(i) ? 1 : i && topeng(i - 1) ? 2 : 0;
+    Jaga &g = jaga[slot];
+    if (!g.ada) return;
+    g.ada = false;
+    const uint8_t *a = static_cast<const uint8_t *>(static_cast<const void *>(g.buf.p)), *b = a + kJw * kJh * 4;
+    uint32_t terang = 0, hitam = 0; uint64_t la = 0, lb = 0;
+    for (uint32_t i = 0; i < kJw * kJh; ++i)
+    {
+        const uint32_t x = a[i * 4] + a[i * 4 + 1] + a[i * 4 + 2], y = b[i * 4] + b[i * 4 + 1] + b[i * 4 + 2];
+        la += x; lb += y;
+        if (x > 60) { ++terang; hitam += y < 12; }
+    }
+    ++jagaCek; const bool buruk = terang >= 32 && hitam * 4 > terang; jagaBuruk += buruk;
+    if (jagaCek <= 2 || buruk || jagaCek == kJagaMaks) std::fprintf(stderr, "[kabur] cek %u: terang sebelum=%.1f sesudah=%.1f petak terang=%u menjadi hitam=%u -> %s\n", jagaCek, double(la) / (3 * kJw * kJh), double(lb) / (3 * kJw * kJh), terang, hitam, buruk ? "SALAH" : "benar");
+    if (jagaBuruk >= 2 && !kaburMati) { kaburMati = true; std::fprintf(stderr, "[kabur] tempel gagal di GPU ini: efek latar kabur dimatikan\n"); }
+}
+void jagaPotret(VkCommandBuffer cmd, unsigned slot, const Gambar &g, VkImageLayout tata0, int baris)
+{
+    Jaga &j = jaga[slot];
+    const VkImageUsageFlags guna = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+    if ((!jagaG.g && !buatGambar(jagaG, kJw, kJh, 1, VK_FORMAT_R8G8B8A8_UNORM, guna | VK_IMAGE_USAGE_SAMPLED_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) || !tumbuh(j.buf, kJw * kJh * 8, VK_BUFFER_USAGE_TRANSFER_DST_BIT, true)) return;
+    const VkPipelineStageFlags semua = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT; const VkAccessFlags ma = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    halang(cmd, g.g, tata0, L_SRC, semua, ma, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    halang(cmd, jagaG.g, VK_IMAGE_LAYOUT_UNDEFINED, L_DST, S_TRF, VK_ACCESS_TRANSFER_READ_BIT, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
+    VkImageBlit b{}; b.srcSubresource = b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    b.srcOffsets[1] = {int32_t(std::min(g.w, 512u * uint32_t(opsi.skala))), int32_t(std::min(g.h, 448u * uint32_t(opsi.skala))), 1}; b.dstOffsets[1] = {int32_t(kJw), int32_t(kJh), 1};
+    vkCmdBlitImage_(cmd, g.g, L_SRC, jagaG.g, L_DST, 1, &b, VK_FILTER_LINEAR);
+    halang(cmd, jagaG.g, L_DST, L_SRC, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    VkBufferImageCopy c{}; c.bufferOffset = VkDeviceSize(baris) * kJw * kJh * 4; c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}; c.imageExtent = {kJw, kJh, 1};
+    vkCmdCopyImageToBuffer_(cmd, jagaG.g, L_SRC, j.buf.b, 1, &c);
+    halang(cmd, g.g, L_SRC, tata0, S_TRF, 0, semua, ma);
+    if (baris) j.ada = true;
 }
 bool pastikanTarget(const GpTarget &t, size_t i, VkCommandBuffer cmd)
 {
@@ -557,14 +599,14 @@ bool gpuMulai(const GpuAlat &a, const GpuOpsi &o)
     VkDescriptorSetLayoutBinding lb{0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
     VkDescriptorSetLayoutCreateInfo dl{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; dl.bindingCount = 1; dl.pBindings = &lb;
     OK(vkCreateDescriptorSetLayout_(a.device, &dl, nullptr, &tataSet));
-    const VkPushConstantRange pc{VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 128};
+    const VkPushConstantRange pc{VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 144};
     const VkDescriptorSetLayout dua[2] = {tataSet, tataSet};
     VkPipelineLayoutCreateInfo pi{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; pi.setLayoutCount = 2; pi.pSetLayouts = dua; pi.pushConstantRangeCount = 1; pi.pPushConstantRanges = &pc;
     OK(vkCreatePipelineLayout_(a.device, &pi, nullptr, &tata));
     VkShaderModuleCreateInfo sm{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
     sm.codeSize = sizeof spv_gs_vert; sm.pCode = spv_gs_vert; OK(vkCreateShaderModule_(a.device, &sm, nullptr, &modV));
     sm.codeSize = sizeof spv_gs_frag; sm.pCode = spv_gs_frag; OK(vkCreateShaderModule_(a.device, &sm, nullptr, &modF));
-    sm.codeSize = sizeof spv_kabur_frag; sm.pCode = spv_kabur_frag; OK(vkCreateShaderModule_(a.device, &sm, nullptr, &modK));
+    sm.codeSize = sizeof spv_tempel_frag; sm.pCode = spv_tempel_frag; OK(vkCreateShaderModule_(a.device, &sm, nullptr, &modT));
     for (int i = 0; i < 16; ++i)
     {
         VkSamplerCreateInfo si{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
@@ -597,7 +639,10 @@ void gpuSiapkanPipa()
         p.campur = x.campur; p.zUji = x.zUji; p.zTulis = x.zTulis; p.alfaTulis = x.tulis ? x.tulis : uint8_t(TULIS_SEMUA); p.aref = x.aref; p.khusus = x.khusus; p.tme = x.tme; p.tfx = x.tfx; p.tcc = x.tcc; p.kabut = x.kabut; p.atst = x.atst; p.klemU = x.klemU; p.klemV = x.klemV; p.texLW = x.lw; p.texLH = x.lh;
         cariPipa(p);
     }
-    cariPipaKabur(10); cariPipaKabur(5);
+    static const KunciTempel tempel[] = {
+#include "tempel_dikenal.inc"
+    };
+    for (const auto &t : tempel) cariPipaTempel(t);
 }
 void gpuSimpanCache()
 {
@@ -667,11 +712,11 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         for (size_t i = 0; i < f->target.size(); ++i) if (!pastikanTarget(f->target[i], i, cmd)) return false;
         if (!unggah(cmd, s, *f)) return false;
         static std::vector<Kabur> kabur; cariKabur(*f, kabur);
+        jagaBaca(is);
         const size_t nv = f->titik.size() * sizeof(GpVertex), ni = f->indeks.size() * 4;
-        if (!tumbuh(s.titik, nv + kabur.size() * 6 * sizeof(GpVertex) + 64, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT) || !tumbuh(s.indeks, ni + 64, VK_BUFFER_USAGE_INDEX_BUFFER_BIT)) return false;
+        if (!tumbuh(s.titik, nv + 64, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT) || !tumbuh(s.indeks, ni + 64, VK_BUFFER_USAGE_INDEX_BUFFER_BIT)) return false;
         if (nv) std::memcpy(s.titik.p, f->titik.data(), nv);
         if (ni) std::memcpy(s.indeks.p, f->indeks.data(), ni);
-        for (size_t i = 0; i < kabur.size(); ++i) std::memcpy(s.titik.p + nv + i * 6 * sizeof(GpVertex), kabur[i].v, sizeof kabur[i].v);
         const VkDeviceSize nol = 0;
         vkCmdBindVertexBuffers_(cmd, 0, 1, &s.titik.b, &nol);
         vkCmdBindIndexBuffer_(cmd, s.indeks.b, 0, VK_INDEX_TYPE_UINT32);
@@ -694,16 +739,70 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         };
         auto kePiksel = [&](float a, float b, float c, float e) { return VkRect2D{{int32_t(a) * opsi.skala, int32_t(b) * opsi.skala}, {uint32_t(int32_t(c) - int32_t(a)) * uint32_t(opsi.skala), uint32_t(int32_t(e) - int32_t(b)) * uint32_t(opsi.skala)}}; };
         int kini = -1; VkPipeline pk = VK_NULL_HANDLE; VkDescriptorSet sk = VK_NULL_HANDLE; VkRect2D gk{}; uint32_t fk = ~0u; int bk = -1;
+        auto mulaiPass = [&](int i, VkDescriptorSet s1)
+        {
+            kini = i;
+            TargetG &t = target[i];
+            keTulis(cmd, t);
+            t.ditulis = detak; ++t.versi;
+            VkRenderPassBeginInfo bi{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
+            bi.renderPass = pass; bi.framebuffer = t.fb; bi.renderArea.extent = {t.warna.w, t.warna.h};
+            vkCmdBeginRenderPass_(cmd, &bi, VK_SUBPASS_CONTENTS_INLINE);
+            ++g_gpuHitung.pass;
+            const VkViewport vp{0, 0, float(t.warna.w), float(t.warna.h), 0, 1};
+            vkCmdSetViewport_(cmd, 0, 1, &vp);
+            pk = VK_NULL_HANDLE; sk = VK_NULL_HANDLE; fk = ~0u; gk = {}; bk = -1;
+            vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 1, 1, &s1, 0, nullptr);
+        };
         for (size_t ig = 0; ig < f->gambar.size(); ++ig)
         {
             const Kabur *kb = nullptr;
-            for (const auto &x : kabur) if (x.awal == ig) kb = &x;
-            GpGambar d = f->gambar[ig];
-            if (kb) ig = kb->akhir;
+            for (const auto &x : kabur) if (ig >= x.awal && ig <= x.tempel) kb = &x;
+            const GpGambar &d0 = f->gambar[ig];
+            if (kb && (ig < kb->tempel || kaburMati)) continue;
+            GpGambar d = d0;
             if (!d.jumlah || d.target >= target.size()) continue;
-            const int tp = gantiTopeng(*f, ig);
-            if (tp == 1) continue;                           // topeng dihitung sekalian oleh gambar berikutnya
-            if (tp == 2) { d.pipa.khusus |= KH_TOPENG; d.pipa.aref = f->gambar[ig - 1].pipa.aref; }
+            if (kb)
+            {
+                TargetG &t = target[d.target];
+                if (kini >= 0) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, target[kini]); }
+                const bool cek = jagaCek < kJagaMaks;
+                if (!salinTarget(cmd, t, {{0, 0}, {t.warna.w, t.warna.h}})) return false;
+                potretTahap(cmd, t, t.salin, L_BACA);
+                if (cek) jagaPotret(cmd, is, t.salin, L_BACA, 0);
+                mulaiPass(int(d.target), setPutih);
+                const float s2 = float(opsi.skala);
+                VkRect2D g; g.offset = {int32_t(std::min<uint32_t>(d.x0 * uint32_t(opsi.skala), t.warna.w)), int32_t(std::min<uint32_t>(d.y0 * uint32_t(opsi.skala), t.warna.h))};
+                g.extent = {std::min(uint32_t(float(d.x1) * s2), t.warna.w) - uint32_t(g.offset.x), std::min(uint32_t(float(d.y1) * s2), t.warna.h) - uint32_t(g.offset.y)};
+                auto k = kb->k; k.lain[0] = 1.0f / float(t.warna.w); k.lain[1] = 1.0f / float(t.warna.h);
+                const float c[8] = {2.0f / float(t.w), 2.0f / float(t.h), -1.0f + 1.0f / float(t.w), -1.0f + 1.0f / float(t.h), 0, 0, 0, 0};
+                if (!t.setSalin[7]) setBaru(t.setSalin[7], nullptr, t.salin.v, sampler[7]);
+#if defined(PS2X_SIM)
+                KunciTempel kt = kb->kunci; if (std::getenv("UJI_HITAM")) for (int i = 0; i < 10; ++i) kt[i] &= ~0xFF00u;   // warna lapisan nol: meniru hitam
+#endif
+#if !defined(PS2X_SIM)
+                const KunciTempel &kt = kb->kunci;
+#endif
+                if (const VkPipeline p = cariPipaTempel(kt))
+                {
+                    vkCmdSetScissor_(cmd, 0, 1, &g);
+                    vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p);
+                    vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 0, 1, &t.setSalin[7], 0, nullptr);
+                    vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32, c);
+                    vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 32, sizeof k, &k);
+                    vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
+                }
+                ++g_gpuHitung.gambar;
+                if (cek) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, t); jagaPotret(cmd, is, t.warna, L_COLOR, 1); mulaiPass(int(d.target), setPutih); }
+                continue;
+            }
+            // Bentuk tempel yang tidak dikenali: di Switch hasilnya hitam, lebih baik dilewati (latar tetap tajam).
+            static const bool caraLama = std::getenv("TANPA_GABUNG");
+            if (!caraLama && d.tekstur >> 63 && (d.tekstur & 0xFF) != d.target && d.pipa.khusus & KH_DATE1 && d.pipa.campur == CAMPUR_MATI)
+            {
+                static bool sudah; if (!sudah) { sudah = true; std::fprintf(stderr, "[kabur] bentuk tempel tidak dikenali: dilewati\n"); }
+                continue;
+            }
             // DATE1 hanya lolos di piksel beralfa penuh, jadi FBA di sana tidak mengubah alfa: cukup tulis warnanya.
             if ((d.pipa.khusus & (KH_FBA | KH_DATE1)) == (KH_FBA | KH_DATE1) && d.pipa.alfaTulis == TULIS_SEMUA) { d.pipa.khusus &= ~KH_FBA; d.pipa.alfaTulis = TULIS_WARNA; }
             const bool dariTarget = d.tekstur >> 63;
@@ -743,20 +842,10 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                     if (!salinTarget(cmd, x, r)) return false;
                 }
                 if (dariTarget && !sendiri && !lewatSalin) keBaca(cmd, target[it]);
-                kini = d.target;
-                TargetG &t = target[kini];
-                keTulis(cmd, t);
-                t.ditulis = detak; ++t.versi;
-                VkRenderPassBeginInfo bi{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
-                bi.renderPass = pass; bi.framebuffer = t.fb; bi.renderArea.extent = {t.warna.w, t.warna.h};
-                vkCmdBeginRenderPass_(cmd, &bi, VK_SUBPASS_CONTENTS_INLINE);
-                ++g_gpuHitung.pass;
-                const VkViewport vp{0, 0, float(t.warna.w), float(t.warna.h), 0, 1};
-                vkCmdSetViewport_(cmd, 0, 1, &vp);
-                pk = VK_NULL_HANDLE; sk = VK_NULL_HANDLE; fk = ~0u; gk = {}; bk = -1;
+                TargetG &t = target[d.target];
                 VkDescriptorSet s1 = setPutih;
                 if (perluSalin && (d.pipa.khusus & (KH_DATE0 | KH_DATE1))) { if (!t.setSalin[0]) setBaru(t.setSalin[0], nullptr, t.salin.v, sampler[0]); s1 = t.setSalin[0]; }
-                vkCmdBindDescriptorSets_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tata, 1, 1, &s1, 0, nullptr);
+                mulaiPass(int(d.target), s1);
             }
             const TargetG &t = target[kini];
             VkRect2D g;
@@ -794,7 +883,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             }
 #endif
             if (sk_ && d.pipa.alfaTulis == TULIS_ALFA && !d.pipa.tme) tikTulis(cmd, is, 90);   // alat ukur: pisahkan adegan dari lapisan kedalaman
-            const VkPipeline p = kb ? cariPipaKabur(kb->n) : cariPipa(d.pipa);
+            const VkPipeline p = cariPipa(d.pipa);
             if (!p) continue;
             if (p != pk) { pk = p; vkCmdBindPipeline_(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, p); }
             VkDescriptorSet ds = setPutih;
@@ -821,12 +910,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
                 fk = d.fogcol;
                 vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, 32, c);
             }
-            if (kb)
-            {
-                vkCmdPushConstants_(cmd, tata, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 32, 96, &kb->k);
-                vkCmdDraw_(cmd, 6, 1, uint32_t(f->titik.size() + size_t(kb - kabur.data()) * 6), 0);
-            }
-            else vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
+            vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
             ++g_gpuHitung.gambar;
         }
         if (kini >= 0) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, target[kini]); }
