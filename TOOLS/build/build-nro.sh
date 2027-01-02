@@ -66,8 +66,8 @@ kompilasi)
   } | sort | xargs -P"$(nproc)" -I{} bash -c 'satu rt "$1"' _ {}
   for f in "$SRC"/GRAPHICS/*.cpp; do satu rt "$f" -DVK_NO_PROTOTYPES $MINC; done
   GARCH="-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE -D__SWITCH__"
-  GINC="$MINC -I$DEVKITPRO/libnx/include -I$RT/src -I$SRC/GRAPHICS -I$SW"
-  for f in "$SW/host_switch.cpp" "$MB/src/mesabo2.cpp"; do
+  GINC="$MINC -I$DEVKITPRO/libnx/include -I$DEVKITPRO/portlibs/switch/include -I$REPO/THIRD_PARTY/stb -I$SRC/PLATFORM/ukur -I$RT/src -I$SRC/GRAPHICS -I$SW"
+  for f in "$SW/host_switch.cpp" "$SRC/PLATFORM/ukur/ukur.cpp" "$MB/src/mesabo2.cpp"; do
     n=$(basename "$f").o
     $GXX $GARCH $GINC -std=gnu++20 -O2 -DVK_NO_PROTOTYPES -DWE_VERSI="$VERSI" -c "$f" -o "$O/$n" 2> "$OUT/log/$n.log" || echo "$n" >> "$OUT/gagal.txt"
   done
@@ -87,8 +87,10 @@ tautkan)
     "@$OUT/objek.rsp" $CHAIN $CHAIN -lstdc++ -lm -o "$OUT/$NAMA.elf"
   "$DEVKITPRO/tools/bin/nacptool" --create "World Soccer Winning Eleven 10" ifrittrifi 0.0.1 "$OUT/$NAMA.nacp"
   IKON="$SW/icon.jpg"; [ -f "$IKON" ] || IKON="$DEVKITPRO/libnx/default_icon.jpg"
-  "$DEVKITPRO/tools/bin/elf2nro" "$OUT/$NAMA.elf" "$OUT/$NAMA.nro" --nacp="$OUT/$NAMA.nacp" --icon="$IKON"
   "$NM" -n -C --defined-only "$OUT/$NAMA.elf" | awk '$2 ~ /^[tTwW]$/' | gzip > "$OUT/$NAMA.map.gz"
+  # peta kode ikut di dalam NRO, supaya laporan alat ukur bisa menyebut nama fungsi
+  mkdir -p "$OUT/romfs"; cp "$OUT/$NAMA.map.gz" "$OUT/romfs/peta.gz"
+  "$DEVKITPRO/tools/bin/elf2nro" "$OUT/$NAMA.elf" "$OUT/$NAMA.nro" --nacp="$OUT/$NAMA.nacp" --icon="$IKON" --romfsdir="$OUT/romfs"
   "$DKA/bin/aarch64-none-elf-size" "$OUT/$NAMA.elf"
   ls -lh "$OUT/$NAMA.nro" "$OUT/$NAMA.map.gz"
   ;;

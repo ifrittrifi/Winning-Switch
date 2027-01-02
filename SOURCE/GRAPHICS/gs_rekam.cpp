@@ -1,3 +1,4 @@
+#include <atomic>
 #include <array>
 #include <cmath>
 #include "gs_rekam.h"
@@ -1149,12 +1150,17 @@ struct GsRekam::Isi
 
 GsRekam::GsRekam(const GsKait &k) : p(std::make_unique<Isi>(*this, k)) {}
 GsRekam::~GsRekam() = default;
-#if defined(PS2X_SIM)
-FILE *g_gsPita;                                                       // rekaman masukan GS untuk diputar ulang
-static void pita(uint32_t jenis, const void *d, uint32_t n) { if (!g_gsPita) return; const uint32_t k[2] = {jenis, n}; std::fwrite(k, 4, 2, g_gsPita); std::fwrite(d, 1, n, g_gsPita); }
-#else
-#define pita(a, b, c) (void)0
-#endif
+FILE *g_gsPita;                                                       // rekaman masukan GS untuk diputar ulang (simulator)
+std::vector<uint8_t> *g_gsPitaMem;                                    // idem, ke memori (alat ukur); hanya disentuh utas perekam
+std::atomic<int> g_gsPitaMinta{0};                                    // jumlah frame yang diminta
+void (*g_gsPitaJadi)(std::vector<uint8_t> *);
+static void pitaTulis(uint32_t jenis, const void *d, uint32_t n)
+{
+    const uint32_t k[2] = {jenis, n};
+    if (g_gsPita) { std::fwrite(k, 4, 2, g_gsPita); std::fwrite(d, 1, n, g_gsPita); }
+    if (g_gsPitaMem) { auto &v = *g_gsPitaMem; const size_t o = v.size(); v.resize(o + 8 + n); std::memcpy(&v[o], k, 8); std::memcpy(&v[o + 8], d, n); }
+}
+static inline void pita(uint32_t jenis, const void *d, uint32_t n) { if (__builtin_expect(g_gsPita || g_gsPitaMem, 0)) pitaTulis(jenis, d, n); }
 void GsRekam::paket(const uint8_t *d, uint32_t n, bool vu1) { pita(vu1, d, n); if (p->jalur != uint8_t(vu1)) { p->jalur = vu1; p->kotor = true; } p->paket(d, n); }
 FILE *g_gsCatat;
 void GsRekam::register_(uint8_t r, uint64_t v) { { const uint64_t k[2] = {r, v}; pita(2, k, 16); (void)k; } p->tulisReg(r, v); }
@@ -1168,6 +1174,20 @@ uint32_t GsRekam::bacaBalik(uint8_t *o, uint32_t m)
     return n;
 }
 std::unique_ptr<GpFrame> GsRekam::selesai(uint64_t dispfb, uint64_t display)
+{
+    auto f = selesaiFrame(dispfb, display);
+    if (g_gsPitaMem) { if (--sisaPita <= 0) { auto *v = g_gsPitaMem; g_gsPitaMem = nullptr; if (g_gsPitaJadi) g_gsPitaJadi(v); else delete v; } }
+    else if (const int n = g_gsPitaMinta.exchange(0)) pitaTunda = n;
+    return f;
+}
+// Rekaman dimulai sesudah frame sebelumnya diserahkan, karena isi VRAM harus dibaca balik dari GPU.
+void GsRekam::pitaMulai()
+{
+    if (!pitaTunda) return;
+    auto *v = new std::vector<uint8_t>; v->reserve(12u << 20); v->resize(p->vram.size());
+    salinVram(v->data()); sisaPita = pitaTunda; pitaTunda = 0; g_gsPitaMem = v;
+}
+std::unique_ptr<GpFrame> GsRekam::selesaiFrame(uint64_t dispfb, uint64_t display)
 {
     { const uint64_t k[2] = {dispfb, display}; pita(3, k, 16); (void)k; }
     {

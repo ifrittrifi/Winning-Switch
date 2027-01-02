@@ -1,3 +1,6 @@
+#include <atomic>
+#include <thread>
+#include "ukur.h"
 // GPU simulasi: lavapipe tanpa jendela, digambar sinkron tiap vsync, hasilnya bisa dipotret.
 #include "ps2_runtime.h"
 #include "gpu_vk.h"
@@ -9,6 +12,7 @@
 #include <string>
 #include "jalur_gs.h"
 extern uint64_t g_sidikGif;
+extern std::atomic<int> g_gsPitaMinta; extern void (*g_gsPitaJadi)(std::vector<uint8_t> *);
 extern GsRekam *g_gsRekam; extern bool g_gsKeduanya;
 void gsSinyal(void *, uint32_t, uint64_t);
 #define F(n) static PFN_##n n
@@ -26,7 +30,17 @@ static bool gambar(const GpFrame *f, int baca)
     VkImageMemoryBarrier m{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER}; m.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL; m.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT; m.image = layar; m.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
     vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr, 1, &m);
     std::vector<uint64_t> buang;
+    static const bool ukur = [] { const char *z = std::getenv("UKUR"); if (!z) return false; ukurMulai(z, "sim"); g_gsPitaJadi = [](std::vector<uint8_t> *v) { ukurSerah("pita_sim.bin", std::move(*v)); delete v; }; std::thread(ukurPutar).detach(); std::atexit(ukurTutup); return true; }();
+    bool kabur = false; uint32_t seg = 0;
+    if (ukur && baca < 0)
+    {
+        for (const auto &d : f->gambar) { kabur |= d.pipa.alfaTulis == TULIS_ALFA; seg += d.jumlah / 3; }
+        const uint64_t vs = 7000 + frameKe; const UkurMinta m = ukurMinta(vs, kabur); g_gpuUkur = {true, m.potret, m.tahap, vs};
+        static bool pita; if (kabur && !pita) { pita = true; g_gsPitaMinta = 3; }
+        UkurFrame u; u.vsync = vs; u.selang = kabur ? 22.0f : 16.7f; u.ee = 9; u.vu = 5; u.gambar = uint32_t(f->gambar.size()); u.segitiga = seg; u.kabur = kabur; ukurCatat(u);
+    }
     bool ok = gpuRekam(cb, unsigned(frameKe++), f, baca >= 0 ? VK_NULL_HANDLE : layar, U, buang);
+    g_gpuUkur.nyala = false;
     if (ok && baca >= 0) ok = gpuRekamBaca(cb, baca);
     kirimCmd();
     if (!buang.empty()) g_gsRekam->lupakanTekstur(buang);
@@ -64,7 +78,7 @@ bool gpuSimMulai(int skala, bool keduanya)
     VkMemoryAllocateInfo ma{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, nullptr, r.size, 0}; VkDeviceMemory mem; vkAllocateMemory(dev, &ma, nullptr, &mem); vkBindImageMemory(dev, layar, mem, 0);
     void *p; vkMapMemory(dev, mem, 0, VK_WHOLE_SIZE, 0, &p); peta = static_cast<uint8_t *>(p);
     VkImageSubresource sr{VK_IMAGE_ASPECT_COLOR_BIT, 0, 0}; VkSubresourceLayout sl; vkGetImageSubresourceLayout(dev, layar, &sr, &sl); peta += sl.offset; pitch = sl.rowPitch;
-    GpuOpsi o; o.skala = skala; if (std::getenv("LEBAR")) { extern float g_lebarX; g_lebarX = 0.75f; o.rasio169 = true; } o.cache = "/tmp/pipa_sim.bin";
+    GpuOpsi o; o.skala = skala; o.hasilGambar = ukurGambar; o.hasilWaktu = ukurGpu; if (std::getenv("LEBAR")) { extern float g_lebarX; g_lebarX = 0.75f; o.rasio169 = true; } o.cache = "/tmp/pipa_sim.bin";
     if (!gpuMulai({inst, fis, dev, 0, gipa, gdpa}, o)) return false;
     gpuSiapkanPipa();
     g_gsKeduanya = keduanya;
@@ -82,6 +96,7 @@ void gpuSimVsync(uint64_t dispfb, uint64_t display)
     auto f = g_gsRekam->selesai(dispfb, display);
     if (!g_kosong) gambar(f.get(), -1);
     g_gsRekam->kembalikan(std::move(f));
+    g_gsRekam->pitaMulai();
 }
 // Putar rekaman GS (pitags) di lavapipe dan potret frame terakhir; argv: berkas, keluaran, frame ke-
 int gpuSimPutar(const char *b, const char *keluar, int maks)
@@ -96,7 +111,7 @@ int gpuSimPutar(const char *b, const char *keluar, int maks)
         v.resize(k[1]); if (std::fread(v.data(), 1, k[1], f) != k[1]) break;
         uint64_t a[2]; if (k[0] >= 2) std::memcpy(a, v.data(), 16);
         if (k[0] < 2) g.paket(v.data(), k[1], k[0]); else if (k[0] == 2) g.register_(uint8_t(a[0]), a[1]);
-        else { auto fr = g.selesai(a[0], a[1]); gambar(fr.get(), -1); g.kembalikan(std::move(fr)); if (++n >= maks) break; }
+        else { auto fr = g.selesai(a[0], a[1]); gambar(fr.get(), -1); g.kembalikan(std::move(fr)); g.pitaMulai(); if (++n >= maks) break; }
     }
     extern void gpuSimPotret(const char *); gpuSimPotret(keluar); extern void gpuSimStatus(); gpuSimStatus(); return 0;
 }

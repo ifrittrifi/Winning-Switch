@@ -90,10 +90,13 @@ public:
     uint32_t bacaBalik(uint8_t *tujuan, uint32_t maks);
     // Ambil frame yang terkumpul; dispfb menentukan target yang ditampilkan. null bila tidak ada gambar baru.
     std::unique_ptr<GpFrame> selesai(uint64_t dispfb, uint64_t display);
+    void pitaMulai();                                                 // panggil sesudah frame dari selesai() diserahkan
     void kembalikan(std::unique_ptr<GpFrame> f);                      // pakai ulang alokasi (aman dari thread lain)
     void lupakanTekstur(const std::vector<uint64_t> &kunci);          // perender membuang tekstur ini
     struct Hitung { uint64_t unggah, byteUnggah, teksturBaru, gambar, segitiga, lewatVram, takDidukung; } hitung{};
 private:
+    std::unique_ptr<GpFrame> selesaiFrame(uint64_t dispfb, uint64_t display);
+    int pitaTunda = 0, sisaPita = 0;
     struct Isi;
     std::unique_ptr<Isi> p;
 };

@@ -24,6 +24,7 @@
 #include "jalur_gs.h"
 #include "utas.h"
 #include "jembatan.h"
+#include "ukur.h"
 #include "config.h"
 
 #define FOLDER "/switch/Winning-Switch"
@@ -113,7 +114,7 @@ static void galatCpp()
 }
 
 // ---------- utas ----------
-static Handle g_pegangan[8];   // menurut peran: 0 = CPU PS2, 1 = jalur GS
+static Handle g_pegangan[9];   // menurut peran: 0 = CPU PS2, 1 = jalur GS
 // waktu CPU nyata sebuah utas (bukan waktu tunggu), dalam tik 19,2 MHz
 static u64 utasTik(int peran)
 {
@@ -125,7 +126,7 @@ void utasBuat(const char *nama, int peran, std::function<void()> f)
 {
     struct Isi { std::function<void()> f; Thread t; };
     static const struct { int inti, prio; size_t tumpuk; } k[] = {
-        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}, {0, 0x2B, 4u << 20}, {0, 0x2E, 4u << 20}, {0, 0x2A, 256u << 10}};
+        {1, 0x2C, 32u << 20}, {2, 0x2C, 4u << 20}, {0, 0x2C, 8u << 20}, {2, 0x2A, 256u << 10}, {0, 0x3B, 4u << 20}, {0, 0x2B, 4u << 20}, {0, 0x2E, 4u << 20}, {0, 0x2A, 512u << 10}, {0, 0x3B, 1u << 20}};
     auto *x = new Isi{std::move(f), {}};
     Result r = threadCreate(&x->t, [](void *p) { static_cast<Isi *>(p)->f(); }, x, nullptr, k[peran].tumpuk, k[peran].prio, k[peran].inti);
     if (R_SUCCEEDED(r)) r = threadStart(&x->t);
@@ -139,6 +140,7 @@ static std::mutex g_kunciF; static std::condition_variable g_adaF, g_selesaiF;
 static std::deque<Kiriman> g_antreF;
 static bool g_bacaSelesai;
 void iopHitung(uint64_t &kerja, uint64_t &tunggu);   // ns, kumulatif
+extern std::atomic<int> g_gsPitaMinta; extern void (*g_gsPitaJadi)(std::vector<uint8_t> *);
 extern GsRekam *g_gsRekam; extern bool g_gsKeduanya; extern float g_lebarX; extern uint64_t g_lemparEe;
 void gsSinyal(void *, uint32_t, uint64_t);
 void kirimFrame(std::unique_ptr<GpFrame> f)
@@ -256,41 +258,50 @@ static void contohUtas(const char *nama, Handle h)
     svcSetThreadActivity(h, ThreadActivity_Runnable);
     if (R_SUCCEEDED(r)) tumpukan(nama, c.pc.x, c.lr, c.sp);
 }
-static std::atomic<bool> g_lambat{false};   // fps di bawah 55 selama setengah detik terakhir (di luar pemuatan awal)
-// terus = config profil; kalau tidak, hanya mencuplik saat game melambat dan berhenti setelah tiga laporan.
+// Mencuplik EE, VU, dan perekam GS. terus = config profil; kalau tidak, hanya saat fps turun, paling banyak enam laporan.
+// Satu baris: utas, jarak PC dari hostBasis, jarak pemanggil (LR), jumlah. Dibaca TOOLS/ukur/baca.py bersama .map.gz.
 static void profilPutar(bool terus)
 {
-    int sisa = 3;
-    struct Slot { long long k; u32 n; };
-    static Slot t[2][32768]; static ThreadContext c;
-    u32 total[2]{}; u64 lapor = armGetSystemTick() + 30 * armGetSystemTickFreq();
-    for (;;)
+    struct Slot { int k; long long pc, lr; u32 n; };
+    static Slot t[32768]; static ThreadContext c;
+    static const int peran[3] = {UTAS_EE, UTAS_GS, UTAS_REKAM}; static const char *nama[3] = {"ee", "vu", "rekam"};
+    u32 total[3]{}; u64 awal = 0;
+    for (int ke = 1; ke <= 6;)
     {
-        svcSleepThread(terus ? 2000000 : g_lambat ? 5000000 : 50000000);
-        for (int k = 0; k < 2 && (terus || g_lambat); ++k)
+        const bool aktif = terus || ukurLambat();
+        svcSleepThread(aktif ? 3000000 : 50000000);
+        if (aktif && !awal) awal = gameVsync();
+        for (int k = 0; k < 3 && aktif; ++k)
         {
-            const Handle h = g_pegangan[k];
+            const Handle h = g_pegangan[peran[k]];
             if (!h || R_FAILED(svcSetThreadActivity(h, ThreadActivity_Paused))) continue;
             const Result r = svcGetThreadContext3(&c, h);   // selama dijeda jangan mengunci apa pun
             svcSetThreadActivity(h, ThreadActivity_Runnable);
             if (R_FAILED(r)) continue;
-            const long long a = jarak(c.pc.x) >> 6;
-            u32 i = u32((u64(a) * 0x9E3779B97F4A7C15ull) >> 40) & 32767;
-            for (int j = 0; j < 64; ++j, i = (i + 1) & 32767) { if (!t[k][i].n) t[k][i].k = a; if (t[k][i].k == a) { ++t[k][i].n; break; } }
+            const long long a = jarak(c.pc.x) & ~15ll, b = jarak(c.lr) & ~15ll;
+            u32 i = u32((u64(a * 31 + b + k) * 0x9E3779B97F4A7C15ull) >> 40) & 32767;
+            for (int j = 0; j < 64; ++j, i = (i + 1) & 32767)
+            {
+                if (!t[i].n) t[i] = {k, a, b, 0};
+                if (t[i].k == k && t[i].pc == a && t[i].lr == b) { ++t[i].n; break; }
+            }
             ++total[k];
         }
-        if (terus ? armGetSystemTick() < lapor : total[0] < 1500) continue;
-        for (int k = 0; k < 2; ++k)
+        if (total[0] < 2500) continue;
+        std::vector<uint8_t> o; char b[128];
+        int n = snprintf(b, sizeof b, "versi " TEKS(WE_VERSI) " vsync %llu-%llu sampel ee=%u vu=%u rekam=%u\n", (unsigned long long)awal, (unsigned long long)gameVsync(), total[0], total[1], total[2]);
+        o.insert(o.end(), b, b + n);
+        for (auto &x : t) if (x.n) { n = snprintf(b, sizeof b, "%s %lld %lld %u\n", nama[x.k], x.pc, x.lr, x.n); o.insert(o.end(), b, b + n); }
+        snprintf(b, sizeof b, "profil_%02d.txt", ke++);
+        ukurSerah(b, std::move(o));
+        if (ke == 2)   // sekali saja: peta kode dari dalam NRO, agar laporan bisa dibaca tanpa berkas lain
         {
-            std::vector<Slot> v;
-            for (auto &x : t[k]) if (x.n) v.push_back(x);
-            std::sort(v.begin(), v.end(), [](const Slot &a, const Slot &b) { return a.n > b.n; });
-            fprintf(stderr, "[profil%d] sampel=%u (satuan 64 byte dari hostBasis)\n", k, total[k]);
-            for (size_t i = 0; i < v.size() && i < 300; ++i) fprintf(stderr, "%s%lld:%u%s", i % 12 ? " " : k ? "[profil1] " : "[profil0] ", v[i].k, v[i].n, i % 12 == 11 || i + 1 == std::min<size_t>(v.size(), 300) ? "\n" : "");
-            memset(t[k], 0, sizeof t[k]); total[k] = 0;
+            const Result r = romfsInit(); std::vector<uint8_t> v;
+            if (FILE *f = R_SUCCEEDED(r) ? fopen("romfs:/peta.gz", "rb") : nullptr) { uint8_t d[16384]; while (size_t g = fread(d, 1, sizeof d, f)) v.insert(v.end(), d, d + g); fclose(f); }
+            fprintf(stderr, "[ukur] peta kode: hasil=0x%X %zu byte\n", r, v.size());
+            if (!v.empty()) ukurSerah("peta.gz", std::move(v));
         }
-        lapor = armGetSystemTick() + 30 * armGetSystemTickFreq();
-        if (!terus && !--sisa) return;
+        memset(t, 0, sizeof t); memset(total, 0, sizeof total); awal = 0;
     }
 }
 
@@ -357,6 +368,7 @@ static void utama()
     o.rasio169 = s.lebar;
     g_lebarX = s.lebar ? 0.75f : 1.0f;   // dunia 3D dilebarkan, HUD dan menu tetap proporsional
     o.cache = FOLDER "/pipa.bin";
+    o.hasilGambar = ukurGambar; o.hasilWaktu = ukurGpu;
     Pembaca baca{};
     if (!gpuMulai({vk.instance, vk.physical_device, vk.device, vk.queue_family, vk.gipa, vk.gdpa}, o) || !baca.mulai(vk))
         return (void)fprintf(stderr, "[galat] perender gagal\n");
@@ -381,7 +393,13 @@ static void utama()
         fprintf(stderr, "[galat] game berhenti: %s\n", p);
         henti = 1;
     });
-    utasBuat("profil", UTAS_LATAR2, [p = s.profil] { profilPutar(p); });
+    if (s.ukur)
+    {
+        ukurMulai(FOLDER "/Winning-Switch-laporan.zip", TEKS(WE_VERSI));
+        g_gsPitaJadi = [](std::vector<uint8_t> *v) { char n[48]; snprintf(n, sizeof n, "pita_%llu.bin", (unsigned long long)gameVsync()); ukurSerah(n, std::move(*v)); delete v; };
+        utasBuat("ukur", UTAS_UKUR, ukurPutar);
+        utasBuat("profil", UTAS_LATAR2, [p = s.profil] { profilPutar(p); });
+    }
 
     const u64 frek = armGetSystemTickFreq();
     u64 kirimLog = armGetSystemTick(), status = kirimLog, maju = kirimLog, tahan = 0, tampil = 0, tampilLama = 0, rekamPuncak = 0, layarTunggu = 0;
@@ -448,16 +466,41 @@ static void utama()
             while ((b = mesabo2_begin_frame(&vk, &f)) != 0) { fprintf(stderr, "[gpu] begin_frame=%d\n", b); svcSleepThread(5000000); }   // isi frame tidak boleh hilang
             const u64 a = armGetSystemTick();
             layarTunggu += a - mulaiTunggu;
+            bool kabur = false; uint32_t seg = 0;
+            if (k.f) for (const auto &d : k.f->gambar) { kabur |= d.pipa.alfaTulis == TULIS_ALFA; seg += d.jumlah / 3; }
+            const u64 vs = gameVsync(); const UkurMinta m = ukurMinta(vs, kabur);
+            g_gpuUkur = {ukurNyala(), m.potret, m.tahap, vs};
+            const uint32_t passLama = g_gpuHitung.pass, pipaLama = g_gpuHitung.pipaBaru;
             if (!gpuRekam(f.cmd, f.frame_slot, k.f.get(), f.image, vk.extent, buang)) mesabo2_clear(&vk, &f, 0, 0, 0, 1);
+            g_gpuUkur.nyala = false;   // pembacaan balik memakai gpuRekam juga, jangan ikut diukur
             rekamPuncak = std::max(rekamPuncak, armGetSystemTick() - a);
             mesabo2_end_frame(&vk, &f);
             ++tampil; maju = kini; lapor = false;
-            static u64 cekTik, cekTampil;
-            if (kini - cekTik >= frek / 2) { g_lambat = gameVsync() > 6000 && cekTik && double(tampil - cekTampil) * frek < 55.0 * (kini - cekTik); cekTik = kini; cekTampil = tampil; }
+            if (ukurNyala())
+            {
+                static u64 tikU[8], selesaiLama; static uint64_t iopU; static JalurHitung ju;
+                const u64 x = armGetSystemTick(); const double ms = 1000.0 / frek; const JalurHitung jn = g_jalurHitung;
+                auto cpu = [&](int p) { const u64 v = utasTik(p); const float r = float((v - tikU[p]) * ms); tikU[p] = v; return r; };
+                uint64_t ik = 0, it = 0; iopHitung(ik, it);
+                UkurFrame u; u.vsync = vs; u.selang = float((x - selesaiLama) * ms); selesaiLama = x;
+                u.ee = cpu(UTAS_EE); u.vu = cpu(UTAS_GS); u.rekam = cpu(UTAS_REKAM); u.iop = cpu(UTAS_IOP); u.tampil = cpu(UTAS_TAMPIL);
+                u.eeTungguGs = float((jn.tungguNs - ju.tungguNs) / 1e6); u.eeTungguIop = float((it - iopU) / 1e6); ju = jn; iopU = it;
+                u.tungguLayar = float((a - mulaiTunggu) * ms); u.susunGpu = float((x - a) * ms);
+                u.gambar = k.f ? uint32_t(k.f->gambar.size()) : 0; u.segitiga = seg; u.teksturBaru = k.f ? uint32_t(k.f->tekstur.size()) : 0;
+                u.pass = g_gpuHitung.pass - passLama; u.pipaBaru = g_gpuHitung.pipaBaru - pipaLama; u.kabur = kabur;
+                ukurCatat(u);
+                // rekaman GS: dua adegan kabur dan tiga adegan lambat lain, tiga frame tiap rekaman
+                static int pitaKabur = 2, pitaLambat = 3; static u64 pitaLagi = 0;
+                if (vs >= pitaLagi && ((kabur && pitaKabur) || (!kabur && ukurLambat() && pitaLambat)))
+                {
+                    --(kabur ? pitaKabur : pitaLambat); pitaLagi = vs + 240; g_gsPitaMinta = 3;
+                }
+            }
         }
         if (k.f) rekam.kembalikan(std::move(k.f));
         if (!buang.empty()) rekam.lupakanTekstur(buang);
     }
+    ukurTutup();
     gpuSimpanCache();
 }
 int main(int, char **)

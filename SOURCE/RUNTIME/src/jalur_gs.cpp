@@ -61,7 +61,7 @@ void putar()
         if (k.jenis == 0) memori->processVIF1Data(k.d.data(), uint32_t(k.d.size()));
         else if (k.jenis == 1) memori->submitGifPacket(GifPathId::Path3, k.d.data(), uint32_t(k.d.size()));
         else if (duaUtas) { Tumpuk v; v.d = std::move(susun); v.vsync = true; v.a = k.a; v.b = k.b; kirimR(std::move(v)); }
-        else if (auto f = g_gsRekam->selesai(k.a, k.b)) penerima(std::move(f));
+        else { if (auto f = g_gsRekam->selesai(k.a, k.b)) penerima(std::move(f)); g_gsRekam->pitaMulai(); }
         g_jalurHitung.kerjaNs += ns() - t;
         ++g_jalurHitung.pekerjaan;
         l.lock();
@@ -92,6 +92,7 @@ void putarRekam()
         if (t.vsync)
         {
             if (auto f = g_gsRekam->selesai(t.a, t.b)) penerima(std::move(f));
+            g_gsRekam->pitaMulai();
             std::lock_guard<std::mutex> k(kunci);
             --vsyncTertunda;
             if (menunggu) selesai.notify_all();

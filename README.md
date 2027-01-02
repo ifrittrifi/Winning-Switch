@@ -41,6 +41,8 @@ Pemain digerakkan dengan stik kiri atau D-pad. Posisi tombol sama dengan DualSho
   bawahnya terpotong), isi menu dan HUD tetap proporsional. `false` = 4:3 asli.
 - `resolution`: 1 - 4 kali resolusi PS2, 0 = ikut layar. Bawaan 2.
 - `fps_counter`: 60 = kecepatan penuh.
+- `alat_ukur`: laporan performa, profil kode, rekaman layar 320x180, dan rekaman GS ke `Winning-Switch-laporan.zip` (paling besar
+  29 MB, ditimpa tiap kali game dibuka). Baca dengan `TOOLS/ukur/baca.py`.
 - `profil`: mencatat bagian yang berat ke log; membuat game lebih lambat.
 
 ## Cheat
@@ -66,6 +68,7 @@ SOURCE/
   IOP/              prosesor IOP (suara, disc, kartu memori)
   PLATFORM/switch/  utas, layar, suara, pad, log, ikon
   PLATFORM/sim/     simulator PC
+  PLATFORM/ukur/    alat ukur: laporan, profil, perekam layar
 THIRD_PARTY/        komponen luar dan lisensinya
 TOOLS/              build, penerjemah, skrip uji, chd2iso
 docs/               catatan teknis dan hasil pengujian

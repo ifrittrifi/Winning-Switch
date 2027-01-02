@@ -19,9 +19,10 @@
     X(vkCmdCopyBufferToImage) X(vkCmdCopyImageToBuffer) X(vkCmdBeginRenderPass) X(vkCmdEndRenderPass) X(vkCmdBindPipeline) X(vkCmdBindDescriptorSets) \
     X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdDrawIndexed) \
     X(vkCmdBlitImage) X(vkCmdCopyImage) X(vkCmdSetBlendConstants) X(vkCmdClearColorImage) X(vkCmdClearAttachments) X(vkCmdPushConstants) \
-    X(vkCreatePipelineCache) X(vkGetPipelineCacheData)
+    X(vkCreatePipelineCache) X(vkGetPipelineCacheData) X(vkCreateQueryPool) X(vkCmdResetQueryPool) X(vkCmdWriteTimestamp) X(vkGetQueryPoolResults)
 
 GpuHitung g_gpuHitung;
+GpuUkur g_gpuUkur;
 namespace
 {
 #define D(n) PFN_##n n##_;
@@ -281,27 +282,79 @@ void keTulis(VkCommandBuffer cmd, TargetG &t)
     t.dibaca = false;
     halang(cmd, t.warna.g, L_BACA, L_COLOR, S_FRAG | S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
 }
-// Contoh piksel efek kabur, dicatat ke log beberapa kali saja: di Switch efek ini tidak bisa diperiksa dari PC.
-Penyangga contohBuf; struct Contoh { int t; uint32_t pass; }; std::vector<Contoh> contoh; uint64_t contohDetak, contohLanjut; int contohSisa = 4; bool contohNyala;
-void catatContoh()
+// ---- alat ukur: waktu GPU per pass, potret layar kecil, dan isi target sesudah setiap pass ----
+constexpr uint32_t kTik = 64, kPw = 320, kPh = 180, kTw = 2048, kTh = 896;
+struct SlotUkur { bool ada = false, potret = false, tahap = false; uint64_t vsync = 0, detak = 0; uint32_t n = 0; int target[kTik]; Penyangga potretBuf, tahapBuf; };
+SlotUkur su[GPU_SLOT], *sk_; VkQueryPool tikPool; float tikMs; Gambar potretG, tahapG; uint32_t petak;
+void tikTulis(VkCommandBuffer cmd, unsigned slot, int t)
 {
-    if (!contohDetak || detak < contohDetak + GPU_SLOT + 1) return;
-    for (size_t i = 0; i < contoh.size(); ++i)
-    {
-        const uint8_t *b = contohBuf.p + i * 12;
-        char t[160]; std::snprintf(t, sizeof t, "[kabur] tgt%d pass%u: %d,%d,%d,%d | %d,%d,%d,%d | %d,%d,%d,%d", contoh[i].t, contoh[i].pass, b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11]); catat(t);
-    }
-    contoh.clear(); contohLanjut = detak + 90; contohDetak = 0;
+    if (!sk_ || !tikPool || sk_->n >= kTik) return;
+    sk_->target[sk_->n] = t;
+    vkCmdWriteTimestamp_(cmd, sk_->n ? VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT : VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, tikPool, slot * kTik + sk_->n); ++sk_->n;
 }
-void ambilContoh(VkCommandBuffer cmd, int i, const TargetG &t)
+void ukurMulaiFrame(VkCommandBuffer cmd, unsigned slot)
 {
-    if (!contohNyala || contoh.size() >= 32) return;
-    const int S = opsi.skala;
-    VkBufferImageCopy c[3]{};
-    const int px[3][2] = {{24, 24}, {140, 110}, {270, 60}};
-    for (int k = 0; k < 3; ++k) { c[k].bufferOffset = contoh.size() * 12 + k * 4; c[k].imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}; c[k].imageOffset = {px[k][0] * S, px[k][1] * S, 0}; c[k].imageExtent = {1, 1, 1}; }
-    vkCmdCopyImageToBuffer_(cmd, t.warna.g, L_SRC, contohBuf.b, 3, c);
-    contoh.push_back({i, g_gpuHitung.pass});
+    SlotUkur &u = su[slot]; sk_ = nullptr;
+    if (u.ada)   // pagar slot ini sudah lewat: hasil frame lamanya siap dibaca
+    {
+        u.ada = false;
+        if (u.n > 1 && opsi.hasilWaktu)
+        {
+            uint64_t v[kTik]; float ms[kTik];
+            if (vkGetQueryPoolResults_(alat.device, tikPool, slot * kTik, u.n, sizeof v, v, 8, VK_QUERY_RESULT_64_BIT) == VK_SUCCESS)
+            {
+                for (uint32_t i = 1; i < u.n; ++i) ms[i - 1] = float(double(v[i] - v[i - 1]) * tikMs);
+                opsi.hasilWaktu(u.vsync, ms, u.target + 1, u.n - 1, float(double(v[u.n - 1] - v[0]) * tikMs));
+            }
+        }
+        if (opsi.hasilGambar && u.potret) opsi.hasilGambar(0, u.vsync, u.potretBuf.p, kPw, kPh);
+        if (opsi.hasilGambar && u.tahap) opsi.hasilGambar(1, u.vsync, u.tahapBuf.p, kTw, kTh);
+    }
+    if (!g_gpuUkur.nyala) return;
+    if (!tikPool && !tikMs)
+    {
+        tikMs = -1;
+        PFN_vkGetPhysicalDeviceProperties gp = reinterpret_cast<PFN_vkGetPhysicalDeviceProperties>(alat.gipa(alat.instance, "vkGetPhysicalDeviceProperties"));
+        VkPhysicalDeviceProperties pp{}; if (gp) gp(alat.fisik, &pp);
+        VkQueryPoolCreateInfo qi{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO}; qi.queryType = VK_QUERY_TYPE_TIMESTAMP; qi.queryCount = kTik * GPU_SLOT;
+        if (pp.limits.timestampPeriod > 0 && vkCreateQueryPool_(alat.device, &qi, nullptr, &tikPool) == VK_SUCCESS) tikMs = pp.limits.timestampPeriod / 1e6f;
+        else tikPool = VK_NULL_HANDLE;
+    }
+    u.ada = true; u.n = 0; u.vsync = g_gpuUkur.vsync; u.detak = detak; u.potret = g_gpuUkur.potret; u.tahap = g_gpuUkur.tahap; sk_ = &u; petak = 0;
+    if (tikPool) vkCmdResetQueryPool_(cmd, tikPool, slot * kTik, kTik);
+    tikTulis(cmd, slot, -1);
+    const VkImageUsageFlags guna = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+    if (u.potret && ((!potretG.g && !buatGambar(potretG, kPw, kPh, 1, VK_FORMAT_R8G8B8A8_UNORM, guna, VK_IMAGE_ASPECT_COLOR_BIT)) || !tumbuh(u.potretBuf, kPw * kPh * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, true))) u.potret = false;
+    if (u.tahap && ((!tahapG.g && !buatGambar(tahapG, kTw, kTh, 1, VK_FORMAT_R8G8B8A8_UNORM, guna, VK_IMAGE_ASPECT_COLOR_BIT)) || !tumbuh(u.tahapBuf, kTw * kTh * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, true))) u.tahap = false;
+    if (u.tahap)
+    {
+        halang(cmd, tahapG.g, VK_IMAGE_LAYOUT_UNDEFINED, L_DST, S_TRF, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
+        const VkClearColorValue c{{0.25f, 0, 0.25f, 0}}; const VkImageSubresourceRange r{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        vkCmdClearColorImage_(cmd, tahapG.g, L_DST, &c, 1, &r);
+    }
+}
+// Dipanggil tepat sesudah render pass target ini berakhir (tata letaknya masih L_COLOR).
+void ukurPass(VkCommandBuffer cmd, unsigned slot, int i, const TargetG &t)
+{
+    if (!sk_) return;
+    tikTulis(cmd, slot, i);
+    if (!sk_->tahap || petak >= 32) return;
+    halang(cmd, t.warna.g, L_COLOR, L_SRC, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    VkImageBlit b{}; b.srcSubresource = b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    b.srcOffsets[1] = {int32_t(std::min(t.w, 512u) * uint32_t(opsi.skala)), int32_t(std::min(t.h, 448u) * uint32_t(opsi.skala)), 1};
+    const int32_t x = int32_t(petak % 8) * 256, y = int32_t(petak / 8) * 224;
+    b.dstOffsets[0] = {x, y, 0}; b.dstOffsets[1] = {x + 256, y + 224, 1};
+    vkCmdBlitImage_(cmd, t.warna.g, L_SRC, tahapG.g, L_DST, 1, &b, VK_FILTER_LINEAR);
+    halang(cmd, t.warna.g, L_SRC, L_COLOR, S_TRF, 0, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    ++petak;
+}
+void keBuf(VkCommandBuffer cmd, const Gambar &g, const Penyangga &b)
+{
+    halang(cmd, g.g, L_DST, L_SRC, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_TRF, VK_ACCESS_TRANSFER_READ_BIT);
+    VkBufferImageCopy c{}; c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}; c.imageExtent = {g.w, g.h, 1};
+    vkCmdCopyImageToBuffer_(cmd, g.g, L_SRC, b.b, 1, &c);
+    VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT};
+    vkCmdPipelineBarrier_(cmd, S_TRF, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
 }
 // Salinan sebagian target, untuk gambar yang membaca target yang sedang ditulisnya (DATE, tekstur = target sendiri).
 bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
@@ -313,7 +366,6 @@ bool salinTarget(VkCommandBuffer cmd, TargetG &t, const VkRect2D &r)
     c.srcOffset = c.dstOffset = {r.offset.x, r.offset.y, 0}; c.extent = {r.extent.width, r.extent.height, 1};
     vkCmdCopyImage_(cmd, t.warna.g, L_SRC, t.salin.g, L_DST, 1, &c);
     halang(cmd, t.salin.g, L_DST, L_BACA, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_FRAG, VK_ACCESS_SHADER_READ_BIT);
-    ambilContoh(cmd, int(&t - target.data()), t);
     t.versiSalin = t.versi; t.isiSalin = r;
     halang(cmd, t.warna.g, L_SRC, L_COLOR, S_TRF, 0, S_COLOR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
     t.dibaca = false; t.salinSiap = true;
@@ -498,6 +550,8 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         vkCmdClearColorImage_(cmd, putih.g, L_DST, &c, 1, &r);
         halang(cmd, putih.g, L_DST, L_BACA, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT, S_FRAG, VK_ACCESS_SHADER_READ_BIT);
     }
+    const unsigned is = islot % GPU_SLOT;
+    ukurMulaiFrame(cmd, is);
     const float S = float(opsi.skala);
     if (f)
     {
@@ -510,10 +564,6 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         const VkDeviceSize nol = 0;
         vkCmdBindVertexBuffers_(cmd, 0, 1, &s.titik.b, &nol);
         vkCmdBindIndexBuffer_(cmd, s.indeks.b, 0, VK_INDEX_TYPE_UINT32);
-        catatContoh();
-        contohNyala = false;
-        if (contohSisa > 0 && !contohDetak && detak >= contohLanjut)
-            for (const auto &d : f->gambar) if (d.pipa.alfaTulis == TULIS_ALFA && tumbuh(contohBuf, 32 * 12, VK_BUFFER_USAGE_TRANSFER_DST_BIT, true)) { contohNyala = true; --contohSisa; contohDetak = detak; break; }
         // Daerah target (satuan GS) yang dibaca sebuah gambar.
         auto daerahBaca = [&](const GpGambar &d, const TargetG &x, float &a, float &b, float &c, float &e) {
             const float tw = float(1u << d.pipa.texLW), th = float(1u << d.pipa.texLH);
@@ -554,7 +604,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             }
             if (kini != d.target || perluSalin || salinBaru || (dariTarget && !lewatSalin && !target[it].dibaca))
             {
-                if (kini >= 0) vkCmdEndRenderPass_(cmd);
+                if (kini >= 0) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, target[kini]); }
                 if (salinBaru && !salinTarget(cmd, target[it], rs)) return false;
                 if (perluSalin)
                 {
@@ -644,7 +694,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
             vkCmdDrawIndexed_(cmd, d.jumlah, 1, d.awal, 0, 0);
             ++g_gpuHitung.gambar;
         }
-        if (kini >= 0) vkCmdEndRenderPass_(cmd);
+        if (kini >= 0) { vkCmdEndRenderPass_(cmd); ukurPass(cmd, is, kini, target[kini]); }
         if (f->tampil >= 0) { tampilLama = f->tampil; if (f->tampilW > 16) tampilW = f->tampilW; if (f->tampilH > 16) tampilH = f->tampilH; }
     }
     (void)S;
@@ -666,7 +716,7 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
     if (layar)
     {
         const VkClearColorValue hitam{}; const VkImageSubresourceRange r{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
-        if (tampilLama < 0 || tampilLama >= int(target.size())) { vkCmdClearColorImage_(cmd, layar, L_DST, &hitam, 1, &r); return true; }
+        if (tampilLama < 0 || tampilLama >= int(target.size())) { vkCmdClearColorImage_(cmd, layar, L_DST, &hitam, 1, &r); if (sk_) sk_->ada = false; return true; }
         TargetG &t = target[tampilLama];
         keBaca(cmd, t);
         int32_t w = int32_t(ukuran.width), h = int32_t(ukuran.height), x = 0;
@@ -681,8 +731,18 @@ bool gpuRekam(VkCommandBuffer cmd, unsigned islot, const GpFrame *f, VkImage lay
         b.srcOffsets[1] = {int32_t(std::min(tampilW, t.w) * uint32_t(opsi.skala)), int32_t(std::min(tampilH, t.h) * uint32_t(opsi.skala)), 1};
         b.dstOffsets[0] = {x, 0, 0}; b.dstOffsets[1] = {x + w, h, 1};
         vkCmdBlitImage_(cmd, t.warna.g, L_SRC, layar, L_DST, 1, &b, VK_FILTER_LINEAR);
+        if (sk_ && sk_->potret)
+        {
+            halang(cmd, potretG.g, VK_IMAGE_LAYOUT_UNDEFINED, L_DST, S_TRF, 0, S_TRF, VK_ACCESS_TRANSFER_WRITE_BIT);
+            b.dstOffsets[0] = {0, 0, 0}; b.dstOffsets[1] = {int32_t(kPw), int32_t(kPh), 1};
+            vkCmdBlitImage_(cmd, t.warna.g, L_SRC, potretG.g, L_DST, 1, &b, VK_FILTER_LINEAR);
+            keBuf(cmd, potretG, sk_->potretBuf);
+        }
         halang(cmd, t.warna.g, L_SRC, L_BACA, S_TRF, 0, S_FRAG | S_TRF, VK_ACCESS_SHADER_READ_BIT);
     }
+    else if (sk_) sk_->potret = false;
+    if (sk_ && sk_->tahap) keBuf(cmd, tahapG, sk_->tahapBuf);
+    tikTulis(cmd, is, -2);
     return true;
 }
 bool gpuRekamBaca(VkCommandBuffer cmd, int i)
